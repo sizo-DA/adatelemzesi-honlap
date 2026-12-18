@@ -2840,6 +2840,219 @@ print(df[df["anomalia"]])</code></pre>
 </details>
 </div>
 </div>
+<div class="section-label">Adatbányászat</div>
+<div class="tree">
+<div class="branch">
+<details>
+<summary>Adatbányászat és CRISP-DM</summary>
+<div class="children">
+<div class="node" onclick="toggleNode(this)">
+<div class="node-title">Business Understanding</div>
+<p class="node-text">A szakmai vagy üzleti probléma, a cél és a siker feltételeinek pontos meghatározása az adatbányászati projekt kiindulópontja.</p>
+<div class="node-more">
+<p><strong>Definíció:</strong> A Business Understanding a szakmai vagy üzleti cél olyan pontos megfogalmazása, amelyből később konkrét adatelemzési feladat és mérhető eredmény vezethető le.</p>
+<p><strong>Fogalmi háttér</strong></p>
+<p>Az adatbányászati projekt nem az algoritmussal kezdődik, hanem annak tisztázásával, hogy <strong>milyen kérdésre szeretnénk választ kapni</strong>, kinek lesz hasznos az eredmény, és milyen döntést szeretnénk támogatni. Fontos elkülöníteni a szakmai célt az alkalmazott technikától: például a „klaszterezés alkalmazása” nem üzleti cél, hanem egy lehetséges módszer.</p>
+<p>A célhoz érdemes sikerkritériumot rendelni. Ez lehet például a hibaarány csökkentése, egy célcsoport pontosabb azonosítása, egy folyamat eltérésének korábbi felismerése vagy a döntéstámogatás javítása.</p>
+<p><strong>Rövid példaprogram</strong></p>
+<pre class="python-code"><code>cel = "A visszatérő vendégek azonosítása"
+celvaltozo = "visszatero"
+siker = "legalább 80% pontosság"</code></pre>
+<p><strong>Az eredmény értelmezése:</strong> A példában már nem általánosan „adatot elemzünk”, hanem meghatároztuk a problémát, a célváltozót és egy mérhető sikerkritériumot.</p>
+</div>
+</div>
+<div class="node" onclick="toggleNode(this)">
+<div class="node-title">Data Understanding</div>
+<p class="node-text">Az adatok forrásainak, szerkezetének, tartalmának, minőségének és korlátainak feltárása a megfelelő modellezés alapja.</p>
+<div class="node-more">
+<p><strong>Definíció:</strong> A Data Understanding az adatforrások és az adatállományok részletes megismerésének folyamata, amely feltárja az adatok jelentését, szerkezetét, minőségét és korlátait.</p>
+<p><strong>Fogalmi háttér</strong></p>
+<p>Ebben a szakaszban azt vizsgáljuk, hogy <strong>milyen adataink vannak, honnan származnak, mit jelentenek az egyes változók, mennyire teljesek és milyen hibákat tartalmazhatnak</strong>. Fontos a változók típusának, eloszlásának, hiányzó értékeinek és szélsőségeinek áttekintése.</p>
+<p>A Data Understanding szorosan kapcsolódik a korábbi EDA-fejezethez. Az adatbányászati projektben azonban különösen fontos annak dokumentálása is, hogy az adat mit jelent szakmailag, milyen időszakot fed le, és milyen korlátok mellett használható.</p>
+<p><strong>Rövid példaprogram</strong></p>
+<pre class="python-code"><code>print(df.shape)
+print(df.dtypes)
+print(df.isna().sum())
+print(df.describe(include="all"))</code></pre>
+<p><strong>Az eredmény értelmezése:</strong> A négy vizsgálat gyors képet ad az adatállomány méretéről, változótípusairól, hiányzó értékeiről és alapvető statisztikai jellemzőiről.</p>
+<div class="mini-chart">
+<div class="mini-chart-title">Adatminőség áttekintése</div>
+<svg role="img" aria-label="Adatminőség áttekintése oszlopdiagrammal" viewBox="0 0 560 320">
+<text class="chart-title-svg" text-anchor="middle" x="280" y="20">Változónkénti hiányzó értékek</text>
+<line class="chart-grid" x1="70" x2="510" y1="70" y2="70"></line><line class="chart-grid" x1="70" x2="510" y1="125" y2="125"></line><line class="chart-grid" x1="70" x2="510" y1="180" y2="180"></line><line class="chart-grid" x1="70" x2="510" y1="235" y2="235"></line>
+<line class="chart-axis" x1="70" x2="510" y1="235" y2="235"></line><line class="chart-axis" x1="70" x2="70" y1="55" y2="235"></line>
+<rect class="chart-bars" x="105" y="125" width="55" height="110" rx="3"></rect><rect class="chart-bars" x="205" y="180" width="55" height="55" rx="3"></rect><rect class="chart-bars" x="305" y="80" width="55" height="155" rx="3"></rect><rect class="chart-bars" x="405" y="205" width="55" height="30" rx="3"></rect>
+<g class="chart-label"><text text-anchor="middle" x="132" y="255">ár</text><text text-anchor="middle" x="232" y="255">régió</text><text text-anchor="middle" x="332" y="255">értékelés</text><text text-anchor="middle" x="432" y="255">létszám</text><text text-anchor="middle" x="290" y="292">Változó</text><text text-anchor="middle" transform="rotate(-90 20 155)" x="20" y="155">Hiányzó értékek</text></g>
+</svg>
+</div>
+</div>
+</div>
+<div class="node" onclick="toggleNode(this)">
+<div class="node-title">Modeling és Evaluation</div>
+<p class="node-text">A kiválasztott módszerrel felépített modellek teljesítményének mérése és szakmai ellenőrzése annak megállapítása, hogy az eredmény használható-e.</p>
+<div class="node-more">
+<p><strong>Definíció:</strong> A Modeling és Evaluation során az adatból modellt vagy mintázatot építünk, majd mérőszámokkal és szakmai szempontokkal ellenőrizzük annak használhatóságát.</p>
+<p><strong>Fogalmi háttér</strong></p>
+<p>A modellezésnél a problémához illeszkedő módszert választjuk, majd a tanítóadatokon létrehozzuk a modellt. Az értékelés célja nem pusztán egyetlen szám előállítása, hanem annak megállapítása, hogy a modell <strong>új adatokon is megfelelően működik-e</strong>.</p>
+<p>Regressziónál például használhatunk MAE vagy MSE mérőszámot, osztályozásnál pontosságot, precisiont, recallt vagy F1-mutatót. Az értékelést mindig a szakmai célhoz kell kapcsolni.</p>
+<p><strong>Rövid példaprogram</strong></p>
+<pre class="python-code"><code>from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_absolute_error
+from sklearn.datasets import make_regression
+from sklearn.linear_model import LinearRegression
+
+X, y = make_regression(n_samples=100, n_features=4, noise=15, random_state=42)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+modell = LinearRegression()
+modell.fit(X_train, y_train)
+pred = modell.predict(X_test)
+print("MAE:", mean_absolute_error(y_test, pred))</code></pre>
+<p><strong>Az eredmény értelmezése:</strong> A tesztadaton számított MAE azt mutatja meg, átlagosan mekkora eltérés van a tényleges és a becsült értékek között. Minél kisebb az érték, annál kisebb a modell átlagos hibája az adott mérési skálán.</p>
+<div class="mini-chart">
+<div class="mini-chart-title">Tanítási és tesztelési teljesítmény</div>
+<svg role="img" aria-label="Tanítási és tesztelési hiba összehasonlítása" viewBox="0 0 560 320">
+<text class="chart-title-svg" text-anchor="middle" x="280" y="20">Modellhiba két adathalmazon</text>
+<line class="chart-grid" x1="70" x2="510" y1="75" y2="75"></line><line class="chart-grid" x1="70" x2="510" y1="130" y2="130"></line><line class="chart-grid" x1="70" x2="510" y1="185" y2="185"></line><line class="chart-grid" x1="70" x2="510" y1="240" y2="240"></line>
+<line class="chart-axis" x1="70" x2="510" y1="240" y2="240"></line><line class="chart-axis" x1="70" x2="70" y1="60" y2="240"></line>
+<rect class="chart-bars" x="145" y="150" width="90" height="90" rx="4"></rect><rect class="chart-bars" x="325" y="100" width="90" height="140" rx="4"></rect>
+<g class="chart-label"><text text-anchor="middle" x="190" y="260">Tanítóadat</text><text text-anchor="middle" x="370" y="260">Tesztadat</text><text text-anchor="middle" x="280" y="298">Adathalmaz</text><text text-anchor="middle" transform="rotate(-90 20 155)" x="20" y="155">Hiba</text></g>
+<rect class="chart-legend-box" height="42" rx="6" width="125" x="365" y="45"></rect><rect class="chart-bars" x="377" y="57" width="14" height="14" rx="2"></rect><text class="chart-legend-text" x="398" y="69">MAE</text>
+</svg>
+</div>
+</div>
+</div>
+</details>
+</div>
+<div class="branch">
+<details>
+<summary>Mintázatkeresés és asszociációs szabályok</summary>
+<div class="children">
+<div class="node" onclick="toggleNode(this)">
+<div class="node-title">Együttes előfordulások</div>
+<p class="node-text">Az adatokban rendszeresen együtt megjelenő események, termékek vagy tulajdonságok felismerése rejtett kapcsolatok feltárására szolgál.</p>
+<div class="node-more">
+<p><strong>Definíció:</strong> Az együttes előfordulások elemzése olyan gyakori kombinációkat keres, amelyek a megfigyelésekben a véletlenszerűnél gyakrabban jelennek meg együtt.</p>
+<p><strong>Fogalmi háttér</strong></p>
+<p>Az asszociációs elemzés klasszikus példája a kosáranalízis: azt vizsgáljuk, hogy egy vásárlásban mely termékek jelennek meg gyakran együtt. A módszer azonban nemcsak kereskedelmi adatokra használható; események, szolgáltatások, látogatási célok vagy más kategorikus jellemzők kombinációi is vizsgálhatók.</p>
+<p>Fontos fogalom a <strong>support</strong>, amely megmutatja, hogy egy kombináció milyen gyakran fordul elő az adatállományban.</p>
+<p><strong>Rövid példaprogram</strong></p>
+<pre class="python-code"><code>tranzakciok = [
+    {"kave", "tej"},
+    {"kave", "kenyer"},
+    {"kave", "tej", "kenyer"},
+    {"tea", "tej"}
+]
+
+minta = {"kave", "tej"}
+support = sum(minta.issubset(t) for t in tranzakciok) / len(tranzakciok)
+print("Support:", support)</code></pre>
+<p><strong>Az eredmény értelmezése:</strong> A support azt fejezi ki, hogy a kiválasztott termékpár a tranzakciók mekkora részében fordul elő együtt.</p>
+<div class="mini-chart">
+<div class="mini-chart-title">Gyakori kombinációk támogatottsága</div>
+<svg role="img" aria-label="Három kombináció support értékeinek összehasonlítása" viewBox="0 0 560 320">
+<text class="chart-title-svg" text-anchor="middle" x="280" y="20">Support értékek</text>
+<line class="chart-grid" x1="70" x2="510" y1="70" y2="70"></line><line class="chart-grid" x1="70" x2="510" y1="125" y2="125"></line><line class="chart-grid" x1="70" x2="510" y1="180" y2="180"></line><line class="chart-grid" x1="70" x2="510" y1="235" y2="235"></line>
+<line class="chart-axis" x1="70" x2="510" y1="235" y2="235"></line><line class="chart-axis" x1="70" x2="70" y1="55" y2="235"></line>
+<rect class="chart-bars" x="105" y="95" width="70" height="140" rx="3"></rect><rect class="chart-bars" x="245" y="150" width="70" height="85" rx="3"></rect><rect class="chart-bars" x="385" y="190" width="70" height="45" rx="3"></rect>
+<g class="chart-label"><text text-anchor="middle" x="140" y="255">kávé + tej</text><text text-anchor="middle" x="280" y="255">kávé + kenyér</text><text text-anchor="middle" x="420" y="255">tea + tej</text><text text-anchor="middle" x="280" y="292">Kombináció</text><text text-anchor="middle" transform="rotate(-90 20 155)" x="20" y="155">Support</text></g>
+</svg>
+</div>
+</div>
+</div>
+<div class="node" onclick="toggleNode(this)">
+<div class="node-title">Asszociációs szabályok</div>
+<p class="node-text">Az együttjárások szabályok formájában írhatók le, például úgy, hogy egy adott elem jelenléte milyen gyakran kapcsolódik egy másik elemhez.</p>
+<div class="node-more">
+<p><strong>Definíció:</strong> Az asszociációs szabály egy „ha–akkor” jellegű kapcsolat, amely két vagy több elem együttes előfordulásának gyakoriságát és megbízhatóságát írja le.</p>
+<p><strong>Fogalmi háttér</strong></p>
+<p>A szabály tipikus formája <strong>A → B</strong>, vagyis ha A megjelenik, akkor B is gyakran megjelenik. A szabály értékeléséhez több mérőszám használható.</p>
+<p>A <strong>confidence</strong> azt mutatja meg, hogy az A-t tartalmazó esetek mekkora részében szerepel B is. A <strong>lift</strong> azt vizsgálja, hogy A és B együttjárása mennyivel gyakoribb annál, mint amit B önálló előfordulási gyakorisága alapján várnánk.</p>
+<p><strong>Rövid példaprogram</strong></p>
+<pre class="python-code"><code>support_ab = 0.30
+support_a = 0.50
+support_b = 0.40
+
+confidence = support_ab / support_a
+lift = confidence / support_b
+print("Confidence:", confidence)
+print("Lift:", lift)</code></pre>
+<p><strong>Az eredmény értelmezése:</strong> A példában a confidence azt mutatja, milyen arányban követi B az A-t, a lift pedig azt, hogy az együttjárás mennyivel erősebb az önálló B-előforduláshoz képest.</p>
+</div>
+</div>
+</div>
+</details>
+</div>
+<div class="branch">
+<details>
+<summary>Anomáliadetektálás</summary>
+<div class="children">
+<div class="node" onclick="toggleNode(this)">
+<div class="node-title">Szokatlan megfigyelések</div>
+<p class="node-text">Az adatállomány általános mintázatába nem illeszkedő megfigyelések felismerése és elkülönítése.</p>
+<div class="node-more">
+<p><strong>Definíció:</strong> Az anomália olyan megfigyelés, amely a vizsgált adatok többségéhez képest szokatlan értéket vagy mintázatot mutat.</p>
+<p><strong>Fogalmi háttér</strong></p>
+<p>Az anomália nem feltétlenül hibás adat. Lehet mérési hiba, adatbeviteli probléma, ritka esemény vagy éppen egy olyan fontos változás, amelyet érdemes külön megvizsgálni.</p>
+<p>Az anomáliadetektálás történhet egyszerű statisztikai szabályokkal, például IQR- vagy z-score-alapon, illetve összetettebb gépi tanulási módszerekkel, például Isolation Forest segítségével.</p>
+<p><strong>Rövid példaprogram</strong></p>
+<pre class="python-code"><code>z = (ertek - sorozat.mean()) / sorozat.std()
+anomalia = z.abs() &gt; 3
+print(sorozat[anomalia])</code></pre>
+<p><strong>Az eredmény értelmezése:</strong> A példában azokat a megfigyeléseket jelöljük meg, amelyek abszolút z-score értéke 3-nál nagyobb, vagyis jelentősen eltérnek az átlagtól a szóráshoz képest.</p>
+<div class="mini-chart">
+<div class="mini-chart-title">Anomália egy idősorban</div>
+<svg role="img" aria-label="Idősor egy kiugró anomália ponttal" viewBox="0 0 560 320">
+<text class="chart-title-svg" text-anchor="middle" x="280" y="20">Normál értékek és kiugró megfigyelés</text>
+<line class="chart-grid" x1="70" x2="510" y1="70" y2="70"></line><line class="chart-grid" x1="70" x2="510" y1="130" y2="130"></line><line class="chart-grid" x1="70" x2="510" y1="190" y2="190"></line><line class="chart-grid" x1="70" x2="510" y1="250" y2="250"></line>
+<line class="chart-axis" x1="70" x2="510" y1="250" y2="250"></line><line class="chart-axis" x1="70" x2="70" y1="55" y2="250"></line>
+<polyline class="chart-line" points="80,205 125,190 170,200 215,175 260,185 305,165 350,178 395,155 440,170 485,165"></polyline>
+<circle class="chart-point" cx="395" cy="155" r="5"></circle>
+<circle class="m-highlight" cx="440" cy="65" r="9"></circle>
+<line class="m-dash" x1="440" x2="430" y1="65" y2="45"></line><text class="chart-label" x="390" y="42">anomália</text>
+<g class="chart-label"><text text-anchor="middle" x="295" y="288">Idő</text><text text-anchor="middle" transform="rotate(-90 20 155)" x="20" y="155">Érték</text></g>
+</svg>
+</div>
+</div>
+</div>
+<div class="node" onclick="toggleNode(this)">
+<div class="node-title">Adatminőségi anomáliák</div>
+<p class="node-text">A hibás, gyanús vagy szabálytalan adatértékek felismerése annak eldöntésére, hogy adatminőségi problémáról van-e szó.</p>
+<div class="node-more">
+<p><strong>Definíció:</strong> Adatminőségi anomáliáról beszélünk, amikor egy érték vagy rekord az adatmodell, a szakmai szabályok vagy a várható értéktartomány alapján hibásnak vagy gyanúsnak tekinthető.</p>
+<p><strong>Fogalmi háttér</strong></p>
+<p>Tipikus példák a negatív létszám, a 100%-nál nagyobb arány, érvénytelen dátum, azonosító nélküli rekord vagy olyan kategória, amely nem szerepel az engedélyezett értékek között. Ezeket célszerű <strong>validációs szabályokkal</strong> is ellenőrizni.</p>
+<p>Az anomália kezelése előtt mindig meg kell vizsgálni a forrásrendszert és a szakmai jelentést. Egy matematikailag ritka érték lehet teljesen helyes, míg egy gyakori érték is lehet hibás.</p>
+<p><strong>Rövid példaprogram</strong></p>
+<pre class="python-code"><code>hibas = df[
+    (df["letszam"] &lt; 0) |
+    (df["arany"] &gt; 1)
+]
+print(hibas)</code></pre>
+<p><strong>Az eredmény értelmezése:</strong> A program olyan rekordokat gyűjt ki, amelyek megsértik a két előre meghatározott szakmai adatminőségi szabály valamelyikét.</p>
+</div>
+</div>
+<div class="node" onclick="toggleNode(this)">
+<div class="node-title">Valós események</div>
+<p class="node-text">A kiugró vagy szokatlan értékek mögött álló tényleges események elkülönítése az adatminőségi hibáktól.</p>
+<div class="node-more">
+<p><strong>Definíció:</strong> Valós eseményről akkor beszélünk, ha egy anomális érték mögött ténylegesen bekövetkezett, szakmailag értelmezhető változás áll.</p>
+<p><strong>Fogalmi háttér</strong></p>
+<p>Ez az anomáliadetektálás egyik legfontosabb értelmezési lépése. Egy hirtelen forgalomnövekedés például jelezhet adatbeviteli hibát, de egy rendezvény, kampány vagy rendkívüli esemény miatt is bekövetkezhet.</p>
+<p>Ezért az automatikusan megjelölt anomáliát nem célszerű automatikusan törölni. Az adatot össze kell vetni más forrásokkal, időpontokkal és szakmai információkkal.</p>
+<p><strong>Rövid példaprogram</strong></p>
+<pre class="python-code"><code>anomaliak = df[df["latogato"] &gt; kuszob]
+
+for _, sor in anomaliak.iterrows():
+    print(sor["datum"], sor["latogato"], sor["esemeny"])</code></pre>
+<p><strong>Az eredmény értelmezése:</strong> A program az anomális értékekhez hozzárendelt eseményinformációt is megjeleníti, így a kiugrás szakmai háttere külön ellenőrizhető.</p>
+</div>
+</div>
+</div>
+</details>
+</div>
+</div>
 <div class="section-label">Gépi tanulás</div>
 <div class="tree">
 <div class="branch">
@@ -3177,219 +3390,6 @@ print(X_modell.columns.tolist())</code></pre>
 </div>
 </div>
 
-</div>
-</details>
-</div>
-</div>
-<div class="section-label">Adatbányászat</div>
-<div class="tree">
-<div class="branch">
-<details>
-<summary>Adatbányászat és CRISP-DM</summary>
-<div class="children">
-<div class="node" onclick="toggleNode(this)">
-<div class="node-title">Business Understanding</div>
-<p class="node-text">A szakmai vagy üzleti probléma, a cél és a siker feltételeinek pontos meghatározása az adatbányászati projekt kiindulópontja.</p>
-<div class="node-more">
-<p><strong>Definíció:</strong> A Business Understanding a szakmai vagy üzleti cél olyan pontos megfogalmazása, amelyből később konkrét adatelemzési feladat és mérhető eredmény vezethető le.</p>
-<p><strong>Fogalmi háttér</strong></p>
-<p>Az adatbányászati projekt nem az algoritmussal kezdődik, hanem annak tisztázásával, hogy <strong>milyen kérdésre szeretnénk választ kapni</strong>, kinek lesz hasznos az eredmény, és milyen döntést szeretnénk támogatni. Fontos elkülöníteni a szakmai célt az alkalmazott technikától: például a „klaszterezés alkalmazása” nem üzleti cél, hanem egy lehetséges módszer.</p>
-<p>A célhoz érdemes sikerkritériumot rendelni. Ez lehet például a hibaarány csökkentése, egy célcsoport pontosabb azonosítása, egy folyamat eltérésének korábbi felismerése vagy a döntéstámogatás javítása.</p>
-<p><strong>Rövid példaprogram</strong></p>
-<pre class="python-code"><code>cel = "A visszatérő vendégek azonosítása"
-celvaltozo = "visszatero"
-siker = "legalább 80% pontosság"</code></pre>
-<p><strong>Az eredmény értelmezése:</strong> A példában már nem általánosan „adatot elemzünk”, hanem meghatároztuk a problémát, a célváltozót és egy mérhető sikerkritériumot.</p>
-</div>
-</div>
-<div class="node" onclick="toggleNode(this)">
-<div class="node-title">Data Understanding</div>
-<p class="node-text">Az adatok forrásainak, szerkezetének, tartalmának, minőségének és korlátainak feltárása a megfelelő modellezés alapja.</p>
-<div class="node-more">
-<p><strong>Definíció:</strong> A Data Understanding az adatforrások és az adatállományok részletes megismerésének folyamata, amely feltárja az adatok jelentését, szerkezetét, minőségét és korlátait.</p>
-<p><strong>Fogalmi háttér</strong></p>
-<p>Ebben a szakaszban azt vizsgáljuk, hogy <strong>milyen adataink vannak, honnan származnak, mit jelentenek az egyes változók, mennyire teljesek és milyen hibákat tartalmazhatnak</strong>. Fontos a változók típusának, eloszlásának, hiányzó értékeinek és szélsőségeinek áttekintése.</p>
-<p>A Data Understanding szorosan kapcsolódik a korábbi EDA-fejezethez. Az adatbányászati projektben azonban különösen fontos annak dokumentálása is, hogy az adat mit jelent szakmailag, milyen időszakot fed le, és milyen korlátok mellett használható.</p>
-<p><strong>Rövid példaprogram</strong></p>
-<pre class="python-code"><code>print(df.shape)
-print(df.dtypes)
-print(df.isna().sum())
-print(df.describe(include="all"))</code></pre>
-<p><strong>Az eredmény értelmezése:</strong> A négy vizsgálat gyors képet ad az adatállomány méretéről, változótípusairól, hiányzó értékeiről és alapvető statisztikai jellemzőiről.</p>
-<div class="mini-chart">
-<div class="mini-chart-title">Adatminőség áttekintése</div>
-<svg role="img" aria-label="Adatminőség áttekintése oszlopdiagrammal" viewBox="0 0 560 320">
-<text class="chart-title-svg" text-anchor="middle" x="280" y="20">Változónkénti hiányzó értékek</text>
-<line class="chart-grid" x1="70" x2="510" y1="70" y2="70"></line><line class="chart-grid" x1="70" x2="510" y1="125" y2="125"></line><line class="chart-grid" x1="70" x2="510" y1="180" y2="180"></line><line class="chart-grid" x1="70" x2="510" y1="235" y2="235"></line>
-<line class="chart-axis" x1="70" x2="510" y1="235" y2="235"></line><line class="chart-axis" x1="70" x2="70" y1="55" y2="235"></line>
-<rect class="chart-bars" x="105" y="125" width="55" height="110" rx="3"></rect><rect class="chart-bars" x="205" y="180" width="55" height="55" rx="3"></rect><rect class="chart-bars" x="305" y="80" width="55" height="155" rx="3"></rect><rect class="chart-bars" x="405" y="205" width="55" height="30" rx="3"></rect>
-<g class="chart-label"><text text-anchor="middle" x="132" y="255">ár</text><text text-anchor="middle" x="232" y="255">régió</text><text text-anchor="middle" x="332" y="255">értékelés</text><text text-anchor="middle" x="432" y="255">létszám</text><text text-anchor="middle" x="290" y="292">Változó</text><text text-anchor="middle" transform="rotate(-90 20 155)" x="20" y="155">Hiányzó értékek</text></g>
-</svg>
-</div>
-</div>
-</div>
-<div class="node" onclick="toggleNode(this)">
-<div class="node-title">Modeling és Evaluation</div>
-<p class="node-text">A kiválasztott módszerrel felépített modellek teljesítményének mérése és szakmai ellenőrzése annak megállapítása, hogy az eredmény használható-e.</p>
-<div class="node-more">
-<p><strong>Definíció:</strong> A Modeling és Evaluation során az adatból modellt vagy mintázatot építünk, majd mérőszámokkal és szakmai szempontokkal ellenőrizzük annak használhatóságát.</p>
-<p><strong>Fogalmi háttér</strong></p>
-<p>A modellezésnél a problémához illeszkedő módszert választjuk, majd a tanítóadatokon létrehozzuk a modellt. Az értékelés célja nem pusztán egyetlen szám előállítása, hanem annak megállapítása, hogy a modell <strong>új adatokon is megfelelően működik-e</strong>.</p>
-<p>Regressziónál például használhatunk MAE vagy MSE mérőszámot, osztályozásnál pontosságot, precisiont, recallt vagy F1-mutatót. Az értékelést mindig a szakmai célhoz kell kapcsolni.</p>
-<p><strong>Rövid példaprogram</strong></p>
-<pre class="python-code"><code>from sklearn.model_selection import train_test_split
-from sklearn.metrics import mean_absolute_error
-from sklearn.datasets import make_regression
-from sklearn.linear_model import LinearRegression
-
-X, y = make_regression(n_samples=100, n_features=4, noise=15, random_state=42)
-X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.2, random_state=42
-)
-modell = LinearRegression()
-modell.fit(X_train, y_train)
-pred = modell.predict(X_test)
-print("MAE:", mean_absolute_error(y_test, pred))</code></pre>
-<p><strong>Az eredmény értelmezése:</strong> A tesztadaton számított MAE azt mutatja meg, átlagosan mekkora eltérés van a tényleges és a becsült értékek között. Minél kisebb az érték, annál kisebb a modell átlagos hibája az adott mérési skálán.</p>
-<div class="mini-chart">
-<div class="mini-chart-title">Tanítási és tesztelési teljesítmény</div>
-<svg role="img" aria-label="Tanítási és tesztelési hiba összehasonlítása" viewBox="0 0 560 320">
-<text class="chart-title-svg" text-anchor="middle" x="280" y="20">Modellhiba két adathalmazon</text>
-<line class="chart-grid" x1="70" x2="510" y1="75" y2="75"></line><line class="chart-grid" x1="70" x2="510" y1="130" y2="130"></line><line class="chart-grid" x1="70" x2="510" y1="185" y2="185"></line><line class="chart-grid" x1="70" x2="510" y1="240" y2="240"></line>
-<line class="chart-axis" x1="70" x2="510" y1="240" y2="240"></line><line class="chart-axis" x1="70" x2="70" y1="60" y2="240"></line>
-<rect class="chart-bars" x="145" y="150" width="90" height="90" rx="4"></rect><rect class="chart-bars" x="325" y="100" width="90" height="140" rx="4"></rect>
-<g class="chart-label"><text text-anchor="middle" x="190" y="260">Tanítóadat</text><text text-anchor="middle" x="370" y="260">Tesztadat</text><text text-anchor="middle" x="280" y="298">Adathalmaz</text><text text-anchor="middle" transform="rotate(-90 20 155)" x="20" y="155">Hiba</text></g>
-<rect class="chart-legend-box" height="42" rx="6" width="125" x="365" y="45"></rect><rect class="chart-bars" x="377" y="57" width="14" height="14" rx="2"></rect><text class="chart-legend-text" x="398" y="69">MAE</text>
-</svg>
-</div>
-</div>
-</div>
-</details>
-</div>
-<div class="branch">
-<details>
-<summary>Mintázatkeresés és asszociációs szabályok</summary>
-<div class="children">
-<div class="node" onclick="toggleNode(this)">
-<div class="node-title">Együttes előfordulások</div>
-<p class="node-text">Az adatokban rendszeresen együtt megjelenő események, termékek vagy tulajdonságok felismerése rejtett kapcsolatok feltárására szolgál.</p>
-<div class="node-more">
-<p><strong>Definíció:</strong> Az együttes előfordulások elemzése olyan gyakori kombinációkat keres, amelyek a megfigyelésekben a véletlenszerűnél gyakrabban jelennek meg együtt.</p>
-<p><strong>Fogalmi háttér</strong></p>
-<p>Az asszociációs elemzés klasszikus példája a kosáranalízis: azt vizsgáljuk, hogy egy vásárlásban mely termékek jelennek meg gyakran együtt. A módszer azonban nemcsak kereskedelmi adatokra használható; események, szolgáltatások, látogatási célok vagy más kategorikus jellemzők kombinációi is vizsgálhatók.</p>
-<p>Fontos fogalom a <strong>support</strong>, amely megmutatja, hogy egy kombináció milyen gyakran fordul elő az adatállományban.</p>
-<p><strong>Rövid példaprogram</strong></p>
-<pre class="python-code"><code>tranzakciok = [
-    {"kave", "tej"},
-    {"kave", "kenyer"},
-    {"kave", "tej", "kenyer"},
-    {"tea", "tej"}
-]
-
-minta = {"kave", "tej"}
-support = sum(minta.issubset(t) for t in tranzakciok) / len(tranzakciok)
-print("Support:", support)</code></pre>
-<p><strong>Az eredmény értelmezése:</strong> A support azt fejezi ki, hogy a kiválasztott termékpár a tranzakciók mekkora részében fordul elő együtt.</p>
-<div class="mini-chart">
-<div class="mini-chart-title">Gyakori kombinációk támogatottsága</div>
-<svg role="img" aria-label="Három kombináció support értékeinek összehasonlítása" viewBox="0 0 560 320">
-<text class="chart-title-svg" text-anchor="middle" x="280" y="20">Support értékek</text>
-<line class="chart-grid" x1="70" x2="510" y1="70" y2="70"></line><line class="chart-grid" x1="70" x2="510" y1="125" y2="125"></line><line class="chart-grid" x1="70" x2="510" y1="180" y2="180"></line><line class="chart-grid" x1="70" x2="510" y1="235" y2="235"></line>
-<line class="chart-axis" x1="70" x2="510" y1="235" y2="235"></line><line class="chart-axis" x1="70" x2="70" y1="55" y2="235"></line>
-<rect class="chart-bars" x="105" y="95" width="70" height="140" rx="3"></rect><rect class="chart-bars" x="245" y="150" width="70" height="85" rx="3"></rect><rect class="chart-bars" x="385" y="190" width="70" height="45" rx="3"></rect>
-<g class="chart-label"><text text-anchor="middle" x="140" y="255">kávé + tej</text><text text-anchor="middle" x="280" y="255">kávé + kenyér</text><text text-anchor="middle" x="420" y="255">tea + tej</text><text text-anchor="middle" x="280" y="292">Kombináció</text><text text-anchor="middle" transform="rotate(-90 20 155)" x="20" y="155">Support</text></g>
-</svg>
-</div>
-</div>
-</div>
-<div class="node" onclick="toggleNode(this)">
-<div class="node-title">Asszociációs szabályok</div>
-<p class="node-text">Az együttjárások szabályok formájában írhatók le, például úgy, hogy egy adott elem jelenléte milyen gyakran kapcsolódik egy másik elemhez.</p>
-<div class="node-more">
-<p><strong>Definíció:</strong> Az asszociációs szabály egy „ha–akkor” jellegű kapcsolat, amely két vagy több elem együttes előfordulásának gyakoriságát és megbízhatóságát írja le.</p>
-<p><strong>Fogalmi háttér</strong></p>
-<p>A szabály tipikus formája <strong>A → B</strong>, vagyis ha A megjelenik, akkor B is gyakran megjelenik. A szabály értékeléséhez több mérőszám használható.</p>
-<p>A <strong>confidence</strong> azt mutatja meg, hogy az A-t tartalmazó esetek mekkora részében szerepel B is. A <strong>lift</strong> azt vizsgálja, hogy A és B együttjárása mennyivel gyakoribb annál, mint amit B önálló előfordulási gyakorisága alapján várnánk.</p>
-<p><strong>Rövid példaprogram</strong></p>
-<pre class="python-code"><code>support_ab = 0.30
-support_a = 0.50
-support_b = 0.40
-
-confidence = support_ab / support_a
-lift = confidence / support_b
-print("Confidence:", confidence)
-print("Lift:", lift)</code></pre>
-<p><strong>Az eredmény értelmezése:</strong> A példában a confidence azt mutatja, milyen arányban követi B az A-t, a lift pedig azt, hogy az együttjárás mennyivel erősebb az önálló B-előforduláshoz képest.</p>
-</div>
-</div>
-</div>
-</details>
-</div>
-<div class="branch">
-<details>
-<summary>Anomáliadetektálás</summary>
-<div class="children">
-<div class="node" onclick="toggleNode(this)">
-<div class="node-title">Szokatlan megfigyelések</div>
-<p class="node-text">Az adatállomány általános mintázatába nem illeszkedő megfigyelések felismerése és elkülönítése.</p>
-<div class="node-more">
-<p><strong>Definíció:</strong> Az anomália olyan megfigyelés, amely a vizsgált adatok többségéhez képest szokatlan értéket vagy mintázatot mutat.</p>
-<p><strong>Fogalmi háttér</strong></p>
-<p>Az anomália nem feltétlenül hibás adat. Lehet mérési hiba, adatbeviteli probléma, ritka esemény vagy éppen egy olyan fontos változás, amelyet érdemes külön megvizsgálni.</p>
-<p>Az anomáliadetektálás történhet egyszerű statisztikai szabályokkal, például IQR- vagy z-score-alapon, illetve összetettebb gépi tanulási módszerekkel, például Isolation Forest segítségével.</p>
-<p><strong>Rövid példaprogram</strong></p>
-<pre class="python-code"><code>z = (ertek - sorozat.mean()) / sorozat.std()
-anomalia = z.abs() &gt; 3
-print(sorozat[anomalia])</code></pre>
-<p><strong>Az eredmény értelmezése:</strong> A példában azokat a megfigyeléseket jelöljük meg, amelyek abszolút z-score értéke 3-nál nagyobb, vagyis jelentősen eltérnek az átlagtól a szóráshoz képest.</p>
-<div class="mini-chart">
-<div class="mini-chart-title">Anomália egy idősorban</div>
-<svg role="img" aria-label="Idősor egy kiugró anomália ponttal" viewBox="0 0 560 320">
-<text class="chart-title-svg" text-anchor="middle" x="280" y="20">Normál értékek és kiugró megfigyelés</text>
-<line class="chart-grid" x1="70" x2="510" y1="70" y2="70"></line><line class="chart-grid" x1="70" x2="510" y1="130" y2="130"></line><line class="chart-grid" x1="70" x2="510" y1="190" y2="190"></line><line class="chart-grid" x1="70" x2="510" y1="250" y2="250"></line>
-<line class="chart-axis" x1="70" x2="510" y1="250" y2="250"></line><line class="chart-axis" x1="70" x2="70" y1="55" y2="250"></line>
-<polyline class="chart-line" points="80,205 125,190 170,200 215,175 260,185 305,165 350,178 395,155 440,170 485,165"></polyline>
-<circle class="chart-point" cx="395" cy="155" r="5"></circle>
-<circle class="m-highlight" cx="440" cy="65" r="9"></circle>
-<line class="m-dash" x1="440" x2="430" y1="65" y2="45"></line><text class="chart-label" x="390" y="42">anomália</text>
-<g class="chart-label"><text text-anchor="middle" x="295" y="288">Idő</text><text text-anchor="middle" transform="rotate(-90 20 155)" x="20" y="155">Érték</text></g>
-</svg>
-</div>
-</div>
-</div>
-<div class="node" onclick="toggleNode(this)">
-<div class="node-title">Adatminőségi anomáliák</div>
-<p class="node-text">A hibás, gyanús vagy szabálytalan adatértékek felismerése annak eldöntésére, hogy adatminőségi problémáról van-e szó.</p>
-<div class="node-more">
-<p><strong>Definíció:</strong> Adatminőségi anomáliáról beszélünk, amikor egy érték vagy rekord az adatmodell, a szakmai szabályok vagy a várható értéktartomány alapján hibásnak vagy gyanúsnak tekinthető.</p>
-<p><strong>Fogalmi háttér</strong></p>
-<p>Tipikus példák a negatív létszám, a 100%-nál nagyobb arány, érvénytelen dátum, azonosító nélküli rekord vagy olyan kategória, amely nem szerepel az engedélyezett értékek között. Ezeket célszerű <strong>validációs szabályokkal</strong> is ellenőrizni.</p>
-<p>Az anomália kezelése előtt mindig meg kell vizsgálni a forrásrendszert és a szakmai jelentést. Egy matematikailag ritka érték lehet teljesen helyes, míg egy gyakori érték is lehet hibás.</p>
-<p><strong>Rövid példaprogram</strong></p>
-<pre class="python-code"><code>hibas = df[
-    (df["letszam"] &lt; 0) |
-    (df["arany"] &gt; 1)
-]
-print(hibas)</code></pre>
-<p><strong>Az eredmény értelmezése:</strong> A program olyan rekordokat gyűjt ki, amelyek megsértik a két előre meghatározott szakmai adatminőségi szabály valamelyikét.</p>
-</div>
-</div>
-<div class="node" onclick="toggleNode(this)">
-<div class="node-title">Valós események</div>
-<p class="node-text">A kiugró vagy szokatlan értékek mögött álló tényleges események elkülönítése az adatminőségi hibáktól.</p>
-<div class="node-more">
-<p><strong>Definíció:</strong> Valós eseményről akkor beszélünk, ha egy anomális érték mögött ténylegesen bekövetkezett, szakmailag értelmezhető változás áll.</p>
-<p><strong>Fogalmi háttér</strong></p>
-<p>Ez az anomáliadetektálás egyik legfontosabb értelmezési lépése. Egy hirtelen forgalomnövekedés például jelezhet adatbeviteli hibát, de egy rendezvény, kampány vagy rendkívüli esemény miatt is bekövetkezhet.</p>
-<p>Ezért az automatikusan megjelölt anomáliát nem célszerű automatikusan törölni. Az adatot össze kell vetni más forrásokkal, időpontokkal és szakmai információkkal.</p>
-<p><strong>Rövid példaprogram</strong></p>
-<pre class="python-code"><code>anomaliak = df[df["latogato"] &gt; kuszob]
-
-for _, sor in anomaliak.iterrows():
-    print(sor["datum"], sor["latogato"], sor["esemeny"])</code></pre>
-<p><strong>Az eredmény értelmezése:</strong> A program az anomális értékekhez hozzárendelt eseményinformációt is megjeleníti, így a kiugrás szakmai háttere külön ellenőrizhető.</p>
-</div>
-</div>
 </div>
 </details>
 </div>
