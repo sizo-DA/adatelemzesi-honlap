@@ -1269,6 +1269,61 @@ Sárvár&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 14500&nbsp;
 
 <div class="branch">
 <details>
+<summary>KNIME</summary>
+<div class="children">
+<div class="node" onclick="toggleNode(this)">
+<div class="node-title">A KNIME szerepe az adatelemzésben</div>
+<p class="node-text">A KNIME Analytics Platform grafikus, munkafolyamat-alapú adatelemző környezet. Lehetővé teszi, hogy az adatbeolvasás, -szűrés, -átalakítás, -összesítés, modellezés és vizualizáció egymáshoz kapcsolt, végrehajtható lépésekből épüljön fel. A folyamatot csomópontok (node-ok) és az őket összekötő kapcsolatok jelenítik meg, ezért a feldolgozás programkód írása nélkül is áttekinthetően kialakítható és dokumentálható.</p>
+<div class="node-more">
+<p>A KNIME különösen hasznos lehet adatfeldolgozási folyamatok gyors összeállítására, ismételhető elemzésekre és olyan munkafolyamatok bemutatására, ahol fontos, hogy az egyes lépések vizuálisan is követhetők legyenek. A grafikus felület nem zárja ki a programozást: szükség esetén Python-, R- és SQL-alapú lépések is beilleszthetők a munkafolyamatba.</p>
+</div>
+</div>
+<div class="node" onclick="toggleNode(this)">
+<div class="node-title">A munkafolyamat felépítése</div>
+<p class="node-text">A KNIME-folyamat egymáshoz kapcsolt csomópontokból áll. Minden csomópont egy jól meghatározott adatfeldolgozási vagy elemzési műveletet végez, a kimenetét pedig a következő lépés bemeneteként adja tovább.</p>
+<div class="node-more">
+<p><strong>Egy tipikus folyamat fő lépései:</strong></p>
+<ul>
+<li><strong>Adatbeolvasás:</strong> CSV-, Excel-, adatbázis- vagy más adatforrás csatlakoztatása.</li>
+<li><strong>Adatelőkészítés:</strong> oszlopok kiválasztása, szűrés, hiányzó értékek kezelése és adattípusok rendezése.</li>
+<li><strong>Átalakítás és összesítés:</strong> csoportosítás, aggregálás, számított változók létrehozása és rendezés.</li>
+<li><strong>Elemzés és vizualizáció:</strong> statisztikai vagy gépi tanulási eljárások, diagramok és eredmények vizsgálata.</li>
+<li><strong>Eredmények mentése:</strong> táblázatok és elemzési eredmények exportálása vagy továbbítása.</li>
+</ul>
+<p>A munkafolyamat végrehajtásakor a KNIME a kapcsolatok mentén továbbítja az adatokat. A csomópontok beállításai és végrehajtási állapotai a projekt részeként megőrizhetők.</p>
+</div>
+</div>
+<div class="node" onclick="toggleNode(this)">
+<div class="node-title">Példa – turisztikai látogatottsági adatok feldolgozása</div>
+<p class="node-text">A bemutatott KNIME-projekt egy kilenc rekordból álló, szemléltető adatkészlet három bemutatóhelyének 2022–2024 közötti látogatószámait dolgozza fel. A folyamat két külön elemzési ágban összesít: bemutatóhelyenként, illetve évenként.</p>
+<div class="node-more">
+<p><strong>A konkrét KNIME-munkafolyamat csomópontjai:</strong></p>
+<ul>
+<li><strong>CSV Reader:</strong> beolvassa a látogatottsági adatokat.</li>
+<li><strong>Column Filter:</strong> kiválasztja a feldolgozáshoz szükséges oszlopokat.</li>
+<li><strong>GroupBy:</strong> két párhuzamos ágban összesíti az adatokat bemutatóhely, illetve év szerint.</li>
+<li><strong>Sorter:</strong> rendezi az összesített eredményeket.</li>
+<li><strong>Bar Chart:</strong> oszlopdiagramon jeleníti meg a kétféle összesítést.</li>
+<li><strong>Excel Writer:</strong> Excel-fájlba menti az eredményeket.</li>
+</ul>
+<p>A példa azt szemlélteti, hogyan lehet egy adatfeldolgozási feladatot vizuálisan felépíteni, végrehajtani és dokumentálni. A mintaadatok módszertani bemutatásra szolgálnak, nem hivatalos turisztikai statisztikák.</p>
+<p><strong>Kapcsolódó projekt:</strong> a teljes munkafolyamat, a képernyőképek, a bemeneti CSV és az eredményfájl a honlap <a href="project-tourism-visitors-knime.html">Turisztikai látogatottság elemzése</a> projektoldalán érhető el.</p>
+</div>
+</div>
+<div class="node" onclick="toggleNode(this)">
+<div class="node-title">A KNIME helye az adatelemző eszköztárban</div>
+<p class="node-text">A KNIME nem egy hagyományos programozási nyelv, hanem grafikus adatfeldolgozási és elemzési platform. A Python és az R kódalapú rugalmasságát, valamint az SQL adatbázis-lekérdezési képességeit kiegészítheti egy áttekinthető, vizuálisan szerkeszthető munkafolyamattal.</p>
+<div class="node-more">
+<p>A KNIME előnye, hogy a folyamat lépései és kapcsolatai jól áttekinthetők, az ismétlődő műveletek újra végrehajthatók, a munkafolyamat pedig mások számára is bemutatható. Összetettebb vagy speciális feladatoknál Python-, R- vagy SQL-kód is beépíthető, ezért a KNIME a meglévő adatelemzési eszköztár részeként használható.</p>
+<p>A megfelelő eszköz kiválasztása mindig a feladattól függ: az SQL elsősorban az adatbázisokban tárolt adatok lekérdezésére, a Python és az R a programozható elemzésekre, a KNIME pedig a vizuálisan összeállítható és dokumentálható adatfeldolgozási folyamatokra kínál lehetőséget.</p>
+</div>
+</div>
+</div>
+</details>
+</div>
+
+<div class="branch">
+<details>
 <summary>Python</summary>
 <div class="children">
 <div class="node" onclick="toggleNode(this)">
