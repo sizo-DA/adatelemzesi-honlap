@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turisztikai látogatottság elemzése | Adatelemzés</title>
+<style>
+:root{--bg:#f5f7fa;--line:#d7dee8;--muted:#526071}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#1f2937;font:16px/1.6 "Segoe UI",Arial,sans-serif}
+.container{max-width:1050px;margin:auto;padding:42px 24px 70px}
+h1{font-size:2.25rem;line-height:1.2;color:#172b4d;margin:0 0 12px}
+h2{color:#17345f;margin:28px 0 10px}
+h3{color:#17345f;margin:18px 0 8px}
+.intro{color:var(--muted);font-size:1.05rem;margin:0 0 24px}
+.site-nav{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 30px;padding:10px 0;border-bottom:1px solid var(--line)}
+.site-nav a,.link{padding:9px 15px;border:1px solid var(--line);border-radius:8px;color:#17345f;text-decoration:none;font-weight:700;background:#fff}
+.site-nav a[aria-current=page]{background:#e8f4ea;border-color:#9db8a2}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 24px rgba(16,24,40,.07);padding:22px;margin:18px 0}
+.meta,.caption{color:var(--muted);font-size:.92rem}
+.link{display:inline-block;margin:12px 8px 0 0;background:#e8f4ea}
+.hero{margin:22px 0;padding:14px;background:white;border:1px solid var(--line);border-radius:12px}
+.hero img{width:100%;height:auto;display:block}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.gallery figure{margin:0;padding:12px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.gallery img{width:100%;height:auto;display:block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
+.stat strong{display:block;font-size:1.4rem;color:#17345f}
+.stat span{font-size:.88rem;color:var(--muted)}
+.flow{padding:14px 18px;background:#f7faf7;border-left:4px solid #9db8a2;border-radius:8px}
+footer{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted)}
+@media(max-width:720px){.container{padding:28px 14px 50px}h1{font-size:1.8rem}.gallery{grid-template-columns:1fr}.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="container">
+<header>
+<p class="meta">Adatfeldolgozás · Csoportosítás és aggregálás · Vizuális munkafolyamat</p>
+<h1>Turisztikai látogatottság elemzése</h1>
+<p class="intro">Példaprojekt a turisztikai látogatottsági adatok feldolgozására és összesítésére a KNIME Analytics Platform segítségével.</p>
+</header>
+<nav class="site-nav" aria-label="Fő navigáció">
+<a href="index.html">Módszertan és eszközök</a>
+<a href="projects.html" aria-current="page">Projektek</a>
+</nav>
+<section class="card">
+<h2>A projekt célja</h2>
+<p>A projekt egy kis méretű, szemléltető turisztikai adatkészleten mutatja be, hogyan építhető fel grafikus, reprodukálható adatfeldolgozási folyamat a nyers CSV-adatok beolvasásától az összesített eredmények előállításáig. A feladat a három bemutatóhely 2022–2024 közötti látogatószámainak vizsgálata.</p>
+<p>Az adatállomány kilenc rekordot tartalmaz: három bemutatóhely három-három évre vonatkozó látogatószámát. Az adatok mintajellegűek, a módszer bemutatását szolgálják.</p>
+<h2>Adatfeldolgozási folyamat</h2>
+<div class="flow"><strong>CSV Reader</strong> → <strong>Column Filter</strong> → két párhuzamos elemzési ág:<br>
+<strong>1. ág:</strong> GroupBy → Sorter → Bar Chart → Excel Writer (összesítés bemutatóhelyenként)<br>
+<strong>2. ág:</strong> GroupBy → Sorter → Bar Chart → Excel Writer (összesítés évenként)</div>
+<p>A CSV Reader beolvassa a bemeneti állományt. A Column Filter kiválasztja a feldolgozáshoz szükséges oszlopokat. Ezután a két GroupBy csomópont külön-külön összesíti az adatokat bemutatóhely, illetve év szerint. A Sorter rendezi az eredményeket, a Bar Chart oszlopdiagramon jeleníti meg őket, az Excel Writer pedig az eredményeket Excel-fájlba menti.</p>
+<figure class="hero">
+<img src="https://raw.githubusercontent.com/sizo-DA/Turisztikai_latogatottsag_elemzese/main/docs/screenshots/Workflow.JPG" alt="A KNIME turisztikai látogatottsági munkafolyamatának teljes képernyőképe">
+<figcaption class="caption">A teljes KNIME-munkafolyamat két, párhuzamos összesítési ággal.</figcaption>
+</figure>
+<h2>Főbb összesített eredmények</h2>
+<h3>Látogatók száma bemutatóhelyenként</h3>
+<div class="stats">
+<div class="stat"><strong>4 950</strong><span>Bemutatóhely C</span></div>
+<div class="stat"><strong>4 050</strong><span>Bemutatóhely A</span></div>
+<div class="stat"><strong>3 000</strong><span>Bemutatóhely B</span></div>
+</div>
+<h3>Éves összesített látogatószám</h3>
+<div class="stats">
+<div class="stat"><strong>3 700</strong><span>2022</span></div>
+<div class="stat"><strong>4 000</strong><span>2023</span></div>
+<div class="stat"><strong>4 300</strong><span>2024</span></div>
+</div>
+<p class="meta">Az értékek a projektben használt kilenc mintarekord összesítéséből származnak; nem valós turisztikai statisztikák.</p>
+<h2>A feldolgozás részletei</h2>
+<div class="gallery">
+<figure><img src="https://raw.githubusercontent.com/sizo-DA/Turisztikai_latogatottsag_elemzese/main/docs/screenshots/1_GroupBy.JPG" alt="GroupBy beállítás a bemutatóhelyenkénti összesítéshez"><figcaption class="caption">GroupBy – összesítés bemutatóhelyenként.</figcaption></figure>
+<figure><img src="https://raw.githubusercontent.com/sizo-DA/Turisztikai_latogatottsag_elemzese/main/docs/screenshots/1_BarChart.JPG" alt="Oszlopdiagram a bemutatóhelyenkénti látogatószámokról"><figcaption class="caption">Oszlopdiagram – látogatók bemutatóhelyenként.</figcaption></figure>
+<figure><img src="https://raw.githubusercontent.com/sizo-DA/Turisztikai_latogatottsag_elemzese/main/docs/screenshots/2_GroupBy.JPG" alt="GroupBy beállítás az évenkénti összesítéshez"><figcaption class="caption">GroupBy – összesítés évenként.</figcaption></figure>
+<figure><img src="https://raw.githubusercontent.com/sizo-DA/Turisztikai_latogatottsag_elemzese/main/docs/screenshots/2_BarChart.JPG" alt="Oszlopdiagram az éves összesített látogatószámokról"><figcaption class="caption">Oszlopdiagram – éves látogatószámok.</figcaption></figure>
+</div>
+<h2>Alkalmazott eszközök</h2>
+<ul>
+<li>KNIME Analytics Platform 5.12.x</li>
+<li>CSV Reader – adatbeolvasás</li>
+<li>Column Filter – oszlopok kiválasztása</li>
+<li>GroupBy – csoportosítás és aggregálás</li>
+<li>Sorter – eredmények rendezése</li>
+<li>Bar Chart – vizuális megjelenítés</li>
+<li>Excel Writer – eredmények exportálása</li>
+</ul>
+<h2>Letölthető állományok és forráskód</h2>
+<p>A GitHub-adattár tartalmazza a KNIME-munkafolyamatot, a bemeneti CSV-fájlt, az Excel-eredményeket és a képernyőképeket.</p>
+<a class="link" href="https://github.com/sizo-DA/Turisztikai_latogatottsag_elemzese" target="_blank" rel="noopener">KNIME-projekt a GitHubon</a>
+<a class="link" href="https://raw.githubusercontent.com/sizo-DA/Turisztikai_latogatottsag_elemzese/main/data/turisztikai_latogatottsag.csv" target="_blank" rel="noopener">Bemeneti CSV letöltése</a>
+<a class="link" href="https://github.com/sizo-DA/Turisztikai_latogatottsag_elemzese/raw/refs/heads/main/data/turisztikai_elemzes_eredmenyek.xlsx" target="_blank" rel="noopener">Eredményfájl letöltése (Excel)</a>
+<p class="meta">A workflow megnyitásához a teljes repository letöltése, majd a <code>workflow.knime</code> fájlt tartalmazó mappa KNIME-workflowként történő importálása szükséges. Másik számítógépen a fájlútvonalakat a helyi <code>data</code> mappához kell igazítani.</p>
+<a class="link" href="projects.html">Vissza a projektekhez</a>
+</section>
+<footer>Turisztikai látogatottság elemzése · KNIME Analytics Platform</footer>
+</main>
+</body>
+</html>
