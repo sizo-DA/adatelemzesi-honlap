@@ -1749,6 +1749,64 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 </div>
 </details>
 </div>
+
+<div class="branch">
+<details>
+<summary>Power BI</summary>
+<div class="children">
+<div class="node" onclick="toggleNode(this)">
+<div class="node-title">A Power BI szerepe az adatelemzésben</div>
+<p class="node-text">A Microsoft Power BI olyan üzleti intelligencia- és adatelemző platform, amellyel különböző adatforrásokból egységes adatmodell, számított mutatók és interaktív riportok készíthetők. A Power BI Desktopban az adatbetöltés, az előkészítés, a modellezés és a vizualizáció egy összefüggő munkafolyamat része.</p>
+<div class="node-more">
+<p>A Power BI különösen alkalmas arra, hogy az elemzés eredményeit áttekinthető, szűrhető és mások számára is könnyen értelmezhető riport formájában mutassuk be. Nem programozási nyelv: grafikus felülete mellett a Power Query az adat-előkészítést, a DAX (Data Analysis Expressions) pedig a számított oszlopok és mértékek létrehozását támogatja.</p>
+</div>
+</div>
+<div class="node" onclick="toggleNode(this)">
+<div class="node-title">A Power BI-alapú elemzési folyamat</div>
+<p class="node-text">A Power BI-projekt egymásra épülő lépésekből áll: az adatforrások betöltésétől az adatmodell és a számítások kialakításán át az interaktív riport elkészítéséig.</p>
+<div class="node-more">
+<p><strong>Egy tipikus folyamat fő lépései:</strong></p>
+<ul>
+<li><strong>Adatbetöltés:</strong> Excel-, CSV-, adatbázis- vagy más adatforrás csatlakoztatása.</li>
+<li><strong>Adatelőkészítés – Power Query:</strong> adattípusok ellenőrzése, szűrés, tisztítás, átalakítás és szükség esetén táblák egyesítése.</li>
+<li><strong>Adatmodellezés:</strong> a táblák közötti kapcsolatok és a riporthoz szükséges struktúra kialakítása.</li>
+<li><strong>Számítások – DAX:</strong> új mértékek és számított értékek létrehozása, például összes látogatószám vagy éves változás.</li>
+<li><strong>Vizualizáció:</strong> diagramok, kártyák, táblázatok és interaktív szűrők elhelyezése a riportoldalakon.</li>
+<li><strong>Értelmezés és közzététel:</strong> az eredmények ellenőrzése, bemutatása és szükség esetén megosztása.</li>
+</ul>
+<p>A Power BI egyik fontos sajátossága, hogy a riport vizuális elemei közötti kapcsolatok és szűrők a felhasználó beavatkozására dinamikusan frissítik a megjelenített eredményeket.</p>
+</div>
+</div>
+<div class="node" onclick="toggleNode(this)">
+<div class="node-title">Példa – bemutatóhelyek látogatottságának elemzése</div>
+<p class="node-text">A mintaprojekt egy fiktív bemutatóhely-hálózat kilenc helyszínének 2018–2024 közötti látogatottsági adatait dolgozza fel. A cél az időbeli változások, a fenntartó szervezetek közötti különbségek és az egyes helyszínek teljesítményének áttekintése.</p>
+<div class="node-more">
+<p><strong>A konkrét Power BI-projekt fő elemei:</strong></p>
+<ul>
+<li><strong>Forrásadatok:</strong> a Helyszinek és Latogatasok táblák Excel-, illetve CSV-formátumban.</li>
+<li><strong>Power Query:</strong> az adatok betöltése, az adattípusok és az adatminőségi problémák ellenőrzése, előkészítés.</li>
+<li><strong>Adatmodell:</strong> kapcsolat a helyszíneket leíró és a látogatási adatokat tartalmazó táblák között.</li>
+<li><strong>DAX-mértékek:</strong> összes és érvényes látogatószám, helyszínszám, hiányzó és hibás adatok ellenőrzése, éves változás.</li>
+<li><strong>Riport:</strong> vezetői áttekintés és részletes adatok, szervezeti szűrési lehetőséggel.</li>
+<li><strong>Python-vizualizáció:</strong> a Power BI által átadott adatok Pandas és Matplotlib felhasználásával egyedi diagramként is megjeleníthetők.</li>
+</ul>
+<p>A projekt két fő riportoldala a vezetői áttekintést és a részletes, szűrhető adatvizsgálatot támogatja. A megoldás egyetlen folyamatban kapcsolja össze az adat-előkészítést, a modellezést, a mutatók számítását és az eredmények bemutatását.</p>
+<p><strong>Fontos:</strong> a kilenc bemutatóhely és a 2018–2024 közötti látogatottsági adatok fiktívek, oktatási és demonstrációs célúak; nem tekinthetők hivatalos turisztikai statisztikának.</p>
+<p><strong>Kapcsolódó projekt:</strong> a Power BI-riport (.pbix), a gyakorló adatállományok, a képernyőképek, a DAX-segédlet és a teljes projektleírás a <a href="https://github.com/sizo-DA/PowerBI_bemutatohelyek_latogatottsaga">Power BI mintaprojekt GitHub-tárhelyén</a> érhető el.</p>
+</div>
+</div>
+<div class="node" onclick="toggleNode(this)">
+<div class="node-title">A Power BI helye az adatelemző eszköztárban</div>
+<p class="node-text">A Power BI elsősorban az adatok modellezésére, az üzleti mutatók számítására és az eredmények interaktív bemutatására szolgál. A KNIME-hoz hasonlóan grafikus felületen támogatja a munkát, de központi szerepe a riportkészítés és az üzleti döntéstámogatás.</p>
+<div class="node-more">
+<p>Az eszközök egymást kiegészítve használhatók: az SQL adatbázisokból választja ki az adatokat, a Python és az R rugalmas programozható elemzéseket tesz lehetővé, a KNIME vizuális munkafolyamatok felépítésére alkalmas, a Power BI pedig az adatokból készített mutatókat és elemzési eredményeket interaktív riportban teszi hozzáférhetővé.</p>
+<p>A mintaprojekt azt is megmutatja, hogy a Power BI nem zárja ki a programozott feldolgozást: Python-kód is kapcsolható a riporthoz, miközben az adat-előkészítés és a számítások a Power Query és a DAX eszközeivel kezelhetők.</p>
+</div>
+</div>
+</div>
+</details>
+</div>
+
 </div>
 </details>
 </div>
