@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Természetvédelmi bemutatóhelyek látogatottságának elemzése | Adatelemzés</title>
+<style>
+:root{--bg:#f5f7fa;--line:#d7dee8;--muted:#526071}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#1f2937;font:16px/1.6 "Segoe UI",Arial,sans-serif}
+.container{max-width:1050px;margin:auto;padding:42px 24px 70px}
+h1{font-size:2.25rem;line-height:1.2;color:#172b4d;margin:0 0 12px}
+h2{color:#17345f;margin:28px 0 10px}
+h3{color:#17345f;margin:18px 0 8px}
+.intro{color:var(--muted);font-size:1.05rem;margin:0 0 24px}
+.site-nav{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 30px;padding:10px 0;border-bottom:1px solid var(--line)}
+.site-nav a,.link{padding:9px 15px;border:1px solid var(--line);border-radius:8px;color:#17345f;text-decoration:none;font-weight:700;background:#fff}
+.site-nav a[aria-current=page]{background:#e8f4ea;border-color:#9db8a2}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 24px rgba(16,24,40,.07);padding:22px;margin:18px 0}
+.meta,.caption{color:var(--muted);font-size:.92rem}
+.link{display:inline-block;margin:12px 8px 0 0;background:#e8f4ea}
+.hero{margin:22px 0;padding:14px;background:white;border:1px solid var(--line);border-radius:12px}
+.hero img{width:100%;height:auto;display:block}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.gallery figure{margin:0;padding:12px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.gallery img{width:100%;height:auto;display:block}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
+.stat strong{display:block;font-size:1.4rem;color:#17345f}
+.stat span{font-size:.88rem;color:var(--muted)}
+.flow{padding:14px 18px;background:#f7faf7;border-left:4px solid #9db8a2;border-radius:8px}
+footer{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted)}
+@media(max-width:720px){.container{padding:28px 14px 50px}h1{font-size:1.8rem}.gallery{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main class="container">
+<header>
+<p class="meta">Üzleti intelligencia · Vezetői riport · Power BI és Python</p>
+<h1>Természetvédelmi bemutatóhelyek látogatottságának elemzése</h1>
+<p class="intro">Többéves látogatottsági adatok feldolgozása, összehasonlítása és interaktív vezetői riport készítése Microsoft Power BI és Python segítségével.</p>
+</header>
+<nav class="site-nav" aria-label="Fő navigáció">
+<a href="index.html">Módszertan és eszközök</a>
+<a href="projects.html" aria-current="page">Projektek</a>
+</nav>
+<section class="card">
+<h2>A projekt célja</h2>
+<p>A mintaprojekt azt mutatja be, hogyan lehet több forrásból származó, többéves látogatottsági adatokat előkészíteni, adatmodellbe rendezni, mutatókkal elemezni, majd interaktív, vezetői döntéstámogató riportban megjeleníteni.</p>
+<p>A példa egy fiktív természetvédelmi szervezeti környezetet modellez. Az adatok oktatási és demonstrációs célúak, nem hivatalos intézményi statisztikák.</p>
+<h2>Az adatelemzési folyamat</h2>
+<div class="flow"><strong>Excel / CSV adatforrások</strong> → <strong>Power Query adattisztítás</strong> → <strong>Adatmodell</strong> → <strong>DAX-mértékek</strong> → <strong>Power BI-riport</strong> → <strong>Értelmezés és döntéstámogatás</strong></div>
+<p>A helyszínek és a látogatottsági adatok a <code>HelyszinID</code> mezőn keresztül kapcsolódnak. A Power Query az adatok betöltését és előkészítését támogatja, a DAX-mértékek pedig a látogatószámok, a bemutatóhelyek száma és az átlagos látogatottság számítását teszik lehetővé.</p>
+<h2>A projekt főbb adatai</h2>
+<div class="stats">
+<div class="stat"><strong>9</strong><span>bemutatóhely</span></div>
+<div class="stat"><strong>2018–2024</strong><span>vizsgált időszak</span></div>
+<div class="stat"><strong>3</strong><span>szervezet: BNPI, DINP, ÖNPI</span></div>
+<div class="stat"><strong>655 032</strong><span>összes látogató</span></div>
+</div>
+<h3>Látogatók szervezetenként</h3>
+<ul>
+<li>BNPI: 306 486 fő</li>
+<li>DINP: 185 258 fő</li>
+<li>ÖNPI: 163 288 fő</li>
+</ul>
+<h2>A Power BI-riport</h2>
+<p>A riport két oldala egymást kiegészítve mutatja be az adatokat. A <strong>Vezetői áttekintés</strong> kártyákat, éves trendeket, bemutatóhelyi rangsort és Python-alapú diagramot tartalmaz. A <strong>Részletes adatok</strong> oldal táblázatos formában teszi vizsgálhatóvá a helyszínek éves látogatottságát. A szervezeti szeletelő mindkét oldalon használható.</p>
+<h3>Vezetői áttekintés – összes szervezet</h3>
+<figure class="hero">
+<img src="https://raw.githubusercontent.com/sizo-DA/PowerBI_bemutatohelyek_latogatottsaga/main/powerbi/screenshots/01_vezetoi_attekintes.PNG" alt="Power BI vezetői áttekintés az összes szervezet látogatottsági adataival">
+<figcaption class="caption">Éves látogatottsági trend, bemutatóhelyi rangsor, fő mutatószámok és Python-vizualizáció.</figcaption>
+</figure>
+<h3>Vezetői áttekintés – BNPI szűrés</h3>
+<figure class="hero">
+<img src="https://raw.githubusercontent.com/sizo-DA/PowerBI_bemutatohelyek_latogatottsaga/main/powerbi/screenshots/03_vezetoi_attekintes_BNPI.PNG" alt="Power BI vezetői áttekintés BNPI szervezetre szűrve">
+<figcaption class="caption">A riport a kiválasztott szervezet adataira szűkül.</figcaption>
+</figure>
+<h3>Részletes adatok</h3>
+<div class="gallery">
+<figure><img src="https://raw.githubusercontent.com/sizo-DA/PowerBI_bemutatohelyek_latogatottsaga/main/powerbi/screenshots/02_reszletes_adatok.PNG" alt="A bemutatóhelyek éves látogatottsági adatai táblázatos nézetben"><figcaption class="caption">Részletes adatok – teljes adatkészlet.</figcaption></figure>
+<figure><img src="https://raw.githubusercontent.com/sizo-DA/PowerBI_bemutatohelyek_latogatottsaga/main/powerbi/screenshots/04_reszletes_adatok_BNPI.PNG" alt="A részletes adatok BNPI szervezetre szűrve"><figcaption class="caption">Részletes adatok – BNPI szűrés.</figcaption></figure>
+</div>
+<h2>Python-integráció</h2>
+<p>A Power BI-riport egyik vizualizációja Python-kóddal készül. A Power BI által átadott Pandas DataFrame felhasználásával a program szervezetenként összesíti az éves látogatottsági adatokat, majd Matplotlib segítségével vonaldiagramot rajzol. A vizualizáció a riport szervezeti szűrésére is reagál.</p>
+<h2>Alkalmazott eszközök</h2>
+<ul>
+<li>Microsoft Power BI Desktop – adatmodell, mértékek és interaktív riport</li>
+<li>Power Query – adatbetöltés, adattisztítás és előkészítés</li>
+<li>DAX – számított mutatók és szűréskezelés</li>
+<li>Python, Pandas és Matplotlib – adatkezelés és egyedi vizualizáció</li>
+<li>Excel és CSV – gyakorló adatforrások</li>
+<li>Jupyter Notebook – előzetes adatellenőrzés</li>
+</ul>
+<h2>Letölthető állományok és forráskód</h2>
+<p>A GitHub-adattár tartalmazza a Power BI-riportot, a bemeneti adatállományokat, az előzetes adatellenőrző notebookot, a dokumentációt és a riport képernyőképeit.</p>
+<a class="link" href="https://github.com/sizo-DA/PowerBI_bemutatohelyek_latogatottsaga" target="_blank" rel="noopener">Power BI-projekt a GitHubon</a>
+<a class="link" href="https://github.com/sizo-DA/PowerBI_bemutatohelyek_latogatottsaga/blob/main/report/Bemutatohelyek_riport.pbix" target="_blank" rel="noopener">Power BI-riport (.pbix)</a>
+<a class="link" href="projects.html">Vissza a projektekhez</a>
+</section>
+<footer>Természetvédelmi bemutatóhelyek látogatottságának elemzése · Power BI és Python</footer>
+</main>
+</body>
+</html>
