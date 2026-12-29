@@ -838,7 +838,7 @@
 <details>
 <summary>Adatelemzés matematikája</summary>
 <div class="children">
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">LA – Lineáris algebra</div>
 <p class="node-text">A lineáris algebra az adatelemzés és a gépi tanulás egyik matematikai alapja: vektorokkal, mátrixokkal, lineáris transzformációkkal és ezek geometriai jelentésével foglalkozunk.</p>
 <div class="node-more"><p>A lineáris algebra az adatelemzés egyik fontos matematikai alapja: segítségével az adatokat vektorokkal és mátrixokkal írhatjuk le, a közöttük lévő távolságokat, irányokat és kapcsolatokat pedig matematikailag kezelhetjük. Ebben a részben megismerjük a <strong>vektor, mátrix, skalárszorzat, vektorhossz, norma, távolság, lineáris kombináció, ortogonalitás és mátrixműveletek</strong> fogalmait, valamint azt, hogyan kapcsolódnak ezek az adatelemzés gyakorlati feladataihoz.</p>
@@ -854,7 +854,7 @@
 <p>Teljes oszloprangú X mátrix esetén a legkisebb négyzetek módszerének klasszikus zárt alakú megoldása:<div class="equation">β̂ = (XᵀX)⁻¹Xᵀy</div></p>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Korreláció és kovariancia</div>
 <p class="node-text">Megvizsgáljuk, hogyan mérhető két változó együttmozgása, és mit jelent a kovariancia, illetve a korreláció.</p>
 <div class="node-more"><p>A korreláció és a kovariancia két változó együttmozgását írja le, és fontos eszköz annak vizsgálatára, hogy az egyik változó növekedése vagy csökkenése milyen kapcsolatban áll a másik változóval. A kovariancia az együttmozgás irányát és nagyságát a két változó mértékegységének szorzatában fejezi ki, míg a Pearson-korreláció ezt standardizálja, így az együttható −1 és +1 közé esik.</p>
@@ -938,7 +938,7 @@
 </div>
 <p>A korrelációs mátrix több változó páronkénti kapcsolatát egyetlen táblázatban foglalja össze. Az EDA során ezt a gondolkodást használjuk a változók kapcsolatainak feltárására, a részletes hipotézisvizsgálat és a statisztikai következtetés pedig a későbbi statisztikai elemzési részekhez kapcsolódik.</p></div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Regresszió matematikai alapjai</div>
 <p class="node-text">A regresszió segítségével egy vagy több változó alapján próbálunk megmagyarázni vagy becsülni egy célváltozót.</p>
 <div class="node-more"><p>A lineáris regresszió egy célváltozó és egy vagy több magyarázó változó közötti kapcsolat matematikai modellje. Az egyszerű lineáris regresszió alapgondolata, hogy az adatpontokhoz olyan egyenest keresünk, amely a lehető legjobban közelíti a megfigyelt értékeket.</p>
@@ -1037,7 +1037,7 @@
 <div class="equation">ŷ = Xβ</div>
 <p>A regresszióhoz kapcsolódó modellillesztést, maradékelemzést, determinációs együtthatót és statisztikai feltételeket később részletesebben tárgyaljuk; itt a matematikai összefüggés és a modell logikája a lényeg.</p></div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Gépi tanulás matematikai alapjai</div>
 <p class="node-text">Összekapcsoljuk a korábbi matematikai ismereteket a gépi tanulás alapfogalmaival: tanítóadat, célváltozó, tulajdonság, modell, paraméter és predikció.</p>
 <div class="node-more"><p>A gépi tanulás matematikai alapjainál az eddig megismert vektoros, mátrixos és statisztikai gondolkodást kapcsoljuk össze a <strong>modell tanításának</strong> fogalmával. A modell a bemeneti adatok és a célváltozó közötti kapcsolatot próbálja megtanulni úgy, hogy egy választott veszteségfüggvényt csökkentsen.</p>
@@ -1122,14 +1122,14 @@
 <details>
 <summary>SQL</summary>
 <div class="children">
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">SQL és a relációs adatbázisok szerepe</div>
 <p class="node-text">Az SQL (Structured Query Language) a relációs adatbázisok kezelésének és lekérdezésének szabványos nyelve. Lehetővé teszi a nagyobb adathalmazok strukturált tárolását, lekérdezését, szűrését, összekapcsolását és összesítését. Az adatelemzési folyamatban az SQL segítségével az adatbázisokban tárolt adatok előkészíthetők és elemzésre alkalmas formába rendezhetők. A Python és az R mellett fontos eszközt jelent az adatfeldolgozás és az elemzés különböző szakaszaiban.</p>
 <div class="node-more">
 <p>A bemutatott modell a Dell Precision 3620 fejlesztői környezetben használt PostgreSQL adatbázis-kezelőhöz kapcsolódik. A példa célja az adatbázis, az SQL és a Python közötti kapcsolat szemléltetése; nem egy éles, telepített adatbázis dokumentációja.</p>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Adatbázismodell – magyarországi települések</div>
 <p class="node-text">A mintaadatbázis három, egymással kapcsolatban álló táblában tárolja a települések alapadatait, a vármegyék törzsadatait és a földrajzi koordinátákat.</p>
 <div class="node-more">
@@ -1178,7 +1178,7 @@ CREATE TABLE koordinatak (
 );</code></pre>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">SQL-lekérdezés – Vas vármegye települései</div>
 <p class="node-text">A példa három tábla összekapcsolásával listázza Vas vármegye településeit, népességüket és földrajzi koordinátáikat.</p>
 <div class="node-more">
@@ -1204,7 +1204,7 @@ ORDER BY t.telepules_nev;</code></pre>
 </ul>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Python-kapcsolat – SQL-lekérdezés futtatása</div>
 <p class="node-text">A Python-program csatlakozik a PostgreSQL-adatbázishoz, végrehajtja az SQL-lekérdezést, majd az eredményt Pandas DataFrame formájában olvassa be.</p>
 <div class="node-more">
@@ -1252,7 +1252,7 @@ Sárvár&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 14500&nbsp;
 <p>A kapcsolati karakterláncban szereplő felhasználónév, jelszó, adatbázisnév és a mintaadatok szemléltető értékek. A kód a folyamatot mutatja be; a tényleges futtatáshoz a helyi PostgreSQL-környezethez és az adatmodellhez kell igazítani.</p>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Az adatfeldolgozás teljes folyamata</div>
 <p class="node-text">Az adatbázisban tárolt adatok SQL-lekérdezéssel kiválaszthatók, Python segítségével beolvashatók, majd további elemzésre és vizualizációra használhatók.</p>
 <div class="node-more">
@@ -1271,14 +1271,14 @@ Sárvár&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 14500&nbsp;
 <details>
 <summary>KNIME</summary>
 <div class="children">
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">A KNIME szerepe az adatelemzésben</div>
 <p class="node-text">A KNIME Analytics Platform grafikus, munkafolyamat-alapú adatelemző környezet. Lehetővé teszi, hogy az adatbeolvasás, -szűrés, -átalakítás, -összesítés, modellezés és vizualizáció egymáshoz kapcsolt, végrehajtható lépésekből épüljön fel. A folyamatot csomópontok (node-ok) és az őket összekötő kapcsolatok jelenítik meg, ezért a feldolgozás programkód írása nélkül is áttekinthetően kialakítható és dokumentálható.</p>
 <div class="node-more">
 <p>A KNIME különösen hasznos lehet adatfeldolgozási folyamatok gyors összeállítására, ismételhető elemzésekre és olyan munkafolyamatok bemutatására, ahol fontos, hogy az egyes lépések vizuálisan is követhetők legyenek. A grafikus felület nem zárja ki a programozást: szükség esetén Python-, R- és SQL-alapú lépések is beilleszthetők a munkafolyamatba.</p>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">A munkafolyamat felépítése</div>
 <p class="node-text">A KNIME-folyamat egymáshoz kapcsolt csomópontokból áll. Minden csomópont egy jól meghatározott adatfeldolgozási vagy elemzési műveletet végez, a kimenetét pedig a következő lépés bemeneteként adja tovább.</p>
 <div class="node-more">
@@ -1293,7 +1293,7 @@ Sárvár&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 14500&nbsp;
 <p>A munkafolyamat végrehajtásakor a KNIME a kapcsolatok mentén továbbítja az adatokat. A csomópontok beállításai és végrehajtási állapotai a projekt részeként megőrizhetők.</p>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Példa – turisztikai látogatottsági adatok feldolgozása</div>
 <p class="node-text">A bemutatott KNIME-projekt egy kilenc rekordból álló, szemléltető adatkészlet három bemutatóhelyének 2022–2024 közötti látogatószámait dolgozza fel. A folyamat két külön elemzési ágban összesít: bemutatóhelyenként, illetve évenként.</p>
 <div class="node-more">
@@ -1310,7 +1310,7 @@ Sárvár&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 14500&nbsp;
 <p><strong>Kapcsolódó projekt:</strong> a teljes munkafolyamat, a képernyőképek, a bemeneti CSV és az eredményfájl a honlap <a href="project-tourism-visitors-knime.html">Turisztikai látogatottság elemzése</a> projektoldalán érhető el.</p>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">A KNIME helye az adatelemző eszköztárban</div>
 <p class="node-text">A KNIME nem egy hagyományos programozási nyelv, hanem grafikus adatfeldolgozási és elemzési platform. A Python és az R kódalapú rugalmasságát, valamint az SQL adatbázis-lekérdezési képességeit kiegészítheti egy áttekinthető, vizuálisan szerkeszthető munkafolyamattal.</p>
 <div class="node-more">
@@ -1326,7 +1326,7 @@ Sárvár&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 14500&nbsp;
 <details>
 <summary>Python</summary>
 <div class="children">
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Python alapismeretek</div>
 <p class="node-text">Változók, adattípusok, vezérlési szerkezetek, függvények és adatszerkezetek használata.</p>
 <div class="node-more">
@@ -1367,7 +1367,7 @@ adat = {"év": 2025, "vendég": 1250}</code></pre>
 </div>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Egy egyszerű programozási példa</div>
 <p class="node-text">Egy elemzési feladatot kisebb, programozható lépésekre bontunk.</p>
 <div class="node-more">
@@ -1408,7 +1408,7 @@ print("Napi átlagos vendégszám:", round(napi_atlag, 2))</code></pre>
 <p>Ez a szerkezet jól mutatja az adatelemzési programozási gondolkodás lényegét: a feladatot először részekre bontjuk, majd minden lépéshez külön, ellenőrizhető kódot és eredményt rendelünk. Jupyter Notebookban ugyanez a logika külön cellákban jelenik meg, így a magyarázat, a kód és a futási eredmény egymás mellett követhető.</p>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Adatok vizualizációja</div>
 <p class="node-text">Egy látványos, 3D-szerű pontdiagram segítségével több változó együttes kapcsolatát tesszük áttekinthetővé.</p>
 <div class="node-more">
@@ -1538,7 +1538,7 @@ print("Napi átlagos vendégszám:", round(napi_atlag, 2))</code></pre>
 <details>
 <summary>R</summary>
 <div class="children">
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">R alapismeretek</div>
 <p class="node-text">Az R egy statisztikai és adatelemzési célokra széles körben használt programozási nyelv, amely különösen erős a statisztikai számításokban és az adatvizualizációban.</p>
 <div class="node-more">
@@ -1582,7 +1582,7 @@ adat &lt;- list(év = 2025, vendeg = 1250)</code></pre>
 </div>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Egy egyszerű programozási példa</div>
 <p class="node-text">Egy rövid, logikai lépésekre bontott R-program bemutatása az adatok beolvasásától a számításokon át az eredmények megjelenítéséig.</p>
 <div class="node-more">
@@ -1624,7 +1624,7 @@ cat("Napi átlagos vendégszám:", round(napi_atlag, 2), "\n")</code></pre>
 <p>Az R-ben is ugyanaz az alapvető elemzői gondolkodás jelenik meg: a feladatot logikai lépésekre bontjuk, minden lépéshez külön kódot rendelünk, majd ellenőrizzük és megjelenítjük az eredményt. Jupyter Notebook környezetben ez a folyamat cellákra bontható, miközben R Markdown vagy más R-alapú notebook-megoldás is használható hasonló célra.</p>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Adatok vizualizációja</div>
 <p class="node-text">Egy buborékdiagram segítségével több változó együttes kapcsolatát tesszük áttekinthetővé.</p>
 <div class="node-more">
@@ -1754,14 +1754,14 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 <details>
 <summary>Power BI</summary>
 <div class="children">
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">A Power BI szerepe az adatelemzésben</div>
 <p class="node-text">A Microsoft Power BI olyan üzleti intelligencia- és adatelemző platform, amellyel különböző adatforrásokból egységes adatmodell, számított mutatók és interaktív riportok készíthetők. A Power BI Desktopban az adatbetöltés, az előkészítés, a modellezés és a vizualizáció egy összefüggő munkafolyamat része.</p>
 <div class="node-more">
 <p>A Power BI különösen alkalmas arra, hogy az elemzés eredményeit áttekinthető, szűrhető és mások számára is könnyen értelmezhető riport formájában mutassuk be. Nem programozási nyelv: grafikus felülete mellett a Power Query az adat-előkészítést, a DAX (Data Analysis Expressions) pedig a számított oszlopok és mértékek létrehozását támogatja.</p>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">A Power BI-alapú elemzési folyamat</div>
 <p class="node-text">A Power BI-projekt egymásra épülő lépésekből áll: az adatforrások betöltésétől az adatmodell és a számítások kialakításán át az interaktív riport elkészítéséig.</p>
 <div class="node-more">
@@ -1777,7 +1777,7 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 <p>A Power BI egyik fontos sajátossága, hogy a riport vizuális elemei közötti kapcsolatok és szűrők a felhasználó beavatkozására dinamikusan frissítik a megjelenített eredményeket.</p>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Példa – bemutatóhelyek látogatottságának elemzése</div>
 <p class="node-text">A mintaprojekt egy fiktív bemutatóhely-hálózat kilenc helyszínének 2018–2024 közötti látogatottsági adatait dolgozza fel. A cél az időbeli változások, a fenntartó szervezetek közötti különbségek és az egyes helyszínek teljesítményének áttekintése.</p>
 <div class="node-more">
@@ -1795,7 +1795,7 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 <p><strong>Kapcsolódó projekt:</strong> a Power BI-riport (.pbix), a gyakorló adatállományok, a képernyőképek, a DAX-segédlet és a teljes projektleírás a <a href="https://github.com/sizo-DA/PowerBI_bemutatohelyek_latogatottsaga">Power BI mintaprojekt GitHub-tárhelyén</a> érhető el.</p>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">A Power BI helye az adatelemző eszköztárban</div>
 <p class="node-text">A Power BI elsősorban az adatok modellezésére, az üzleti mutatók számítására és az eredmények interaktív bemutatására szolgál. A KNIME-hoz hasonlóan grafikus felületen támogatja a munkát, de központi szerepe a riportkészítés és az üzleti döntéstámogatás.</p>
 <div class="node-more">
@@ -1821,7 +1821,7 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 <details>
 <summary>Rune Pettersson adatvizualizációs elmélete</summary>
 <div class="children">
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Rune Pettersson információtervezési modellje</div>
 <p class="node-text">Rune Pettersson megközelítése szerint az információtervezés interdiszciplináris tevékenység: a tartalom, a nyelv, a forma, a befogadó, a kognitív feldolgozás és az információminőség együtt határozza meg, hogy egy üzenet mennyire érthető és használható.</p>
 <div class="node-more">
@@ -1847,7 +1847,7 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 </div>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">A hét nagy elmélet</div>
 <p class="node-text">A hét nézőpont az információ megtervezésének teljes folyamatát vizsgálja: a belső tervezési logikától a vizuális megjelenítésen át a befogadásig.</p>
 <div class="node-more">
@@ -1862,7 +1862,7 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 </ol>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Harmincegy kapcsolódó elmélet, modell és alapelv</div>
 <p class="node-text">A hét fő elmélethez kapcsolódó témák öt csoportba rendezhetők. Az alábbi válogatás a szerző munkáiból összeállított tematikus áttekintés, nem Pettersson által hivatalosan rögzített, zárt harmincegyes lista.</p>
 <div class="node-more">
@@ -1914,7 +1914,7 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 </ol>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Szemléltető példák és Gestalt-elv</div>
 <p class="node-text">A vizuális közlés hatását nemcsak az ábrázolt adatok, hanem az elemek elrendezése, egymáshoz való viszonya és a néző észlelése is alakítja.</p>
 <div class="node-more">
@@ -1937,7 +1937,7 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 </div>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Gyakorlati alkalmazás az adatvizualizációban</div>
 <p class="node-text">Az elméleti szempontok a konkrét diagramtervezésben ellenőrizhető döntésekké alakíthatók.</p>
 <div class="node-more">
@@ -1951,7 +1951,7 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 </ol>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Források és értelmezési megjegyzés</div>
 <p class="node-text">A bemutatott keret Pettersson információtervezési munkáira épül; a modell az információtervezés tágabb területét tárgyalja, nem kizárólag a statisztikai adatvizualizációt.</p>
 <div class="node-more">
@@ -1971,7 +1971,7 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 <details>
 <summary>Colin Ware információábrázolási elmélete</summary>
 <div class="children">
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">A könyv szemlélete és a vizuális feldolgozás modellje</div>
 <p class="node-text">Colin Ware <em>Information Visualization: Perception for Design</em> című könyve azt mutatja be, hogyan alkalmazhatók a látáskutatás és az emberi megismerés eredményei hatékony információvizualizációk tervezésére. A jó ábra segít gyorsan észrevenni a mintázatokat, összehasonlítani az értékeket és következtetéseket levonni.</p>
 <div class="node-more">
@@ -1986,7 +1986,7 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 </div>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">A könyv tizenkét fejezete</div>
 <p class="node-text">A könyv a vizuális észlelés feltételeitől és alapmechanizmusaitól halad az interaktív vizualizációkig és a kognitívan hatékony tervezésig.</p>
 <div class="node-more">
@@ -2006,7 +2006,7 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 </ol>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Tíz gyakorlati vizualizációs tervezési alapelv</div>
 <p class="node-text">A könyv észlelési szempontjai konkrét tervezési döntésekké alakíthatók. Az alábbi elvek a diagramok olvashatóságát, értelmezhetőségét és feladathoz illeszkedését támogatják.</p>
 <div class="node-more">
@@ -2043,7 +2043,7 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 </div>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Gestalt-csoportosítás és interaktív kiemelés</div>
 <p class="node-text">Az elemek közötti térköz csoportokat jelezhet, az interaktív kijelölés pedig több összekapcsolt nézetben is láthatóvá teheti a kiválasztott adatokat.</p>
 <div class="node-more">
@@ -2065,7 +2065,7 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 </div>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Alkalmazás az adatelemzési eszközökben</div>
 <p class="node-text">Ware észlelési alapelvei közvetlenül felhasználhatók a Python-, R-, KNIME- és Power BI-alapú elemzésekben is.</p>
 <div class="node-more">
@@ -2077,7 +2077,7 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 </ul>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Források és további olvasmányok</div>
 <p class="node-text">Az összefoglaló Colin Ware könyvének negyedik kiadására és a témához kapcsolódó szakirodalomra épül.</p>
 <div class="node-more">
@@ -2098,6 +2098,13 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 
 
 <p>A tanulmány fő üzenete, hogy az InfoVis területén létrejött rendszerek és tervezési módszerek mögött szükség van általánosítható fogalmi tudásra. Az adatgyűjtés és a kísérlet önmagában még nem elmélet: a megfigyelésekből magyarázatot kell alkotni, majd azt kritikusan ellenőrizni.</p>
+<figure class="theory-figure"><svg viewBox="0 0 900 300" role="img" aria-label="A tanulmány három kérdésének és az öt elméletformának az áttekintése" style="width:100%;height:auto;display:block">
+<rect x="20" y="18" width="860" height="74" rx="12" fill="#e5eee8" stroke="#cbd9d0"/><text x="450" y="48" text-anchor="middle" font-size="20" font-weight="700" fill="#20302a">Információvizualizációs elméletalkotás</text><text x="450" y="73" text-anchor="middle" font-size="14" fill="#58665f">A jelenségek leírása · megértése · vizsgálata · tervezése</text>
+<path d="M450 92 V120 M155 120 H745 M155 120 V140 M450 120 V140 M745 120 V140" stroke="#789384" stroke-width="2" fill="none"/>
+<g><rect x="28" y="140" width="254" height="66" rx="10" fill="#f4f8f5" stroke="#cbd9d0"/><text x="155" y="168" text-anchor="middle" font-size="18" font-weight="700" fill="#2f6d52">WHAT</text><text x="155" y="190" text-anchor="middle" font-size="14" fill="#20302a">Mi az elmélet?</text></g>
+<g><rect x="323" y="140" width="254" height="66" rx="10" fill="#f4f8f5" stroke="#cbd9d0"/><text x="450" y="168" text-anchor="middle" font-size="18" font-weight="700" fill="#2f6d52">WHY</text><text x="450" y="190" text-anchor="middle" font-size="14" fill="#20302a">Miért van rá szükség?</text></g>
+<g><rect x="618" y="140" width="254" height="66" rx="10" fill="#f4f8f5" stroke="#cbd9d0"/><text x="745" y="168" text-anchor="middle" font-size="18" font-weight="700" fill="#2f6d52">HOW</text><text x="745" y="190" text-anchor="middle" font-size="14" fill="#20302a">Hogyan fejleszthető?</text></g>
+<path d="M155 206 V230 H745 V206 M450 230 V248" stroke="#789384" stroke-width="2" fill="none"/><rect x="170" y="248" width="560" height="40" rx="9" fill="#2f6d52"/><text x="450" y="274" text-anchor="middle" font-size="16" font-weight="700" fill="white">5 elméletforma: törvény · modell · keretrendszer · taxonómia · értelmezés</text></svg><figcaption>A tanulmány szerkezete és az öt elméletforma. Saját, magyarázó ábra.</figcaption></figure>
 <div class="mini-chart">
 <div class="mini-chart-title">Az információvizualizációs elméletalkotás három kérdése</div>
 <div class="eda-part-title">WHAT – Mi az elmélet?</div>
@@ -2108,14 +2115,14 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 <p>Jelenség meghatározása · fogalmi keret · elméleti ötlet · hipotézis · vizsgálat · értékelés</p>
 </div>
 
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">1. WHAT – Mit nevezhetünk elméletnek?</div>
 <p class="node-text">Az elméletalkotás közös eleme az általánosítás: a kutató több, elsőre különböző jelenségben közös mintázatot, kapcsolatot vagy magyarázó elvet keres. Liu és Stasko öt, egymást nem kizáró elméletformát különít el.</p>
 <div class="node-more">
 
 <div class="theory-content">
 
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">1.1. Law – Törvény</div>
 <p class="node-text">Meghatározott feltételek mellett ismétlődő szabályszerűséget ír le, és pontos megfogalmazás esetén előrejelzésre is alkalmas lehet. Példaként a Fitts-törvény és a Gestalt-észlelési elvek említhetők.</p>
 <div class="node-more">
@@ -2126,7 +2133,7 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 </div>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">1.2. Model – Modell</div>
 <p class="node-text">Egy folyamat, eljárás vagy működési mechanizmus fontos elemeit és kapcsolatait ábrázolja. Absztrakció: kiemeli a lényeges részeket, de szükségképpen egyszerűsít.</p>
 <div class="node-more">
@@ -2136,7 +2143,7 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 </div>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">1.3. Framework – Keretrendszer</div>
 <p class="node-text">A kutatás alapfeltevéseit, központi fogalmait és szemléletmódját rögzíti. Meghatározza, mit tekintünk fontosnak, és milyen kérdésekre összpontosítunk.</p>
 <div class="node-more">
@@ -2146,7 +2153,7 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 </div>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">1.4. Taxonomy – Taxonómia</div>
 <p class="node-text">Jelenségeket, adatokat, feladatokat vagy vizuális megoldásokat rendez kategóriákba. Közös szókészletet és áttekinthető osztályozást ad, de önmagában nem magyarázza meg, hogy egy megoldás miért működik.</p>
 <div class="node-more">
@@ -2156,7 +2163,7 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 </div>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">1.5. Interpretation – Értelmezés</div>
 <p class="node-text">Egy összetett jelenséghez új magyarázó nézőpontot kínál. Nem feltétlenül ad univerzális előrejelzést, de korábban figyelmen kívül hagyott összefüggéseket tehet láthatóvá.</p>
 <div class="node-more">
@@ -2166,13 +2173,14 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 </div>
 </div>
 </div>
+<figure class="theory-figure"><svg viewBox="0 0 900 270" role="img" aria-label="Az öt elméletforma különböző kérdéseket válaszol meg" style="width:100%;height:auto;display:block"><g font-family="system-ui,sans-serif"><rect x="12" y="12" width="876" height="246" rx="12" fill="#fbfcfb" stroke="#d8e0db"/><g fill="#e5eee8" stroke="#cbd9d0"><rect x="30" y="35" width="158" height="70" rx="9"/><rect x="205" y="35" width="158" height="70" rx="9"/><rect x="380" y="35" width="158" height="70" rx="9"/><rect x="555" y="35" width="158" height="70" rx="9"/><rect x="730" y="35" width="140" height="70" rx="9"/></g><g fill="#2f6d52" font-size="17" font-weight="700" text-anchor="middle"><text x="109" y="63">Törvény</text><text x="284" y="63">Modell</text><text x="459" y="63">Keretrendszer</text><text x="634" y="63">Taxonómia</text><text x="800" y="63">Értelmezés</text></g><g fill="#20302a" font-size="13" text-anchor="middle"><text x="109" y="85">Mi ismétlődik?</text><text x="284" y="85">Hogyan működik?</text><text x="459" y="85">Miből indulunk ki?</text><text x="634" y="85">Milyen típusok vannak?</text><text x="800" y="85">Hogyan érthető?</text></g><path d="M109 105 V145 H800 V105 M284 145 V168 M459 145 V168 M634 145 V168" stroke="#789384" stroke-width="2" fill="none"/><rect x="160" y="168" width="580" height="60" rx="10" fill="#2f6d52"/><text x="450" y="194" fill="white" text-anchor="middle" font-size="16" font-weight="700">Kiegészítő elméleti nézőpontok</text><text x="450" y="214" fill="white" text-anchor="middle" font-size="13">Egy kutatási probléma több elméletformával is vizsgálható.</text></g></svg><figcaption>Az öt elméletforma összehasonlítása. Saját, magyarázó ábra.</figcaption></figure>
 <p><strong>Összefoglalás:</strong> a törvény azt kérdezi, mi ismétlődik; a modell, hogyan működik; a keretrendszer, miből indulunk ki; a taxonómia, milyen típusok vannak; az értelmezés pedig azt, hogyan érthető a jelenség.</p>
 </div>
 
 </div>
 </div>
 
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">2. WHY – Miért van szükség elméletekre?</div>
 <p class="node-text">Az elméletek nem azért szükségesek, hogy minden tervezési döntést egyetlen szabályból vezessünk le. Feladatuk a gyakorlati tapasztalatok mögötti összefüggések megértése és az eredmények általánosítása.</p>
 <div class="node-more">
@@ -2191,9 +2199,10 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 </div>
 </div>
 
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">3. HOW – Hogyan fejleszthetők az elméletek?</div>
 <p class="node-text">A kiindulópont a vizsgált jelenség és a kutatási kérdés pontos meghatározása. Ezt követi a fogalmi keret kialakítása, a magyarázat megalkotása, az ellenőrizhető következmények levezetése, majd a vizsgálat és a kritikai értékelés.</p>
+<figure class="theory-figure"><svg viewBox="0 0 900 300" role="img" aria-label="Az elméletfejlesztés iteratív folyamata" style="width:100%;height:auto;display:block"><g font-family="system-ui,sans-serif"><rect x="15" y="12" width="870" height="276" rx="12" fill="#fbfcfb" stroke="#d8e0db"/><g fill="#e5eee8" stroke="#cbd9d0"><rect x="35" y="38" width="245" height="62" rx="9"/><rect x="328" y="38" width="245" height="62" rx="9"/><rect x="621" y="38" width="245" height="62" rx="9"/><rect x="621" y="185" width="245" height="62" rx="9"/><rect x="328" y="185" width="245" height="62" rx="9"/><rect x="35" y="185" width="245" height="62" rx="9"/></g><g fill="#2f6d52" font-size="15" font-weight="700" text-anchor="middle"><text x="157" y="64">1. Jelenség és kérdés</text><text x="450" y="64">2. Fogalmi keret</text><text x="743" y="64">3. Elméleti ötlet</text><text x="743" y="211">4. Hipotézis / modell</text><text x="450" y="211">5. Empirikus vizsgálat</text><text x="157" y="211">6. Értékelés és finomítás</text></g><g fill="#20302a" font-size="12" text-anchor="middle"><text x="157" y="83">Mit akarunk megérteni?</text><text x="450" y="83">Fogalmak, feltevések</text><text x="743" y="83">Kreatív magyarázatalkotás</text><text x="743" y="230">Ellenőrizhető állítás</text><text x="450" y="230">Adat, megfigyelés, kísérlet</text><text x="157" y="230">Megerősítés, cáfolat, módosítás</text></g><g stroke="#789384" stroke-width="2.5" fill="none"><path d="M280 69 H328 M573 69 H621 M743 100 V185 M621 216 H573 M328 216 H280"/><path d="M35 216 H18 V69 H35"/></g><g fill="#789384"><path d="M320 64 L328 69 L320 74Z M613 64 L621 69 L613 74Z M738 177 L743 185 L748 177Z M581 211 L573 216 L581 221Z M288 211 L280 216 L288 221Z M30 64 L35 69 L30 74Z"/></g><text x="450" y="274" fill="#58665f" font-size="12" text-anchor="middle">Iteratív folyamat: az eredmények új kutatási kérdésekhez és elméleti módosításokhoz vezethetnek.</text></g></svg><figcaption>Az elméletfejlesztés lehetséges, ismétlődő lépései. Saját, összefoglaló ábra.</figcaption></figure>
 <div class="node-more">
 
 <div class="theory-content">
@@ -2212,7 +2221,7 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 </div>
 </div>
 
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">4. Gyakorlati alkalmazás egy adatelemzési projekten</div>
 <p class="node-text">Tegyük fel, hogy több bemutatóhely 2018–2024 közötti látogatószámát vizsgáljuk, és azt keressük, hogy a települési elhelyezkedés, a megközelíthetőség vagy a bemutatóhely típusa összefügg-e a látogatottsággal.</p>
 <div class="node-more">
@@ -2232,7 +2241,7 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 </div>
 </div>
 
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">5. Kapcsolódás Pettersson és Ware munkáihoz</div>
 <p class="node-text">A három feldolgozott szerző egymást kiegészítő szintről közelíti meg az információvizualizációt:</p>
 <div class="node-more">
@@ -2250,7 +2259,7 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 </div>
 </div>
 
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">6. Források és további olvasmányok</div>
 <p class="node-text" class="muted">Ez az oldal a 2010-es workshop-tanulmány magyar nyelvű, oktatási célú összefoglalója és parafrázisa. Nem teljes fordítás és nem helyettesíti az eredeti publikációt. Az ábrák saját, magyarázó célú illusztrációk.</p>
 <div class="node-more">
@@ -2278,7 +2287,7 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 <details>
 <summary>EDA: Exploratory Data Analysis - feltáró adatelemzés</summary>
 <div class="children">
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Pandas – az adatok kezelése</div>
 <p class="node-text">A Pandas segítségével megtanuljuk az Excel-, CSV- és egyéb strukturált adatok beolvasását, tisztítását, átalakítását és elemzésre való előkészítését.</p>
 <div class="node-more">
@@ -2307,7 +2316,7 @@ print(eredmeny)</code></pre>
 </div>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Adatállomány megismerése</div>
 <p class="node-text">A változók, adatszerkezet és az alapvető statisztikai jellemzők feltárása.</p>
 <div class="node-more">
@@ -2335,7 +2344,7 @@ print(adat.describe())</code></pre>
 </div>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Hiányzó és hibás adatok</div>
 <p class="node-text">Hiányzó, nulla, negatív vagy egyéb problémás értékek azonosítása és kezelése.</p>
 <div class="node-more">
@@ -2369,7 +2378,7 @@ print(adat)</code></pre>
 </div>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Kiugró értékek</div>
 <p class="node-text">Outlierek felismerése és értelmezése például IQR-alapú módszerrel.</p>
 <div class="node-more">
@@ -2401,7 +2410,7 @@ print("Kiugró értékek:", kiugro.tolist())</code></pre>
 </div>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Összefüggések feltárása</div>
 <p class="node-text">Változók közötti kapcsolatok keresése statisztikai és vizuális módszerekkel.</p>
 <div class="node-more">
@@ -2428,7 +2437,7 @@ print("Pearson-korreláció:", round(r, 2))</code></pre>
 </div>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Csoportosítás és aggregálás</div>
 <p class="node-text">Az adatok csoportosítása, összesítése és csoportszintű mutatók készítése az EDA során.</p>
 <div class="node-more">
@@ -2469,7 +2478,7 @@ print(eredmeny)</code></pre>
 <div class="branch">
 <details><summary>DV: Data Visualization - adatvizualizáció</summary>
 <div class="children">
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Eloszlások</div>
 <p class="node-text">Hisztogramok és egyéb diagramok segítségével vizsgáljuk az adatok eloszlását.</p>
 <div class="node-more">
@@ -2535,7 +2544,7 @@ plt.show()</code></pre>
 </div>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Összehasonlítások</div>
 <p class="node-text">Oszlop- és boxplotokkal mutatjuk be a csoportok közötti különbségeket.</p>
 <div class="node-more">
@@ -2606,7 +2615,7 @@ plt.show()</code></pre>
 </div>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Összefüggések</div>
 <p class="node-text">Scatter plotokkal és más vizualizációkkal tárjuk fel a változók kapcsolatát.</p>
 <div class="node-more">
@@ -2685,7 +2694,7 @@ plt.show()</code></pre>
 </div>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Adatvizualizáció értelmezése</div>
 <p class="node-text">A megfelelő diagram kiválasztása és az eredmények korrekt kommunikációja.</p>
 <div class="node-more">
@@ -2786,7 +2795,7 @@ plt.show()</code></pre>
 <details>
 <summary>Statisztikai elemzés és hipotézisvizsgálat</summary>
 <div class="children">
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Leíró statisztika</div>
 <p class="node-text">Átlag, medián, szórás, kvartilisek és egyéb összefoglaló mutatók.</p>
 <div class="node-more">
@@ -2857,7 +2866,7 @@ print("Q3:", latogatok.quantile(0.75))</code></pre>
 </div>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Hipotézisvizsgálat</div>
 <p class="node-text">Statisztikai állítások vizsgálata formális tesztekkel.</p>
 <div class="node-more">
@@ -2928,7 +2937,7 @@ print("Döntés:", "szignifikáns eltérés" if p &lt; 0.05
 </div>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Nemparaméteres módszerek</div>
 <p class="node-text">Például a Kruskal–Wallis-teszt használata megfelelő helyzetekben.</p>
 <div class="node-more">
@@ -3006,7 +3015,7 @@ print("p-érték:", round(p, 4))</code></pre>
 <details>
 <summary>Klaszterezés és szegmentáció</summary>
 <div class="children">
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Klaszterezési logika</div>
 <p class="node-text">Hasonló megfigyelések automatikus csoportosítása előre meghatározott kategóriák nélkül.</p>
 <div class="node-more">
@@ -3092,7 +3101,7 @@ print(adat)</code></pre>
 </div>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Klaszterek értelmezése</div>
 <p class="node-text">A létrejött csoportok jellemzőinek és szakmai jelentésének feltárása.</p>
 <div class="node-more">
@@ -3154,7 +3163,7 @@ for idx, sor in profil.iterrows():
 <details>
 <summary>Time Series - idősorelemzés</summary>
 <div class="children">
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Trend</div>
 <p class="node-text">Hosszabb távú növekedési vagy csökkenési folyamatok felismerése.</p>
 <div class="node-more">
@@ -3225,7 +3234,7 @@ plt.show()</code></pre>
 </div>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Szezonalitás és ciklikusság</div>
 <p class="node-text">Időszakosan ismétlődő mintázatok azonosítása.</p>
 <div class="node-more">
@@ -3295,7 +3304,7 @@ plt.show()</code></pre>
 </div>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Anomáliák idősorokban</div>
 <p class="node-text">Szokatlan időpontok és események felismerése.</p>
 <div class="node-more">
@@ -3369,7 +3378,7 @@ print(df[df["anomalia"]])</code></pre>
 <details>
 <summary>Adatbányászat és CRISP-DM</summary>
 <div class="children">
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Business Understanding</div>
 <p class="node-text">A szakmai vagy üzleti probléma, a cél és a siker feltételeinek pontos meghatározása az adatbányászati projekt kiindulópontja.</p>
 <div class="node-more">
@@ -3384,7 +3393,7 @@ siker = "legalább 80% pontosság"</code></pre>
 <p><strong>Az eredmény értelmezése:</strong> A példában már nem általánosan „adatot elemzünk”, hanem meghatároztuk a problémát, a célváltozót és egy mérhető sikerkritériumot.</p>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Data Understanding</div>
 <p class="node-text">Az adatok forrásainak, szerkezetének, tartalmának, minőségének és korlátainak feltárása a megfelelő modellezés alapja.</p>
 <div class="node-more">
@@ -3410,7 +3419,7 @@ print(df.describe(include="all"))</code></pre>
 </div>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Modeling és Evaluation</div>
 <p class="node-text">A kiválasztott módszerrel felépített modellek teljesítményének mérése és szakmai ellenőrzése annak megállapítása, hogy az eredmény használható-e.</p>
 <div class="node-more">
@@ -3452,7 +3461,7 @@ print("MAE:", mean_absolute_error(y_test, pred))</code></pre>
 <details>
 <summary>Mintázatkeresés és asszociációs szabályok</summary>
 <div class="children">
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Együttes előfordulások</div>
 <p class="node-text">Az adatokban rendszeresen együtt megjelenő események, termékek vagy tulajdonságok felismerése rejtett kapcsolatok feltárására szolgál.</p>
 <div class="node-more">
@@ -3484,7 +3493,7 @@ print("Support:", support)</code></pre>
 </div>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Asszociációs szabályok</div>
 <p class="node-text">Az együttjárások szabályok formájában írhatók le, például úgy, hogy egy adott elem jelenléte milyen gyakran kapcsolódik egy másik elemhez.</p>
 <div class="node-more">
@@ -3511,7 +3520,7 @@ print("Lift:", lift)</code></pre>
 <details>
 <summary>Anomáliadetektálás</summary>
 <div class="children">
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Szokatlan megfigyelések</div>
 <p class="node-text">Az adatállomány általános mintázatába nem illeszkedő megfigyelések felismerése és elkülönítése.</p>
 <div class="node-more">
@@ -3539,7 +3548,7 @@ print(sorozat[anomalia])</code></pre>
 </div>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Adatminőségi anomáliák</div>
 <p class="node-text">A hibás, gyanús vagy szabálytalan adatértékek felismerése annak eldöntésére, hogy adatminőségi problémáról van-e szó.</p>
 <div class="node-more">
@@ -3556,7 +3565,7 @@ print(hibas)</code></pre>
 <p><strong>Az eredmény értelmezése:</strong> A program olyan rekordokat gyűjt ki, amelyek megsértik a két előre meghatározott szakmai adatminőségi szabály valamelyikét.</p>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Valós események</div>
 <p class="node-text">A kiugró vagy szokatlan értékek mögött álló tényleges események elkülönítése az adatminőségi hibáktól.</p>
 <div class="node-more">
@@ -3583,7 +3592,7 @@ for _, sor in anomaliak.iterrows():
 <summary>Intro to Machine Learning - bevezetés a gépi tanulásba</summary>
 <div class="children">
 
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Felügyelt tanulás</div>
 <p class="node-text">A felügyelt tanulás olyan gépi tanulási megközelítés, amelyben a modell ismert célváltozóval rendelkező tanítóadatokból tanul.</p>
 <div class="node-more">
@@ -3626,7 +3635,7 @@ print(round(becsles[0], 1))</code></pre>
 </div>
 </div>
 
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Nem felügyelt tanulás</div>
 <p class="node-text">A nem felügyelt tanulás olyan módszerek összessége, amelyekben a modell célváltozó nélkül keres szerkezeteket, csoportokat vagy mintázatokat az adatokban.</p>
 <div class="node-more">
@@ -3663,7 +3672,7 @@ print(modell.labels_)</code></pre>
 </div>
 </div>
 
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Modell és predikció</div>
 <p class="node-text">A modell a tanítóadatokból megtanult kapcsolatot alkalmazza arra, hogy új megfigyelésekhez becslést vagy osztályt rendeljen.</p>
 <div class="node-more">
@@ -3701,7 +3710,7 @@ print("Becsült érték:", round(becsles[0], 1))</code></pre>
 <summary>Intermediate Machine Learning - középhaladó gépi tanulás</summary>
 <div class="children">
 
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Modellválasztás</div>
 <p class="node-text">A modellválasztás annak eldöntése, hogy az adott célhoz és adatszerkezethez melyik tanulási algoritmus illeszkedik.</p>
 <div class="node-more">
@@ -3745,7 +3754,7 @@ for nev, modell in modellek.items():
 </div>
 </div>
 
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Validáció</div>
 <p class="node-text">A validáció azt vizsgálja, hogy a modell mennyire működik megbízhatóan olyan adatokon, amelyeken a tanítás során nem tanult.</p>
 <div class="node-more">
@@ -3781,7 +3790,7 @@ print(modell.score(X_test, y_test))</code></pre>
 </div>
 </div>
 
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Hiányzó és kategorikus adatok</div>
 <p class="node-text">A gépi tanulási modellek előtt a hiányzó értékeket és a szöveges kategóriákat olyan formára kell hozni, amelyet az adott algoritmus kezelni tud.</p>
 <div class="node-more">
@@ -3818,7 +3827,7 @@ preprocess = ColumnTransformer([
 <summary>Feature Engineering - tulajdonságképzés</summary>
 <div class="children">
 
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Új tulajdonságok létrehozása</div>
 <p class="node-text">Az új tulajdonságok létrehozása a nyers adatokból olyan változókat képez, amelyek jobban kifejezhetik a modellezési szempontból fontos információkat.</p>
 <div class="node-more">
@@ -3848,7 +3857,7 @@ print(df[["vendegek", "vendegejszaka",
 </div>
 </div>
 
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Tulajdonság-transzformáció</div>
 <p class="node-text">A tulajdonság-transzformáció a változók olyan átalakítása, amely javíthatja a modellezhetőséget vagy biztosítja az algoritmus számára szükséges adatformátumot.</p>
 <div class="node-more">
@@ -3878,7 +3887,7 @@ print(X_scaled[:3])</code></pre>
 </div>
 </div>
 
-<div class="node" onclick="toggleNode(this)">
+<div class="node" onclick="toggleNode(this, event)">
 <div class="node-title">Tulajdonságkiválasztás</div>
 <p class="node-text">A tulajdonságkiválasztás a modell szempontjából releváns változók megtartását és a kevésbé hasznos változók elhagyását jelenti.</p>
 <div class="node-more">
@@ -3919,7 +3928,8 @@ print(X_modell.columns.tolist())</code></pre>
 </div>
 </div>
 <script>
-function toggleNode(node) {
+function toggleNode(node, event) {
+    if (event) event.stopPropagation();
     node.classList.toggle('expanded');
 }
 </script>
