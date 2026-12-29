@@ -2091,6 +2091,122 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 </div>
 </div>
 </details>
+<details>
+<summary>Zhicheng Liu és John Stasko információvizualizáció elmélete</summary>
+<div class="children">
+<p class="node-text"><strong>Elméletek az információvizualizációban: Mit, miért és hogyan?</strong> – Zhicheng Liu és John Stasko 2010-es tanulmányának oktatási célú összefoglalója. A szerzők azt vizsgálják, mit nevezhetünk elméletnek az információvizualizációban, miért van szükség elméletekre, és hogyan fejleszthetők.</p>
+<p>A tanulmány fő üzenete, hogy az InfoVis területén létrejött rendszerek és tervezési módszerek mögött szükség van általánosítható fogalmi tudásra. Az adatgyűjtés és a kísérlet önmagában még nem elmélet: a megfigyelésekből magyarázatot kell alkotni, majd azt kritikusan ellenőrizni.</p>
+<div class="mini-chart">
+<div class="mini-chart-title">Az információvizualizációs elméletalkotás három kérdése</div>
+<div class="eda-part-title">WHAT – Mi az elmélet?</div>
+<p>Törvény · modell · keretrendszer · taxonómia · értelmezés</p>
+<div class="eda-part-title">WHY – Miért van rá szükség?</div>
+<p>Magyarázat · tervezési támogatás · értékelés · általánosítható tudás</p>
+<div class="eda-part-title">HOW – Hogyan fejleszthető?</div>
+<p>Jelenség meghatározása · fogalmi keret · elméleti ötlet · hipotézis · vizsgálat · értékelés</p>
+</div>
+
+<details>
+<summary>1. WHAT – Mit nevezhetünk elméletnek?</summary>
+<div class="node-more">
+<p>Az elméletalkotás közös eleme az általánosítás: a kutató több, elsőre különböző jelenségben közös mintázatot, kapcsolatot vagy magyarázó elvet keres. Liu és Stasko öt, egymást nem kizáró elméletformát különít el.</p>
+<details><summary>1.1. Law – Törvény</summary><div class="node-more">
+<p>Meghatározott feltételek mellett ismétlődő szabályszerűséget ír le, és pontos megfogalmazás esetén előrejelzésre is alkalmas lehet. Példaként a Fitts-törvény és a Gestalt-észlelési elvek említhetők.</p>
+<p><strong>InfoVis-példa:</strong> az azonos skálán elhelyezett pontok közötti távolságok összehasonlítása gyorsabb vagy pontosabb lehet, mint a különböző méretű körök területének összehasonlítása. Az állítás csak pontos feltételek és ismételt vizsgálatok mellett tekinthető megalapozottnak.</p>
+<p><strong>Korlát:</strong> az emberi észlelés és viselkedés kontextusfüggő, ezért nehéz minden helyzetre érvényes univerzális törvényt alkotni.</p>
+</div></details>
+<details><summary>1.2. Model – Modell</summary><div class="node-more">
+<p>Egy folyamat, eljárás vagy működési mechanizmus fontos elemeit és kapcsolatait ábrázolja. Absztrakció: kiemeli a lényeges részeket, de szükségképpen egyszerűsít.</p>
+<p><strong>InfoVis-példa:</strong> a nyers adatoktól az adattranszformáción és vizuális leképezésen át az interaktív nézetig, majd a felhasználói értelmezésig vezető referenciafolyamat.</p>
+</div></details>
+<details><summary>1.3. Framework – Keretrendszer</summary><div class="node-more">
+<p>A kutatás alapfeltevéseit, központi fogalmait és szemléletmódját rögzíti. Meghatározza, mit tekintünk fontosnak, és milyen kérdésekre összpontosítunk.</p>
+<p><strong>InfoVis-példa:</strong> a kognitív megközelítés az egyén információfeldolgozását, az elosztott megismerés pedig az ember, a vizuális eszközök és a társas-környezeti tényezők együttműködését helyezi előtérbe.</p>
+</div></details>
+<details><summary>1.4. Taxonomy – Taxonómia</summary><div class="node-more">
+<p>Jelenségeket, adatokat, feladatokat vagy vizuális megoldásokat rendez kategóriákba. Közös szókészletet és áttekinthető osztályozást ad, de önmagában nem magyarázza meg, hogy egy megoldás miért működik.</p>
+<p><strong>InfoVis-példa:</strong> az összehasonlítás, eloszlásfeltárás, trendkeresés és kapcsolatelemzés mint vizualizációs feladattípusok.</p>
+</div></details>
+<details><summary>1.5. Interpretation – Értelmezés</summary><div class="node-more">
+<p>Egy összetett jelenséghez új magyarázó nézőpontot kínál. Nem feltétlenül ad univerzális előrejelzést, de korábban figyelmen kívül hagyott összefüggéseket tehet láthatóvá.</p>
+<p><strong>InfoVis-példa:</strong> egy történeti vagy szervezeti adatvizualizáció a kiválasztott időszakokkal, kategóriákkal és összehasonlításokkal egy lehetséges magyarázatot vagy történetet mutat be.</p>
+</div></details>
+<p><strong>Összefoglalás:</strong> a törvény azt kérdezi, mi ismétlődik; a modell, hogyan működik; a keretrendszer, miből indulunk ki; a taxonómia, milyen típusok vannak; az értelmezés pedig azt, hogyan érthető a jelenség.</p>
+</div>
+</details>
+
+<details>
+<summary>2. WHY – Miért van szükség elméletekre?</summary>
+<div class="node-more">
+<p>Az elméletek nem azért szükségesek, hogy minden tervezési döntést egyetlen szabályból vezessünk le. Feladatuk a gyakorlati tapasztalatok mögötti összefüggések megértése és az eredmények általánosítása.</p>
+<ul>
+<li><strong>Magyarázat:</strong> segítenek megérteni, miért működik egy vizualizáció, és milyen feltételek mellett várható hasonló eredmény.</li>
+<li><strong>Tervezési támogatás:</strong> új megoldások és alternatívák kidolgozását teszik lehetővé.</li>
+<li><strong>Értékelés és összehasonlítás:</strong> következetes fogalmi alapot adnak rendszerek és vizuális megoldások vizsgálatához.</li>
+<li><strong>Általánosítható tudás:</strong> az egyedi esettanulmányok eredményei más problémákra is átvihetők, megfelelő körültekintéssel.</li>
+</ul>
+<p>Egy elmélet értékét nem kizárólag az előrejelzés pontossága mutatja. Hozzájárulhat a jelenség mélyebb megértéséhez, közös kutatói nyelvet teremthet, vagy új kutatási kérdéseket nyithat meg.</p>
+</div>
+</details>
+
+<details>
+<summary>3. HOW – Hogyan fejleszthetők az elméletek?</summary>
+<div class="node-more">
+<p>A kiindulópont a vizsgált jelenség és a kutatási kérdés pontos meghatározása. Ezt követi a fogalmi keret kialakítása, a magyarázat megalkotása, az ellenőrizhető következmények levezetése, majd a vizsgálat és a kritikai értékelés.</p>
+<ol>
+<li><strong>Jelenség és kérdés meghatározása:</strong> mit akarunk leírni, megmagyarázni, modellezni vagy előre jelezni?</li>
+<li><strong>Fogalmi keret kialakítása:</strong> a központi fogalmak, feltételezések és vizsgálati határok tisztázása.</li>
+<li><strong>Elméleti ötlet és magyarázat:</strong> a megfigyelések közötti kapcsolatok kreatív értelmezése, lehetséges mechanizmus megfogalmazása.</li>
+<li><strong>Hipotézisek és ellenőrizhető következmények:</strong> ahol lehetséges, vizsgálható állítások levezetése.</li>
+<li><strong>Empirikus ellenőrzés és kritikai értékelés:</strong> az eredmények támogathatják, pontosíthatják vagy cáfolhatják az elméletet.</li>
+<li><strong>Kutatási megközelítések összehangolása:</strong> kvantitatív, kísérleti, kvalitatív és értelmező módszerek együttes alkalmazása.</li>
+</ol>
+<p>A folyamat iteratív: az eredmények új kérdéseket és elméleti módosításokat indíthatnak el. Az adatok önmagukban nem alkotnak elméletet; a mögöttük álló összefüggések megfogalmazása és ellenőrzése is szükséges.</p>
+</div>
+</details>
+
+<details>
+<summary>4. Gyakorlati alkalmazás egy adatelemzési projekten</summary>
+<div class="node-more">
+<p>Tegyük fel, hogy több bemutatóhely 2018–2024 közötti látogatószámát vizsgáljuk, és azt keressük, hogy a települési elhelyezkedés, a megközelíthetőség vagy a bemutatóhely típusa összefügg-e a látogatottsággal.</p>
+<ul>
+<li><strong>Törvény:</strong> ismétlődő kapcsolat vizsgálata a közösségi közlekedési elérhetőség és a látogatottság között.</li>
+<li><strong>Modell:</strong> a látogatói döntés folyamatának felvázolása az információszerzéstől a látogatásig.</li>
+<li><strong>Keretrendszer:</strong> a kínálat, hozzáférhetőség, földrajzi környezet és látogatói motiváció együttes vizsgálata.</li>
+<li><strong>Taxonómia:</strong> helyszínek csoportosítása típus, közlekedési elérhetőség vagy települési környezet szerint.</li>
+<li><strong>Értelmezés:</strong> egy-egy látogatottsági változás értelmezése helyi fejlesztések és történeti események kontextusában.</li>
+</ul>
+<p>Ugyanaz az adathalmaz több elméleti megközelítés alapja lehet. Az együttjárás önmagában nem bizonyít ok-okozati kapcsolatot.</p>
+</div>
+</details>
+
+<details>
+<summary>5. Kapcsolódás Pettersson és Ware munkáihoz</summary>
+<div class="node-more">
+<p>A három feldolgozott szerző egymást kiegészítő szintről közelíti meg az információvizualizációt:</p>
+<ul>
+<li><strong>Rune Pettersson:</strong> információtervezés és közlés – mitől lesz egy üzenet érthető, használható és felelősen megtervezett?</li>
+<li><strong>Colin Ware:</strong> észlelés és megismerés – hogyan dolgozza fel az ember a vizuális információt, és miként igazítható ehhez a vizualizáció?</li>
+<li><strong>Liu és Stasko:</strong> elméleti megalapozás – milyen formái lehetnek az InfoVis-elméletnek, miért van rá szükség, és hogyan fejleszthető?</li>
+</ul>
+<p>Együtt a tervezés, az emberi észlelés és a tudományos magyarázat egymást kiegészítő gondolkodási keretét adják.</p>
+</div>
+</details>
+
+<details>
+<summary>6. Források és további olvasmányok</summary>
+<div class="node-more">
+<ul>
+<li>Liu, Zhicheng &amp; Stasko, John (2010). <em>Theories in Information Visualization: What, Why and How.</em> Workshop on The Role of Theory in Information Visualization, InfoVis ’10, Salt Lake City, Utah. <a href="https://media.eagereyes.org/media/2010/vistheory/InfoVisTheory-Liu.pdf" target="_blank" rel="noopener">A tanulmány teljes szövege (PDF)</a>.</li>
+<li><a href="https://scholars.unh.edu/ccom/1624/" target="_blank" rel="noopener">University of New Hampshire – szerzői intézményi rekord</a>.</li>
+<li>Liu, Zhicheng &amp; Stasko, John T. (2010). <em>Mental Models, Visual Reasoning and Interaction in Information Visualization: A Top-down Perspective.</em> IEEE Transactions on Visualization and Computer Graphics, 16(6), 999–1008. DOI: 10.1109/TVCG.2010.177.</li>
+<li>Liu, Zhicheng, Nersessian, Nancy J. &amp; Stasko, John T. (2008). <em>Distributed Cognition as a Theoretical Framework for Information Visualization.</em> IEEE Transactions on Visualization and Computer Graphics, 14(6), 1173–1180.</li>
+</ul>
+<p class="muted">Ez az oldal a 2010-es workshop-tanulmány magyar nyelvű, oktatási célú összefoglalója és parafrázisa. Nem teljes fordítás és nem helyettesíti az eredeti publikációt. Az ábrák saját, magyarázó célú illusztrációk.</p>
+</div>
+</details>
+</div>
+</details>
 </div>
 </div>
 <div class="section-label">Feltáró és gyakorlati adatelemzés</div>
