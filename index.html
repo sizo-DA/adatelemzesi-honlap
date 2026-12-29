@@ -787,7 +787,12 @@
     .dv-label, .dv-legend-text { fill: #263445; }
     .m-label, .m-legend, .m-note { fill: #263445; }
 
-.site-nav{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 28px;padding:10px 0;border-bottom:1px solid var(--line)}.site-nav a{padding:9px 15px;border:1px solid var(--line);border-radius:8px;color:#17345f;text-decoration:none;font-weight:700;background:#fff}.site-nav a[aria-current=page]{background:#e8f4ea;border-color:#9db8a2}@media(max-width:650px){.site-nav a{flex:1;text-align:center}}\n\n    /* Liu–Stasko elméleti fejezet: a lenyitható részek tartalma mindig látható, ha a saját details eleme nyitva van. */\n    .theory-content {\n        display: block;\n        margin: 10px 14px 14px;\n        padding: 12px 14px;\n        background: #f4f8f5;\n        border-left: 3px solid #2f7d4a;\n        border-radius: 6px;\n        color: #303b49;\n        font-size: .92rem;\n    }\n    .theory-content p { margin: 0 0 10px; }\n    .theory-content p:last-child { margin-bottom: 0; }\n</style>
+.site-nav{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 28px;padding:10px 0;border-bottom:1px solid var(--line)}.site-nav a{padding:9px 15px;border:1px solid var(--line);border-radius:8px;color:#17345f;text-decoration:none;font-weight:700;background:#fff}.site-nav a[aria-current=page]{background:#e8f4ea;border-color:#9db8a2}@media(max-width:650px){.site-nav a{flex:1;text-align:center}}\n\n    /* Liu–Stasko elméleti fejezet: a lenyitható részek tartalma mindig látható, ha a saját details eleme nyitva van. */\n    .theory-content {\n        display: block;\n        margin: 10px 14px 14px;\n        padding: 12px 14px;\n        background: #f4f8f5;\n        border-left: 3px solid #2f7d4a;\n        border-radius: 6px;\n        color: #303b49;\n        font-size: .92rem;\n    }\n    .theory-content p { margin: 0 0 10px; }\n    .theory-content p:last-child { margin-bottom: 0; }\n
+/* Liu–Stasko: explicit display and sizing for explanatory SVG figures */
+.theory-figure { display:block !important; visibility:visible !important; width:100%; margin:18px auto; padding:12px; box-sizing:border-box; background:#fff; border:1px solid #d7dee8; border-radius:8px; }
+.theory-figure svg { display:block !important; visibility:visible !important; width:100% !important; height:auto !important; max-width:100%; overflow:visible; }
+.theory-figure figcaption { margin-top:8px; color:#667085; font-size:.86rem; text-align:center; }
+</style>
 </head>
 <body>
 <div class="container">
@@ -2115,15 +2120,15 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 <p>Jelenség meghatározása · fogalmi keret · elméleti ötlet · hipotézis · vizsgálat · értékelés</p>
 </div>
 
-<div class="node" onclick="toggleNode(this, event)">
-<div class="node-title">1. WHAT – Mit nevezhetünk elméletnek?</div>
+<div class="node">
+<div class="node-title" onclick="toggleNode(this.parentElement, event)">1. WHAT – Mit nevezhetünk elméletnek?</div>
 <p class="node-text">Az elméletalkotás közös eleme az általánosítás: a kutató több, elsőre különböző jelenségben közös mintázatot, kapcsolatot vagy magyarázó elvet keres. Liu és Stasko öt, egymást nem kizáró elméletformát különít el.</p>
 <div class="node-more">
 
 <div class="theory-content">
 
-<div class="node" onclick="toggleNode(this, event)">
-<div class="node-title">1.1. Law – Törvény</div>
+<div class="node">
+<div class="node-title" onclick="toggleNode(this.parentElement, event)">1.1. Law – Törvény</div>
 <p class="node-text">Meghatározott feltételek mellett ismétlődő szabályszerűséget ír le, és pontos megfogalmazás esetén előrejelzésre is alkalmas lehet. Példaként a Fitts-törvény és a Gestalt-észlelési elvek említhetők.</p>
 <div class="node-more">
 <div class="theory-content">
@@ -2133,8 +2138,8 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 </div>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this, event)">
-<div class="node-title">1.2. Model – Modell</div>
+<div class="node">
+<div class="node-title" onclick="toggleNode(this.parentElement, event)">1.2. Model – Modell</div>
 <p class="node-text">Egy folyamat, eljárás vagy működési mechanizmus fontos elemeit és kapcsolatait ábrázolja. Absztrakció: kiemeli a lényeges részeket, de szükségképpen egyszerűsít.</p>
 <div class="node-more">
 <div class="theory-content">
@@ -2143,8 +2148,8 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 </div>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this, event)">
-<div class="node-title">1.3. Framework – Keretrendszer</div>
+<div class="node">
+<div class="node-title" onclick="toggleNode(this.parentElement, event)">1.3. Framework – Keretrendszer</div>
 <p class="node-text">A kutatás alapfeltevéseit, központi fogalmait és szemléletmódját rögzíti. Meghatározza, mit tekintünk fontosnak, és milyen kérdésekre összpontosítunk.</p>
 <div class="node-more">
 <div class="theory-content">
@@ -2153,8 +2158,8 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 </div>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this, event)">
-<div class="node-title">1.4. Taxonomy – Taxonómia</div>
+<div class="node">
+<div class="node-title" onclick="toggleNode(this.parentElement, event)">1.4. Taxonomy – Taxonómia</div>
 <p class="node-text">Jelenségeket, adatokat, feladatokat vagy vizuális megoldásokat rendez kategóriákba. Közös szókészletet és áttekinthető osztályozást ad, de önmagában nem magyarázza meg, hogy egy megoldás miért működik.</p>
 <div class="node-more">
 <div class="theory-content">
@@ -2163,8 +2168,8 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 </div>
 </div>
 </div>
-<div class="node" onclick="toggleNode(this, event)">
-<div class="node-title">1.5. Interpretation – Értelmezés</div>
+<div class="node">
+<div class="node-title" onclick="toggleNode(this.parentElement, event)">1.5. Interpretation – Értelmezés</div>
 <p class="node-text">Egy összetett jelenséghez új magyarázó nézőpontot kínál. Nem feltétlenül ad univerzális előrejelzést, de korábban figyelmen kívül hagyott összefüggéseket tehet láthatóvá.</p>
 <div class="node-more">
 <div class="theory-content">
@@ -2180,8 +2185,8 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 </div>
 </div>
 
-<div class="node" onclick="toggleNode(this, event)">
-<div class="node-title">2. WHY – Miért van szükség elméletekre?</div>
+<div class="node">
+<div class="node-title" onclick="toggleNode(this.parentElement, event)">2. WHY – Miért van szükség elméletekre?</div>
 <p class="node-text">Az elméletek nem azért szükségesek, hogy minden tervezési döntést egyetlen szabályból vezessünk le. Feladatuk a gyakorlati tapasztalatok mögötti összefüggések megértése és az eredmények általánosítása.</p>
 <div class="node-more">
 
@@ -2199,8 +2204,8 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 </div>
 </div>
 
-<div class="node" onclick="toggleNode(this, event)">
-<div class="node-title">3. HOW – Hogyan fejleszthetők az elméletek?</div>
+<div class="node">
+<div class="node-title" onclick="toggleNode(this.parentElement, event)">3. HOW – Hogyan fejleszthetők az elméletek?</div>
 <p class="node-text">A kiindulópont a vizsgált jelenség és a kutatási kérdés pontos meghatározása. Ezt követi a fogalmi keret kialakítása, a magyarázat megalkotása, az ellenőrizhető következmények levezetése, majd a vizsgálat és a kritikai értékelés.</p>
 <figure class="theory-figure"><svg viewBox="0 0 900 300" role="img" aria-label="Az elméletfejlesztés iteratív folyamata" style="width:100%;height:auto;display:block"><g font-family="system-ui,sans-serif"><rect x="15" y="12" width="870" height="276" rx="12" fill="#fbfcfb" stroke="#d8e0db"/><g fill="#e5eee8" stroke="#cbd9d0"><rect x="35" y="38" width="245" height="62" rx="9"/><rect x="328" y="38" width="245" height="62" rx="9"/><rect x="621" y="38" width="245" height="62" rx="9"/><rect x="621" y="185" width="245" height="62" rx="9"/><rect x="328" y="185" width="245" height="62" rx="9"/><rect x="35" y="185" width="245" height="62" rx="9"/></g><g fill="#2f6d52" font-size="15" font-weight="700" text-anchor="middle"><text x="157" y="64">1. Jelenség és kérdés</text><text x="450" y="64">2. Fogalmi keret</text><text x="743" y="64">3. Elméleti ötlet</text><text x="743" y="211">4. Hipotézis / modell</text><text x="450" y="211">5. Empirikus vizsgálat</text><text x="157" y="211">6. Értékelés és finomítás</text></g><g fill="#20302a" font-size="12" text-anchor="middle"><text x="157" y="83">Mit akarunk megérteni?</text><text x="450" y="83">Fogalmak, feltevések</text><text x="743" y="83">Kreatív magyarázatalkotás</text><text x="743" y="230">Ellenőrizhető állítás</text><text x="450" y="230">Adat, megfigyelés, kísérlet</text><text x="157" y="230">Megerősítés, cáfolat, módosítás</text></g><g stroke="#789384" stroke-width="2.5" fill="none"><path d="M280 69 H328 M573 69 H621 M743 100 V185 M621 216 H573 M328 216 H280"/><path d="M35 216 H18 V69 H35"/></g><g fill="#789384"><path d="M320 64 L328 69 L320 74Z M613 64 L621 69 L613 74Z M738 177 L743 185 L748 177Z M581 211 L573 216 L581 221Z M288 211 L280 216 L288 221Z M30 64 L35 69 L30 74Z"/></g><text x="450" y="274" fill="#58665f" font-size="12" text-anchor="middle">Iteratív folyamat: az eredmények új kutatási kérdésekhez és elméleti módosításokhoz vezethetnek.</text></g></svg><figcaption>Az elméletfejlesztés lehetséges, ismétlődő lépései. Saját, összefoglaló ábra.</figcaption></figure>
 <div class="node-more">
@@ -2221,8 +2226,8 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 </div>
 </div>
 
-<div class="node" onclick="toggleNode(this, event)">
-<div class="node-title">4. Gyakorlati alkalmazás egy adatelemzési projekten</div>
+<div class="node">
+<div class="node-title" onclick="toggleNode(this.parentElement, event)">4. Gyakorlati alkalmazás egy adatelemzési projekten</div>
 <p class="node-text">Tegyük fel, hogy több bemutatóhely 2018–2024 közötti látogatószámát vizsgáljuk, és azt keressük, hogy a települési elhelyezkedés, a megközelíthetőség vagy a bemutatóhely típusa összefügg-e a látogatottsággal.</p>
 <div class="node-more">
 
@@ -2241,8 +2246,8 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 </div>
 </div>
 
-<div class="node" onclick="toggleNode(this, event)">
-<div class="node-title">5. Kapcsolódás Pettersson és Ware munkáihoz</div>
+<div class="node">
+<div class="node-title" onclick="toggleNode(this.parentElement, event)">5. Kapcsolódás Pettersson és Ware munkáihoz</div>
 <p class="node-text">A három feldolgozott szerző egymást kiegészítő szintről közelíti meg az információvizualizációt:</p>
 <div class="node-more">
 
@@ -2259,8 +2264,8 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 </div>
 </div>
 
-<div class="node" onclick="toggleNode(this, event)">
-<div class="node-title">6. Források és további olvasmányok</div>
+<div class="node">
+<div class="node-title" onclick="toggleNode(this.parentElement, event)">6. Források és további olvasmányok</div>
 <p class="node-text" class="muted">Ez az oldal a 2010-es workshop-tanulmány magyar nyelvű, oktatási célú összefoglalója és parafrázisa. Nem teljes fordítás és nem helyettesíti az eredeti publikációt. Az ábrák saját, magyarázó célú illusztrációk.</p>
 <div class="node-more">
 
@@ -3929,8 +3934,8 @@ print(X_modell.columns.tolist())</code></pre>
 </div>
 <script>
 function toggleNode(node, event) {
-    if (event) event.stopPropagation();
-    node.classList.toggle('expanded');
+    if (event) { event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation(); }
+    if (node) node.classList.toggle('expanded');
 }
 </script>
 </div></body>
