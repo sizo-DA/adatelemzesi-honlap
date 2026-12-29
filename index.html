@@ -787,7 +787,7 @@
     .dv-label, .dv-legend-text { fill: #263445; }
     .m-label, .m-legend, .m-note { fill: #263445; }
 
-.site-nav{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 28px;padding:10px 0;border-bottom:1px solid var(--line)}.site-nav a{padding:9px 15px;border:1px solid var(--line);border-radius:8px;color:#17345f;text-decoration:none;font-weight:700;background:#fff}.site-nav a[aria-current=page]{background:#e8f4ea;border-color:#9db8a2}@media(max-width:650px){.site-nav a{flex:1;text-align:center}}\n</style>
+.site-nav{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 28px;padding:10px 0;border-bottom:1px solid var(--line)}.site-nav a{padding:9px 15px;border:1px solid var(--line);border-radius:8px;color:#17345f;text-decoration:none;font-weight:700;background:#fff}.site-nav a[aria-current=page]{background:#e8f4ea;border-color:#9db8a2}@media(max-width:650px){.site-nav a{flex:1;text-align:center}}\n\n    /* Liu–Stasko elméleti fejezet: a lenyitható részek tartalma mindig látható, ha a saját details eleme nyitva van. */\n    .theory-content {\n        display: block;\n        margin: 10px 14px 14px;\n        padding: 12px 14px;\n        background: #f4f8f5;\n        border-left: 3px solid #2f7d4a;\n        border-radius: 6px;\n        color: #303b49;\n        font-size: .92rem;\n    }\n    .theory-content p { margin: 0 0 10px; }\n    .theory-content p:last-child { margin-bottom: 0; }\n</style>
 </head>
 <body>
 <div class="container">
@@ -2108,26 +2108,26 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 
 <details>
 <summary>1. WHAT – Mit nevezhetünk elméletnek?</summary>
-<div class="node-more">
+<div class="theory-content">
 <p>Az elméletalkotás közös eleme az általánosítás: a kutató több, elsőre különböző jelenségben közös mintázatot, kapcsolatot vagy magyarázó elvet keres. Liu és Stasko öt, egymást nem kizáró elméletformát különít el.</p>
-<details><summary>1.1. Law – Törvény</summary><div class="node-more">
+<details><summary>1.1. Law – Törvény</summary><div class="theory-content">
 <p>Meghatározott feltételek mellett ismétlődő szabályszerűséget ír le, és pontos megfogalmazás esetén előrejelzésre is alkalmas lehet. Példaként a Fitts-törvény és a Gestalt-észlelési elvek említhetők.</p>
 <p><strong>InfoVis-példa:</strong> az azonos skálán elhelyezett pontok közötti távolságok összehasonlítása gyorsabb vagy pontosabb lehet, mint a különböző méretű körök területének összehasonlítása. Az állítás csak pontos feltételek és ismételt vizsgálatok mellett tekinthető megalapozottnak.</p>
 <p><strong>Korlát:</strong> az emberi észlelés és viselkedés kontextusfüggő, ezért nehéz minden helyzetre érvényes univerzális törvényt alkotni.</p>
 </div></details>
-<details><summary>1.2. Model – Modell</summary><div class="node-more">
+<details><summary>1.2. Model – Modell</summary><div class="theory-content">
 <p>Egy folyamat, eljárás vagy működési mechanizmus fontos elemeit és kapcsolatait ábrázolja. Absztrakció: kiemeli a lényeges részeket, de szükségképpen egyszerűsít.</p>
 <p><strong>InfoVis-példa:</strong> a nyers adatoktól az adattranszformáción és vizuális leképezésen át az interaktív nézetig, majd a felhasználói értelmezésig vezető referenciafolyamat.</p>
 </div></details>
-<details><summary>1.3. Framework – Keretrendszer</summary><div class="node-more">
+<details><summary>1.3. Framework – Keretrendszer</summary><div class="theory-content">
 <p>A kutatás alapfeltevéseit, központi fogalmait és szemléletmódját rögzíti. Meghatározza, mit tekintünk fontosnak, és milyen kérdésekre összpontosítunk.</p>
 <p><strong>InfoVis-példa:</strong> a kognitív megközelítés az egyén információfeldolgozását, az elosztott megismerés pedig az ember, a vizuális eszközök és a társas-környezeti tényezők együttműködését helyezi előtérbe.</p>
 </div></details>
-<details><summary>1.4. Taxonomy – Taxonómia</summary><div class="node-more">
+<details><summary>1.4. Taxonomy – Taxonómia</summary><div class="theory-content">
 <p>Jelenségeket, adatokat, feladatokat vagy vizuális megoldásokat rendez kategóriákba. Közös szókészletet és áttekinthető osztályozást ad, de önmagában nem magyarázza meg, hogy egy megoldás miért működik.</p>
 <p><strong>InfoVis-példa:</strong> az összehasonlítás, eloszlásfeltárás, trendkeresés és kapcsolatelemzés mint vizualizációs feladattípusok.</p>
 </div></details>
-<details><summary>1.5. Interpretation – Értelmezés</summary><div class="node-more">
+<details><summary>1.5. Interpretation – Értelmezés</summary><div class="theory-content">
 <p>Egy összetett jelenséghez új magyarázó nézőpontot kínál. Nem feltétlenül ad univerzális előrejelzést, de korábban figyelmen kívül hagyott összefüggéseket tehet láthatóvá.</p>
 <p><strong>InfoVis-példa:</strong> egy történeti vagy szervezeti adatvizualizáció a kiválasztott időszakokkal, kategóriákkal és összehasonlításokkal egy lehetséges magyarázatot vagy történetet mutat be.</p>
 </div></details>
@@ -2137,7 +2137,7 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 
 <details>
 <summary>2. WHY – Miért van szükség elméletekre?</summary>
-<div class="node-more">
+<div class="theory-content">
 <p>Az elméletek nem azért szükségesek, hogy minden tervezési döntést egyetlen szabályból vezessünk le. Feladatuk a gyakorlati tapasztalatok mögötti összefüggések megértése és az eredmények általánosítása.</p>
 <ul>
 <li><strong>Magyarázat:</strong> segítenek megérteni, miért működik egy vizualizáció, és milyen feltételek mellett várható hasonló eredmény.</li>
@@ -2151,7 +2151,7 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 
 <details>
 <summary>3. HOW – Hogyan fejleszthetők az elméletek?</summary>
-<div class="node-more">
+<div class="theory-content">
 <p>A kiindulópont a vizsgált jelenség és a kutatási kérdés pontos meghatározása. Ezt követi a fogalmi keret kialakítása, a magyarázat megalkotása, az ellenőrizhető következmények levezetése, majd a vizsgálat és a kritikai értékelés.</p>
 <ol>
 <li><strong>Jelenség és kérdés meghatározása:</strong> mit akarunk leírni, megmagyarázni, modellezni vagy előre jelezni?</li>
@@ -2167,7 +2167,7 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 
 <details>
 <summary>4. Gyakorlati alkalmazás egy adatelemzési projekten</summary>
-<div class="node-more">
+<div class="theory-content">
 <p>Tegyük fel, hogy több bemutatóhely 2018–2024 közötti látogatószámát vizsgáljuk, és azt keressük, hogy a települési elhelyezkedés, a megközelíthetőség vagy a bemutatóhely típusa összefügg-e a látogatottsággal.</p>
 <ul>
 <li><strong>Törvény:</strong> ismétlődő kapcsolat vizsgálata a közösségi közlekedési elérhetőség és a látogatottság között.</li>
@@ -2182,7 +2182,7 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 
 <details>
 <summary>5. Kapcsolódás Pettersson és Ware munkáihoz</summary>
-<div class="node-more">
+<div class="theory-content">
 <p>A három feldolgozott szerző egymást kiegészítő szintről közelíti meg az információvizualizációt:</p>
 <ul>
 <li><strong>Rune Pettersson:</strong> információtervezés és közlés – mitől lesz egy üzenet érthető, használható és felelősen megtervezett?</li>
@@ -2195,7 +2195,7 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 
 <details>
 <summary>6. Források és további olvasmányok</summary>
-<div class="node-more">
+<div class="theory-content">
 <ul>
 <li>Liu, Zhicheng &amp; Stasko, John (2010). <em>Theories in Information Visualization: What, Why and How.</em> Workshop on The Role of Theory in Information Visualization, InfoVis ’10, Salt Lake City, Utah. <a href="https://media.eagereyes.org/media/2010/vistheory/InfoVisTheory-Liu.pdf" target="_blank" rel="noopener">A tanulmány teljes szövege (PDF)</a>.</li>
 <li><a href="https://scholars.unh.edu/ccom/1624/" target="_blank" rel="noopener">University of New Hampshire – szerzői intézményi rekord</a>.</li>
