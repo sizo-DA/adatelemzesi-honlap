@@ -792,6 +792,16 @@
 .theory-figure { display:block !important; visibility:visible !important; width:100%; margin:18px auto; padding:12px; box-sizing:border-box; background:#fff; border:1px solid #d7dee8; border-radius:8px; }
 .theory-figure svg { display:block !important; visibility:visible !important; width:100% !important; height:auto !important; max-width:100%; overflow:visible; }
 .theory-figure figcaption { margin-top:8px; color:#667085; font-size:.86rem; text-align:center; }
+
+/* Liu–Stasko: static subheadings and keyword tags matching the original article */
+.theory-static-title { cursor:default !important; user-select:text !important; }
+.theory-static-title::before { content:none !important; }
+.theory-tags { display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 10px; }
+.theory-tags span { display:inline-block; padding:3px 9px; border:1px solid #d6e1d9; border-radius:999px; background:#f1f6f2; color:#52665a; font-size:.78rem; line-height:1.35; }
+.theory-table { margin:14px 0 20px; overflow-x:auto; }
+.theory-table table { width:100%; border-collapse:collapse; font-size:.9rem; }
+.theory-table th { background:#edf3ee; color:#274b3a; text-align:left; font-weight:700; }
+.theory-table th, .theory-table td { padding:10px 12px; border-bottom:1px solid #d9e0db; vertical-align:top; }
 </style>
 </head>
 <body>
@@ -2128,7 +2138,8 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 <div class="theory-content">
 
 <div class="node">
-<div class="node-title" onclick="toggleNode(this.parentElement, event)">1.1. Law – Törvény</div>
+<div class="node-title theory-static-title">1.1. Law – Törvény</div>
+<div class="theory-tags"><span>szabályszerűség</span><span>leírás és előrejelzés</span></div>
 <p class="node-text">Meghatározott feltételek mellett ismétlődő szabályszerűséget ír le, és pontos megfogalmazás esetén előrejelzésre is alkalmas lehet. Példaként a Fitts-törvény és a Gestalt-észlelési elvek említhetők.</p>
 <div class="node-more">
 <div class="theory-content">
@@ -2139,7 +2150,8 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 </div>
 </div>
 <div class="node">
-<div class="node-title" onclick="toggleNode(this.parentElement, event)">1.2. Model – Modell</div>
+<div class="node-title theory-static-title">1.2. Model – Modell</div>
+<div class="theory-tags"><span>folyamat</span><span>mechanizmus</span></div>
 <p class="node-text">Egy folyamat, eljárás vagy működési mechanizmus fontos elemeit és kapcsolatait ábrázolja. Absztrakció: kiemeli a lényeges részeket, de szükségképpen egyszerűsít.</p>
 <div class="node-more">
 <div class="theory-content">
@@ -2149,7 +2161,8 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 </div>
 </div>
 <div class="node">
-<div class="node-title" onclick="toggleNode(this.parentElement, event)">1.3. Framework – Keretrendszer</div>
+<div class="node-title theory-static-title">1.3. Framework – Keretrendszer</div>
+<div class="theory-tags"><span>alapfeltevések</span><span>fogalmi keret</span></div>
 <p class="node-text">A kutatás alapfeltevéseit, központi fogalmait és szemléletmódját rögzíti. Meghatározza, mit tekintünk fontosnak, és milyen kérdésekre összpontosítunk.</p>
 <div class="node-more">
 <div class="theory-content">
@@ -2159,7 +2172,8 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 </div>
 </div>
 <div class="node">
-<div class="node-title" onclick="toggleNode(this.parentElement, event)">1.4. Taxonomy – Taxonómia</div>
+<div class="node-title theory-static-title">1.4. Taxonomy – Taxonómia</div>
+<div class="theory-tags"><span>kategorizálás</span><span>osztályozás</span></div>
 <p class="node-text">Jelenségeket, adatokat, feladatokat vagy vizuális megoldásokat rendez kategóriákba. Közös szókészletet és áttekinthető osztályozást ad, de önmagában nem magyarázza meg, hogy egy megoldás miért működik.</p>
 <div class="node-more">
 <div class="theory-content">
@@ -2169,7 +2183,8 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 </div>
 </div>
 <div class="node">
-<div class="node-title" onclick="toggleNode(this.parentElement, event)">1.5. Interpretation – Értelmezés</div>
+<div class="node-title theory-static-title">1.5. Interpretation – Értelmezés</div>
+<div class="theory-tags"><span>jelentésadás</span><span>új nézőpont</span></div>
 <p class="node-text">Egy összetett jelenséghez új magyarázó nézőpontot kínál. Nem feltétlenül ad univerzális előrejelzést, de korábban figyelmen kívül hagyott összefüggéseket tehet láthatóvá.</p>
 <div class="node-more">
 <div class="theory-content">
@@ -2179,6 +2194,13 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 </div>
 </div>
 <figure class="theory-figure"><svg viewBox="0 0 900 270" role="img" aria-label="Az öt elméletforma különböző kérdéseket válaszol meg" style="width:100%;height:auto;display:block"><g font-family="system-ui,sans-serif"><rect x="12" y="12" width="876" height="246" rx="12" fill="#fbfcfb" stroke="#d8e0db"/><g fill="#e5eee8" stroke="#cbd9d0"><rect x="30" y="35" width="158" height="70" rx="9"/><rect x="205" y="35" width="158" height="70" rx="9"/><rect x="380" y="35" width="158" height="70" rx="9"/><rect x="555" y="35" width="158" height="70" rx="9"/><rect x="730" y="35" width="140" height="70" rx="9"/></g><g fill="#2f6d52" font-size="17" font-weight="700" text-anchor="middle"><text x="109" y="63">Törvény</text><text x="284" y="63">Modell</text><text x="459" y="63">Keretrendszer</text><text x="634" y="63">Taxonómia</text><text x="800" y="63">Értelmezés</text></g><g fill="#20302a" font-size="13" text-anchor="middle"><text x="109" y="85">Mi ismétlődik?</text><text x="284" y="85">Hogyan működik?</text><text x="459" y="85">Miből indulunk ki?</text><text x="634" y="85">Milyen típusok vannak?</text><text x="800" y="85">Hogyan érthető?</text></g><path d="M109 105 V145 H800 V105 M284 145 V168 M459 145 V168 M634 145 V168" stroke="#789384" stroke-width="2" fill="none"/><rect x="160" y="168" width="580" height="60" rx="10" fill="#2f6d52"/><text x="450" y="194" fill="white" text-anchor="middle" font-size="16" font-weight="700">Kiegészítő elméleti nézőpontok</text><text x="450" y="214" fill="white" text-anchor="middle" font-size="13">Egy kutatási probléma több elméletformával is vizsgálható.</text></g></svg><figcaption>Az öt elméletforma összehasonlítása. Saját, magyarázó ábra.</figcaption></figure>
+<div class="tablewrap theory-table"><table><thead><tr><th>Elméletforma</th><th>Elsődleges funkció</th><th>Tipikus eredmény</th></tr></thead><tbody>
+<tr><td><strong>Törvény</strong></td><td>Szabályszerűség leírása</td><td>Általánosítható állítás, esetleg előrejelzés</td></tr>
+<tr><td><strong>Modell</strong></td><td>Folyamat vagy mechanizmus ábrázolása</td><td>Lépések, állapotok, kapcsolatok rendszere</td></tr>
+<tr><td><strong>Keretrendszer</strong></td><td>Alapfeltevések és fogalmak kijelölése</td><td>Kutatási nézőpont, fogalmi alap</td></tr>
+<tr><td><strong>Taxonómia</strong></td><td>Jelenségek kategorizálása</td><td>Osztályozási rendszer</td></tr>
+<tr><td><strong>Értelmezés</strong></td><td>Jelenség új nézőpontú magyarázata</td><td>Kontextusba helyezett magyarázó olvasat</td></tr>
+</tbody></table></div>
 <p><strong>Összefoglalás:</strong> a törvény azt kérdezi, mi ismétlődik; a modell, hogyan működik; a keretrendszer, miből indulunk ki; a taxonómia, milyen típusok vannak; az értelmezés pedig azt, hogyan érthető a jelenség.</p>
 </div>
 
