@@ -802,33 +802,6 @@
 .theory-table table { width:100%; border-collapse:collapse; font-size:.9rem; }
 .theory-table th { background:#edf3ee; color:#274b3a; text-align:left; font-weight:700; }
 .theory-table th, .theory-table td { padding:10px 12px; border-bottom:1px solid #d9e0db; vertical-align:top; }
-
-/* Gestalt-fejezet: a főoldal meglévő arculatához illesztett, beágyazott tartalom */
-.gestalt-embed{color:#263445;font-size:.94rem;line-height:1.62;padding:8px 2px 12px}
-.gestalt-embed section{margin:18px 0 30px}
-.gestalt-embed h2{font-size:1.25rem;line-height:1.3;margin:20px 0 12px;padding-left:10px;border-left:4px solid #2f7d4a;color:#17345f}
-.gestalt-embed h3{font-size:1.02rem;color:#274b7a;margin:16px 0 6px}
-.gestalt-embed p{margin:7px 0;color:#263445}
-.gestalt-embed .lead{font-size:1rem;color:#344054}
-.gestalt-embed .note{background:#f4f8f5;border-left:3px solid #2f7d4a;border-radius:6px;padding:10px 13px;margin:12px 0}
-.gestalt-embed .caution{background:#fbf6ed;border-left-color:#b7791f}
-.gestalt-embed .principle{display:grid;grid-template-columns:minmax(150px,210px) 1fr;gap:16px;align-items:start;padding:16px 0;border-bottom:1px solid #d7dee8}
-.gestalt-embed .principle img{width:100%;height:auto;background:#fff;border:1px solid #d7dee8;border-radius:7px}
-.gestalt-embed .principle h3{margin:0 0 5px}
-.gestalt-embed .tag{display:inline-block;background:#e8f4ea;color:#2f6847;border:1px solid #d7e6da;padding:2px 8px;border-radius:14px;font-size:.76rem;font-weight:700;margin-bottom:6px}
-.gestalt-embed .columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
-.gestalt-embed .tile{background:#fff;border:1px solid #d7dee8;border-radius:8px;padding:12px}
-.gestalt-embed .tile h3{margin:0 0 5px}
-.gestalt-embed .figure{margin:16px 0;padding:12px;background:#fff;border:1px solid #d7dee8;border-radius:8px}
-.gestalt-embed .figure img{display:block;max-width:100%;height:auto;margin:auto}
-.gestalt-embed .figure figcaption{font-size:.84rem;color:#667085;margin-top:8px}
-.gestalt-embed .tablewrap{overflow-x:auto}
-.gestalt-embed table{border-collapse:collapse;width:100%;background:#fff;font-size:.88rem}
-.gestalt-embed th,.gestalt-embed td{border-bottom:1px solid #d7dee8;padding:8px 10px;text-align:left;vertical-align:top}
-.gestalt-embed th{background:#e8f4ea;color:#17345f}
-.gestalt-embed .small{font-size:.84rem;color:#667085}
-.gestalt-embed .sources li{margin:10px 0}
-@media(max-width:650px){.gestalt-embed .principle{grid-template-columns:1fr}.gestalt-embed .principle img{max-width:300px}.gestalt-embed .columns{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1857,50 +1830,501 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 <div class="tree">
 <div class="branch">
 <details>
-<summary>Gestalt-törvények</summary>
+<summary><a href="gestalt-torvenyek.html">Gestalt-törvények</a></summary>
 <div class="children">
-<div class="gestalt-embed">
-<section id="alapok"><h2>1. Mik azok a Gestalt-elvek?</h2>
-<p class="lead">A Gestalt-elvek az észlelési szerveződés olyan szabályszerűségei, amelyek megmagyarázzák, hogy a vizuális elemeket milyen feltételek mellett látjuk összetartozó csoportoknak vagy egységes alakzatoknak.</p>
-<p>A „Gestalt” német szó, jelentése nagyjából alak, forma vagy szervezett egész. A Gestalt-pszichológia egyik központi felismerése, hogy az észlelt egész nem egyszerűen az egyes elemek összege: a köztük lévő térbeli, formai és mozgásbeli viszonyok is meghatározzák, mit látunk.</p>
-<p>A klasszikus elvek a 20. század eleji Gestalt-kutatásokból származnak. A modern látáskutatás ezeket tovább vizsgálta, pontosította, és további csoportosítási jelenségeket is leírt. Ezért a szakirodalom gyakran <em>Gestalt-elveknek</em> vagy <em>csoportosítási elveknek</em> nevezi őket, nem kivétel nélkül érvényes, merev törvényeknek.</p>
-<div class="note"><strong>Lényegi gondolat:</strong> a néző nem csupán adatpontokat lát. A vizuális elrendezés alapján következtet arra is, hogy mely pontok tartoznak össze, melyek különböznek, és milyen kapcsolat van közöttük.</div></section>
-<section id="elvek"><h2>2. A legfontosabb Gestalt-elvek</h2>
-<p>Az alábbi válogatás az adatvizualizációban különösen hasznos csoportosítási és alak–háttér elveket mutatja be. Az elvek nem egymást kizáró szabályok: egy diagram több elvet is alkalmazhat egyszerre.</p>
-<div class="principle"><img src="assets/gestalt/01_kozelseg.svg" alt="Közelség: a közelebb álló pontok két csoportot alkotnak"><div><span class="tag">Csoportosítás</span><h3>2.1. Közelség (Proximity)</h3><p>Az egymáshoz közel elhelyezkedő elemeket hajlamosak vagyunk összetartozónak érzékelni. A távolság így önmagában is jelentést hordozhat.</p><p><strong>Adatvizualizációs alkalmazás:</strong> egy csoportosított oszlopdiagramon a közös kategóriához tartozó oszlopok kerüljenek közelebb egymáshoz, mint a különböző kategóriák oszlopai. A címkét helyezzük közel ahhoz az elemhez, amelyet azonosít.</p></div></div>
-<div class="principle"><img src="assets/gestalt/02_hasonlosag.svg" alt="Hasonlóság: az azonos színű körök vizuális csoportot alkotnak"><div><span class="tag">Csoportosítás</span><h3>2.2. Hasonlóság (Similarity)</h3><p>Az azonos vagy hasonló színű, alakú, méretű, illetve textúrájú elemeket összetartozónak látjuk.</p><p><strong>Adatvizualizációs alkalmazás:</strong> ugyanazt a kategóriát következetesen ugyanazzal a színnel jelöljük minden diagramon. A színkódolás legyen stabil, és ne jelentsen egyszerre több, egymástól független dolgot.</p></div></div>
-<div class="principle"><img src="assets/gestalt/03_kapcsolat.svg" alt="Kapcsolat: vonallal összekötött pontok csoportként jelennek meg"><div><span class="tag">Kapcsolat</span><h3>2.3. Kapcsolat / összekötöttség (Connectedness)</h3><p>A vizuálisan összekötött elemeket erősen összetartozónak érzékeljük. Egy összekötő vonal sokszor erősebb csoportosító jel, mint a közelség vagy a hasonlóság.</p><p><strong>Adatvizualizációs alkalmazás:</strong> az idősordiagram vonala összekapcsolja az egymást követő méréseket; a hálózati ábrán az él kapcsolatot jelez két csomópont között.</p></div></div>
-<div class="principle"><img src="assets/gestalt/04_folytonossag.svg" alt="Jó folytatás: a pontok sima, folyamatos vonalként rendeződnek"><div><span class="tag">Irány és szerkezet</span><h3>2.4. Jó folytatás / folytonosság (Good Continuation)</h3><p>Az egymáshoz illeszkedő irányú szakaszokat hajlamosak vagyunk egy folyamatos vonal vagy út részeként észlelni.</p><p><strong>Adatvizualizációs alkalmazás:</strong> a trendvonal, útvonal vagy több adatsor vonala segíti a változás irányának követését. A vonalvezetésnek azonban valódi, értelmezhető folytonosságot kell kifejeznie.</p></div></div>
-<div class="principle"><img src="assets/gestalt/05_kozos_regio.svg" alt="Közös régió: azonos háttérrel körülvett pontok csoportja"><div><span class="tag">Csoportosítás</span><h3>2.5. Közös régió (Common Region)</h3><p>Az azonos körülhatárolt területen vagy közös háttéren belül elhelyezkedő elemeket egy csoporthoz tartozónak látjuk.</p><p><strong>Adatvizualizációs alkalmazás:</strong> dashboard-kártyák, tematikus panelrészek és kiemelt diagramterületek segítenek elkülöníteni a különböző témákat. A közös háttér egyértelmű csoporthatárt ad.</p></div></div>
-<div class="principle"><img src="assets/gestalt/06_zartsag.svg" alt="Zártság: a hiányos körvonalat is teljes alakzatként észleljük"><div><span class="tag">Alakzatészlelés</span><h3>2.6. Zártság (Closure)</h3><p>A hiányos vagy megszakított körvonalakat is hajlamosak vagyunk teljes alakzatként kiegészíteni.</p><p><strong>Adatvizualizációs alkalmazás:</strong> visszafogott keretekkel és részleges elválasztókkal is jelezhetünk csoportokat. Nem szükséges minden elemet vastag, teljes kerettel körülvenni.</p></div></div>
-<div class="principle"><img src="assets/gestalt/07_alak_hatter.svg" alt="Alak és háttér: egy hangsúlyos alakzat kiemelkedik a halvány háttérből"><div><span class="tag">Figyelemirányítás</span><h3>2.7. Alak–háttér (Figure–Ground)</h3><p>Az észlelés elkülöníti az előtérben álló, figyelmet kapó alakot a háttértől. Ez a viszony befolyásolja, hogy mit tekintünk fő információnak.</p><p><strong>Adatvizualizációs alkalmazás:</strong> a fő adatsor legyen jól látható, a háttérrács és a segédvonalak pedig maradjanak visszafogottak. A kontrasztot a fontos információ szolgálatába állítsuk.</p></div></div>
-<div class="principle"><img src="assets/gestalt/08_kozos_mozgas.svg" alt="Közös mozgás: azonos irányba mutató nyilak csoportként érzékelhetők"><div><span class="tag">Dinamikus vizualizáció</span><h3>2.8. Közös mozgás / közös sors (Common Fate)</h3><p>Az azonos irányban vagy hasonló módon mozgó elemeket egy csoport tagjaiként érzékeljük.</p><p><strong>Adatvizualizációs alkalmazás:</strong> animált térképen az azonos irányba haladó pontok vagy nyilak közös folyamatot jelezhetnek. Statikus diagramon ez az elv közvetlenül kevésbé használható.</p></div></div>
-<h3>2.9. További, a szakirodalomban tárgyalt elvek</h3>
-<p><strong>Szimmetria (Symmetry):</strong> a szimmetrikus elemeket gyakran összetartozó alakzat részeként észleljük. <strong>Párhuzamosság (Parallelism):</strong> a párhuzamos irányú elemek csoportosulhatnak. <strong>Szinkronitás (Synchrony):</strong> az egyszerre változó vagy megjelenő elemek közös egység benyomását kelthetik. A modern áttekintések további fogalmakat is tárgyalnak, például a közös régiót és az egységes összekapcsoltságot.</p></section>
-<section id="alkalmazas"><h2>3. Hogyan kapcsolódnak a Gestalt-elvek az adatvizualizációhoz?</h2>
-<p>Az adatvizualizáció célja nem pusztán az adatok megjelenítése, hanem az, hogy a néző gyorsan és helyesen felismerje a fontos mintázatokat, csoportokat, különbségeket és kapcsolatokat. A Gestalt-elvek a vizuális kódolás és az elrendezés révén támogatják ezt a folyamatot.</p>
-<div class="columns"><div class="tile"><h3>1. Csoportosítás</h3><p>Segítenek felismerni, mely adatpontok, kategóriák vagy diagramrészek tartoznak össze.</p></div><div class="tile"><h3>2. Figyelemirányítás</h3><p>Segítenek meghatározni, mi tűnjön fel először, és mi maradjon háttérinformáció.</p></div><div class="tile"><h3>3. Kapcsolatok értelmezése</h3><p>Segítenek a trendek, folyamatok, kategóriák és változók közötti viszonyok felismerésében.</p></div></div>
-<figure class="figure"><img src="assets/gestalt/09_diagram_pelda.svg" alt="Szemléltető diagram két adatsorral, következetes színekkel és összekötő vonalakkal"><figcaption>Összetett példa: a szín a kategóriát azonosítja (hasonlóság), a vonal az időbeli kapcsolatot mutatja (összekötöttség és folytonosság), a háttér és a rács pedig a fő adatsor értelmezését segíti (alak–háttér). A bemutatott értékek szemléltető adatok.</figcaption></figure>
-<h3>3.1. Példa egy dashboard tervezésére</h3><ol><li><strong>Tematikus csoportok:</strong> a kapcsolódó mutatókat közös régióba vagy kártyára rendezzük.</li><li><strong>Következetes színkódolás:</strong> egy-egy kategória minden diagramon ugyanazt a színt kapja.</li><li><strong>Jól szervezett térközök:</strong> a kapcsolódó elemek közelebb, a különálló témák távolabb kerülnek.</li><li><strong>Visszafogott háttér:</strong> a rácsvonalak, keretek és díszítőelemek nem versenyeznek az adatokkal.</li><li><strong>Indokolt összekötés:</strong> vonalat csak akkor használunk, ha az elemek közötti kapcsolat tartalmilag is értelmezhető.</li></ol>
-<h3>3.2. Kutatási példa: vonal- és oszlopdiagramok értelmezése</h3>
-<p>Ali és Peebles (2013) három kísérletben vizsgálta, hogyan értelmezik az egyetemi hallgatók a háromváltozós, két tényező kölcsönhatását bemutató oszlop- és vonaldiagramokat. A kutatás rámutatott, hogy a diagram vizuális szerkezete – például a szín szerinti hasonlóság és a vonallal történő összekötés – befolyásolja, mely elemeket kezelik a nézők egy egységként, és milyen információt emelnek ki.</p>
-<p>A vonaldiagramon az összekötő vonal a pontokat egyetlen vizuális egységbe szervezi, és a meredekség, illetve a vonalak egymáshoz viszonyított helyzete válik hangsúlyossá. Ezért a vonaldiagram nem semleges helyettesítője az oszlopdiagramnak: eltérő észlelési hangsúlyokat hozhat létre.</p>
-<div class="note"><strong>Tervezési következtetés:</strong> a diagramtípus kiválasztása és a vizuális csoportosítás együtt határozza meg, mit olvas ki a néző az adatokból. A választásnál a változók mérési szintjét és az ábrázolni kívánt kapcsolat természetét is figyelembe kell venni.</div></section>
-<section id="korlatok"><h2>4. Korlátok és gyakori tervezési hibák</h2>
-<ul><li><strong>Hamis kapcsolat sugallása:</strong> ha két adatsort vonallal kötünk össze, a néző folytonosságot vagy oksági kapcsolatot is feltételezhet, holott ez nem következik az adatokból.</li><li><strong>Színkódolási következetlenség:</strong> ha ugyanaz a szín különböző diagramokon mást jelent, a hasonlóság félrevezető csoportosítást hoz létre.</li><li><strong>Túl sok vizuális keret:</strong> a sok doboz, háttérszín és elválasztó versengő csoportokat hozhat létre, és zsúfolttá teheti a felületet.</li><li><strong>Elégtelen kontraszt:</strong> a fő adatsor nem emelkedik ki, vagy a színek nem különíthetők el megfelelően.</li><li><strong>Az észlelési elv túlzott alkalmazása:</strong> a Gestalt-elv nem helyettesíti az adatok és a diagramtípus szakmai megválasztását.</li></ul>
-<div class="note caution"><strong>Fontos:</strong> a Gestalt-elvek leíró jellegű észlelési tendenciák. Nem garantálják automatikusan a helyes értelmezést. A tervező felelőssége, hogy a vizuális kapcsolat megfeleljen az adatok tényleges jelentésének.</div></section>
-<section id="osszefoglalas"><h2>5. Összefoglalás</h2><p>A Gestalt-elvek azt mutatják meg, hogyan szervezzük a vizuális elemeket csoportokká és értelmezhető egységekké. Az adatvizualizációban ezek tudatos használata segítheti a kategóriák elkülönítését, a kapcsolatok felismerését, a figyelem irányítását és a diagramok gyorsabb olvasását.</p><p>A legfontosabb gyakorlati szabály: <strong>a vizuális szerkezet azt az összefüggést sugallja, amelyet a néző az adatok között felismerni fog.</strong> Ezért minden színnek, térköznek, vonalnak és keretnek világos, az adatok jelentésével összhangban álló szerepet kell kapnia.</p></section>
-<section id="forrasok"><h2>6. Források és további olvasmányok</h2><ol class="sources">
-<li><strong>Wagemans, J., Elder, J. H., Kubovy, M., Palmer, S. E., Peterson, M. A., Singh, M., &amp; von der Heydt, R. (2012).</strong> <em>A Century of Gestalt Psychology in Visual Perception: I. Perceptual Grouping and Figure-Ground Organization.</em> Psychological Bulletin, 138(6), 1172–1217. DOI: 10.1037/a0029333.<br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3482144/" target="_blank" rel="noopener">Teljes szöveg – PubMed Central</a> · <a href="https://doi.org/10.1037/a0029333" target="_blank" rel="noopener">DOI</a><br><span class="small">Lektorált, átfogó tudományos áttekintés a perceptuális csoportosításról és az alak–háttér szerveződésről.</span></li>
-<li><strong>Ali, N., &amp; Peebles, D. (2013).</strong> <em>The Effect of Gestalt Laws of Perceptual Organization on the Comprehension of Three-Variable Bar and Line Graphs.</em> Human Factors, 55(1), 183–203. DOI: 10.1177/0018720812452592.<br><a href="https://journals.sagepub.com/doi/full/10.1177/0018720812452592" target="_blank" rel="noopener">A tanulmány teljes szövege – SAGE</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/23516801/" target="_blank" rel="noopener">PubMed rekord</a><br><span class="small">Empirikus kutatás a Gestalt-csoportosítás és a diagramértelmezés kapcsolatáról.</span></li>
-<li><strong>Karolinska Institutet University Library.</strong> <em>Graphic Principles.</em><br><a href="https://kib.ki.se/en/visualise-present/visualising-data/graphic-principles" target="_blank" rel="noopener">Egyetemi oktatási anyag</a><br><span class="small">A vizuális észlelés és az adatvizualizációs tervezés kapcsolatát bemutató oktatási forrás.</span></li>
-<li><strong>Cairo, A. (2016).</strong> <em>The Truthful Art: Data, Charts, and Maps for Communication.</em> New Riders. Kapcsolódó könyvrészlet: <em>Data Visualization: A Practical Introduction</em>, Princeton University Press.<br><a href="https://assets.press.princeton.edu/chapters/s13826.pdf" target="_blank" rel="noopener">Elérhető könyvrészlet (PDF)</a><br><span class="small">A vizuális következtetések és a Gestalt-szabályok adatkommunikációs szerepének gyakorlati tárgyalása.</span></li>
-</ol><p class="small">Az oldal oktatási célú magyar nyelvű összefoglaló és parafrázis. Nem helyettesíti az eredeti publikációkat. A különálló SVG-ábrák saját, sematikus szemléltető illusztrációk; nem az idézett tanulmányok átvett ábrái.</p></section>
-</div>
+<p class="node-text">Az észlelési szerveződés alapelvei és gyakorlati szerepük az adatvizualizáció tervezésében.</p>
+<p><a href="gestalt-torvenyek.html">A Gestalt-törvények teljes anyagának megnyitása</a></p>
 </div>
 </details>
 </div>
 </div>
+<div class="tree">
+<div class="branch">
+
+<details>
+<summary>Rune Pettersson adatvizualizációs elmélete</summary>
+<div class="children">
+<div class="node" onclick="toggleNode(this, event)">
+<div class="node-title">Rune Pettersson információtervezési modellje</div>
+<p class="node-text">Rune Pettersson megközelítése szerint az információtervezés interdiszciplináris tevékenység: a tartalom, a nyelv, a forma, a befogadó, a kognitív feldolgozás és az információminőség együtt határozza meg, hogy egy üzenet mennyire érthető és használható.</p>
+<div class="node-more">
+<p>A modell hét nagy elméletből áll: egy belső, infológiai elméletből és hat külső nézőpontból. Ezek nem egymástól független szabályok, hanem az információtervezés különböző, egymást kiegészítő szempontjai.</p>
+<div class="mini-chart">
+<div class="mini-chart-title">Pettersson hét elmélete – egy belső és hat külső nézőpont</div>
+<svg viewBox="0 0 640 390" role="img" aria-label="Pettersson hét elméletének kapcsolatrendszere">
+<g fill="#fff" stroke="#315f8e" stroke-width="1.8">
+<rect x="205" y="145" width="230" height="85" rx="8" fill="#eaf1fb"/>
+<rect x="12" y="12" width="175" height="65" rx="7"/><rect x="232" y="12" width="175" height="65" rx="7"/><rect x="452" y="12" width="175" height="65" rx="7"/>
+<rect x="12" y="300" width="175" height="65" rx="7"/><rect x="232" y="300" width="175" height="65" rx="7"/><rect x="452" y="300" width="175" height="65" rx="7"/>
+</g>
+<g stroke="#667085" stroke-width="1.5" fill="none"><path d="M100 77 L260 145 M320 77 L320 145 M540 77 L380 145 M100 300 L260 230 M320 300 L320 230 M540 300 L380 230"/></g>
+<g fill="#17345f" font-family="Arial,sans-serif" text-anchor="middle">
+<text x="320" y="179" font-size="15" font-weight="bold">INFORMÁCIÓTERVEZÉS</text><text x="320" y="202" font-size="13">belső elmélet: infológia</text>
+<text x="99" y="38" font-size="14" font-weight="bold">Esztétika</text><text x="99" y="58" font-size="11">forma, szín, harmónia</text>
+<text x="319" y="38" font-size="14" font-weight="bold">Könnyítés</text><text x="319" y="58" font-size="11">kogníció, észlelés</text>
+<text x="539" y="38" font-size="14" font-weight="bold">Kommunikáció</text><text x="539" y="58" font-size="11">üzenet, befogadó</text>
+<text x="99" y="326" font-size="14" font-weight="bold">Nyelv</text><text x="99" y="346" font-size="11">szöveg, jel, jelentés</text>
+<text x="319" y="326" font-size="14" font-weight="bold">Információ</text><text x="319" y="346" font-size="11">hozzáférés, minőség</text>
+<text x="539" y="326" font-size="14" font-weight="bold">Megvalósítás</text><text x="539" y="346" font-size="11">tervezés, grafika</text>
+</g></svg>
+</div>
+</div>
+</div>
+<div class="node" onclick="toggleNode(this, event)">
+<div class="node-title">A hét nagy elmélet</div>
+<p class="node-text">A hét nézőpont az információ megtervezésének teljes folyamatát vizsgálja: a belső tervezési logikától a vizuális megjelenítésen át a befogadásig.</p>
+<div class="node-more">
+<ol>
+<li><strong>Infológiaelmélet (Infology theory – belső elmélet):</strong> az információs üzenetek elemzését, tervezését, előállítását és megértését fogja össze. Ide tartozik a tervezési folyamat, az alapelvek, az infográfia, a kompetencia és az etika.</li>
+<li><strong>Esztétikai elmélet (Aesthetics theory for ID):</strong> a vizuális minőség, az arányok, a harmónia, a tipográfia és a színek szerepét vizsgálja. Az esztétika a figyelmet és az értelmezést is befolyásolja.</li>
+<li><strong>Megértést segítő elmélet (Facilitating theory for ID):</strong> a kogníció, az észlelés, a figyelem és az előzetes tudás szerepére összpontosít. A vizuális zsúfoltság csökkentése és a fontos elemek kiemelése ezt támogatja.</li>
+<li><strong>Kommunikációelmélet (Communication theory for ID):</strong> az üzenet létrehozója, a közvetítő forma és a befogadó kapcsolatát vizsgálja. Ugyanazt az adatot másként kell bemutatni vezetőnek, kutatónak vagy a nagyközönségnek.</li>
+<li><strong>Tervezési és megvalósítási elmélet (Providing theory for ID):</strong> a forma, az elrendezés, a grafikai megoldás, a használhatóság és az információs termék kialakítására irányul.</li>
+<li><strong>Információelmélet (Information theory for ID):</strong> az információminőség, a hozzáférés, az információszervezés és a metaadatok kérdéseit tárgyalja. A vizualizáció megbízhatósága a mögöttes adatoktól és kontextustól is függ.</li>
+<li><strong>Nyelvelmélet (Language theory for ID):</strong> a verbális és vizuális nyelv, a terminológia, a szemiotika, a jelrendszerek és a vizuális műveltség szerepét vizsgálja.</li>
+</ol>
+</div>
+</div>
+<div class="node" onclick="toggleNode(this, event)">
+<div class="node-title">Harmincegy kapcsolódó elmélet, modell és alapelv</div>
+<p class="node-text">A hét fő elmélethez kapcsolódó témák öt csoportba rendezhetők. Az alábbi válogatás a szerző munkáiból összeállított tematikus áttekintés, nem Pettersson által hivatalosan rögzített, zárt harmincegyes lista.</p>
+<div class="node-more">
+<div class="eda-part-title">A. Információtervezés és grafikai megvalósítás</div>
+<ol>
+<li>Információtervezési folyamat – a probléma és a célcsoport elemzésétől a tervezésen, előállításon és terjesztésen át az értékelésig.</li>
+<li>Információtervezési alapelvek – a hatékony és eredményes üzenetalkotást segítő irányelvek.</li>
+<li>Infográfia – diagramok, térképek, ábrák és szövegek együttes alkalmazása információközlésre.</li>
+<li>Információetika – pontosság, tisztességes forráshasználat és manipulációmentes közlés.</li>
+<li>Funkcionális tervezési alapelvek – a vizuális megoldás a felhasználó feladatát szolgálja.</li>
+</ol>
+<div class="eda-part-title">B. Kommunikáció, reprezentáció és befogadás</div>
+<ol start="6">
+<li>Kódolás–dekódolás modell – a befogadó saját kulturális és tapasztalati keretei alapján értelmezi az üzenetet.</li>
+<li>Uses and Gratifications – a média- és információforrások használati céljait vizsgálja.</li>
+<li>Agenda-setting – a kommunikáció hatását vizsgálja arra, mely témákat tart fontosnak a közönség.</li>
+<li>Reprezentációelmélet – a vizuális ábrázolás kiválaszt és értelmezési keretet ad, nem semleges másolat.</li>
+<li>Médiaműveltség-elméletek – a médiaüzenetek felismerésének, értelmezésének és kritikus értékelésének képessége.</li>
+</ol>
+<div class="eda-part-title">C. Információ és nyelv</div>
+<ol start="11">
+<li>Információs műveltség – az információ felismerése, keresése, értékelése és felelős felhasználása.</li>
+<li>Információminőség – pontosság, teljesség, relevancia, időszerűség és megbízhatóság.</li>
+<li>Információ-hozzáférés – megtalálhatóság, elérhetőség és használhatóság.</li>
+<li>Plain language – világos, tömör, közérthető megfogalmazás.</li>
+<li>Terminológiaelmélet – a fogalmak és szakkifejezések következetes használata.</li>
+<li>Szemiotika – a jelek, jelölők és jelentések kapcsolata.</li>
+<li>Vizuális nyelvelmélet – a vizuális elemek szervezett jelentésközvetítő rendszere.</li>
+<li>Vizuális műveltség – a képi közlések olvasásának, értelmezésének és létrehozásának képessége.</li>
+</ol>
+<div class="eda-part-title">D. Kogníció, észlelés és tanulás</div>
+<ol start="19">
+<li>Figyelemelméletek – a figyelem megragadása, fenntartása és irányítása.</li>
+<li>Kapacitáselméletek – az emberi feldolgozási kapacitás korlátai és a túlterhelés elkerülése.</li>
+<li>Észleléselméletek – a vizuális ingerek felismerése és szerveződése.</li>
+<li>Alak–háttér elv – az előtér és a háttér elkülönítése kontraszttal és kiemeléssel.</li>
+<li>Gestalt-elméletek – csoportosítás közelség, hasonlóság, folytonosság, zártság és közös régió alapján.</li>
+<li>Affordanciaelmélet – a forma vagy felület jelzi, hogyan használható egy elem.</li>
+<li>Sémaelmélet – az új információ összekapcsolása a meglévő mentális sémákkal.</li>
+<li>Kettős kódolás elmélete – a verbális és képi információ egymást kiegészítő feldolgozása.</li>
+<li>Multimédiás tanulás kognitív elmélete – a szöveg és kép megfelelő együttese segíti a megértést.</li>
+</ol>
+<div class="eda-part-title">E. Esztétika és vizuális forma</div>
+<ol start="28">
+<li>Esztétikai arány elve – az arányok és kompozíciós viszonyok vizuális egyensúlya.</li>
+<li>Információesztétika – a vizuális megjelenés esztétikai és jelentésalkotó szerepe.</li>
+<li>Harmóniaelv – a színek, formák, tipográfia és elrendezés összhangja.</li>
+<li>Színelméletek – a színek érzékelése, viszonyai, kontrasztja és információhordozó szerepe.</li>
+</ol>
+</div>
+</div>
+<div class="node" onclick="toggleNode(this, event)">
+<div class="node-title">Szemléltető példák és Gestalt-elv</div>
+<p class="node-text">A vizuális közlés hatását nemcsak az ábrázolt adatok, hanem az elemek elrendezése, egymáshoz való viszonya és a néző észlelése is alakítja.</p>
+<div class="node-more">
+<div class="mini-chart">
+<div class="mini-chart-title">Gestalt-elv: közelség</div>
+<svg viewBox="0 0 560 170" role="img" aria-label="Közelség Gestalt-elv: két csoportba rendezett körök">
+<g fill="#fff" stroke="#17345f" stroke-width="2.5"><circle cx="75" cy="55" r="25"/><circle cx="145" cy="55" r="25"/><circle cx="215" cy="55" r="25"/><circle cx="365" cy="55" r="25"/><circle cx="435" cy="55" r="25"/><circle cx="505" cy="55" r="25"/></g>
+<g fill="#17345f" font-size="16" text-anchor="middle" font-family="Arial"><text x="75" y="61">A</text><text x="145" y="61">A</text><text x="215" y="61">A</text><text x="365" y="61">B</text><text x="435" y="61">B</text><text x="505" y="61">B</text></g>
+<g fill="#475467" font-size="12" text-anchor="middle" font-family="Arial"><text x="145" y="112">Közeli elemek: egy csoportnak látszanak</text><text x="435" y="112">A távolság elkülöníti a csoportokat</text></g>
+</svg>
+</div>
+<div class="mini-chart">
+<div class="mini-chart-title">Oszlopdiagram – kategóriák összehasonlítása</div>
+<svg viewBox="0 0 560 250" role="img" aria-label="Öt kategória látogatószámának szemléltető oszlopdiagramja">
+<g stroke="#d7dee8" stroke-width="1"><path d="M55 200H535 M55 155H535 M55 110H535 M55 65H535 M55 20H535"/></g>
+<path d="M55 15V200H535" fill="none" stroke="#667085" stroke-width="1.5"/>
+<g fill="#4d8b68"><rect x="85" y="116" width="55" height="84"/><rect x="175" y="84" width="55" height="116"/><rect x="265" y="98" width="55" height="102"/><rect x="355" y="48" width="55" height="152"/><rect x="445" y="62" width="55" height="138"/></g>
+<g fill="#475467" font-size="12" text-anchor="middle"><text x="112" y="220">A</text><text x="202" y="220">B</text><text x="292" y="220">C</text><text x="382" y="220">D</text><text x="472" y="220">E</text><text x="295" y="242">Bemutatóhely-csoport</text></g>
+</svg>
+</div>
+</div>
+</div>
+<div class="node" onclick="toggleNode(this, event)">
+<div class="node-title">Gyakorlati alkalmazás az adatvizualizációban</div>
+<p class="node-text">Az elméleti szempontok a konkrét diagramtervezésben ellenőrizhető döntésekké alakíthatók.</p>
+<div class="node-more">
+<ol>
+<li><strong>Cél és közönség:</strong> határozzuk meg a döntési kérdést és a célcsoportot.</li>
+<li><strong>Adatminőség:</strong> tüntessük fel a forrást, időszakot, mértékegységet, lefedettséget és a hiányzó értékeket.</li>
+<li><strong>Vizuális kódolás:</strong> a feladathoz illő diagramot, skálát és vizuális csatornát válasszunk.</li>
+<li><strong>Észlelés:</strong> használjuk tudatosan a közelséget, hasonlóságot, kontrasztot és vizuális hierarchiát.</li>
+<li><strong>Nyelv:</strong> a cím, a tengelyfelirat és a jelmagyarázat legyen közérthető.</li>
+<li><strong>Etika:</strong> kerüljük a torzító skálákat, a félrevezető kiemelést és a túlzó következtetéseket.</li>
+</ol>
+</div>
+</div>
+<div class="node" onclick="toggleNode(this, event)">
+<div class="node-title">Források és értelmezési megjegyzés</div>
+<p class="node-text">A bemutatott keret Pettersson információtervezési munkáira épül; a modell az információtervezés tágabb területét tárgyalja, nem kizárólag a statisztikai adatvizualizációt.</p>
+<div class="node-more">
+<ul>
+<li>Pettersson, Rune (2014): <em>Information Design Theories</em>. Journal of Visual Literacy, 33(1), 1–94. <a href="https://doi.org/10.1080/23796529.2014.11674713" target="_blank" rel="noopener">DOI / tanulmány</a></li>
+<li>Pettersson, Rune (2016): <em>Information Design Theories</em>. Institute for Infology / IIID Public Library. <a href="https://www.iiid.net/PublicLibrary/Pettersson-Rune-ID-Information-Design-Theories.pdf" target="_blank" rel="noopener">Könyv PDF</a></li>
+<li>Pettersson, Rune (2015): <em>Seven theories for ID</em>. Blucher Design Proceedings, 2(2), 819–829. <a href="https://www.proceedings.blucher.com.br/article-details/seven-theories-for-id-20262" target="_blank" rel="noopener">Tanulmány</a></li>
+<li>Pettersson, Rune (2019): <em>ID practice and theory</em>. Information Design Journal, 25(3), 242–248. <a href="https://doi.org/10.1075/idj.25.3.01pet" target="_blank" rel="noopener">DOI</a></li>
+<li>International Institute for Information Design (2022): <em>Updated book series by Rune Pettersson</em>. <a href="https://www.iiid.net/updated-book-series-by-rune-pettersson/" target="_blank" rel="noopener">IIID</a></li>
+<li>Liu, Zhicheng &amp; Stasko, John (2010): <em>Theories in Information Visualization: What, Why and How</em>. <a href="https://media.eagereyes.org/media/2010/vistheory/InfoVisTheory-Liu.pdf" target="_blank" rel="noopener">Tanulmány</a></li>
+</ul>
+<p><strong>Pontosítás:</strong> a harmincegy kapcsolódó téma a forrásban szereplő fogalmak tematikus válogatása és csoportosítása, nem Pettersson által hivatalosan rögzített, zárt lista.</p>
+</div>
+</div>
+</div>
+</details>
+<details>
+<summary>Colin Ware információábrázolási elmélete</summary>
+<div class="children">
+<div class="node" onclick="toggleNode(this, event)">
+<div class="node-title">A könyv szemlélete és a vizuális feldolgozás modellje</div>
+<p class="node-text">Colin Ware <em>Information Visualization: Perception for Design</em> című könyve azt mutatja be, hogyan alkalmazhatók a látáskutatás és az emberi megismerés eredményei hatékony információvizualizációk tervezésére. A jó ábra segít gyorsan észrevenni a mintázatokat, összehasonlítani az értékeket és következtetéseket levonni.</p>
+<div class="node-more">
+<p>A vizualizáció tervezése nem pusztán grafikai ízlés kérdése: a megjelenítés módját a felhasználó feladata, az adatok jellege és az emberi észlelés sajátosságai határozzák meg. A könyv itt bemutatott feldolgozása a negyedik kiadásra épül (Morgan Kaufmann / Elsevier, 2019–2020; ISBN 978-0-12-812875-6).</p>
+<div class="mini-chart">
+<div class="mini-chart-title">A vizuális feldolgozás háromszintű, didaktikai modellje</div>
+<svg viewBox="0 0 760 190" role="img" aria-label="Párhuzamos feldolgozás, mintázatészlelés, vizuális megismerés">
+<g fill="#f7faf8" stroke="#315f8e" stroke-width="2"><rect x="8" y="35" width="220" height="120" rx="9"/><rect x="270" y="35" width="220" height="120" rx="9"/><rect x="532" y="35" width="220" height="120" rx="9"/></g>
+<g stroke="#315f8e" stroke-width="2" fill="none"><path d="M228 95H265 M258 88L265 95L258 102 M490 95H527 M520 88L527 95L520 102"/></g>
+<g fill="#17345f" text-anchor="middle" font-family="Arial"><text x="118" y="73" font-size="17" font-weight="bold">1. Párhuzamos</text><text x="118" y="94" font-size="17" font-weight="bold">feldolgozás</text><text x="118" y="122" font-size="14">szín, irány, méret, pozíció</text><text x="380" y="73" font-size="17" font-weight="bold">2. Mintázat-észlelés</text><text x="380" y="105" font-size="14">csoportok, kontúrok, alakzatok</text><text x="642" y="73" font-size="17" font-weight="bold">3. Vizuális</text><text x="642" y="94" font-size="17" font-weight="bold">megismerés</text><text x="642" y="122" font-size="14">jelentés, következtetés</text></g>
+</svg>
+</div>
+</div>
+</div>
+<div class="node" onclick="toggleNode(this, event)">
+<div class="node-title">A könyv tizenkét fejezete</div>
+<p class="node-text">A könyv a vizuális észlelés feltételeitől és alapmechanizmusaitól halad az interaktív vizualizációkig és a kognitívan hatékony tervezésig.</p>
+<div class="node-more">
+<ol>
+<li><strong>Az adatvizualizáció alkalmazott tudománya:</strong> a látáskutatás és a kognitív tudomány eredményeinek alkalmazása a mintázatok felismerésére és a feladat támogatására.</li>
+<li><strong>Környezet, optika, felbontás és kijelző:</strong> a megvilágítás, látótávolság, képernyőfelbontás és megjelenítési méret hatása arra, mi érzékelhető.</li>
+<li><strong>Világosság, fényesség, kontraszt és konstancia:</strong> a kontraszt és a környezet szerepe a vizuális elkülönítésben.</li>
+<li><strong>Szín:</strong> a színárnyalat kategóriák, a világossági sorrend pedig mennyiségi vagy rendezett értékek megjelenítésére alkalmas; figyelembe kell venni a színlátási eltéréseket is.</li>
+<li><strong>Vizuális kiemelkedés és információkeresés:</strong> a szín, méret, irány, pozíció és kontraszt figyelemirányító szerepe.</li>
+<li><strong>Statikus és mozgó mintázatok:</strong> vonalak, élek, textúrák, irányok és mozgás mintázatfelismerést segítő vagy zavaró hatása.</li>
+<li><strong>Térészlelés:</strong> mélység, perspektíva, takarás, méret és pozíció; a 3D megjelenítés összehasonlítást torzító kockázatai.</li>
+<li><strong>Vizuális objektumok és adatobjektumok:</strong> pontok, vonalak, területek és ikonok hozzárendelése az adattulajdonságokhoz.</li>
+<li><strong>Képek, narratíva és gesztusok a magyarázatban:</strong> a képek, jelölések és vizuális mutatások szerepe a kontextus és a magyarázat megteremtésében.</li>
+<li><strong>Interakció a vizualizációkkal:</strong> szűrés, nagyítás, részletek megjelenítése, kijelölés és összehasonlítás.</li>
+<li><strong>Gondolkodás vizualizációkkal:</strong> a vizualizáció mint a hipotézisalkotás, mintázatfeltárás és következtetés-ellenőrzés eszköze.</li>
+<li><strong>Kognitívan hatékony vizualizáció tervezése:</strong> a mentális erőfeszítés csökkentése, a lényeges mintázatok felismerhetősége és a következetes jelölések.</li>
+</ol>
+</div>
+</div>
+<div class="node" onclick="toggleNode(this, event)">
+<div class="node-title">Tíz gyakorlati vizualizációs tervezési alapelv</div>
+<p class="node-text">A könyv észlelési szempontjai konkrét tervezési döntésekké alakíthatók. Az alábbi elvek a diagramok olvashatóságát, értelmezhetőségét és feladathoz illeszkedését támogatják.</p>
+<div class="node-more">
+<ol>
+<li><strong>Preattentív jegyek:</strong> a szín, irány, méret vagy pozíció eltérései gyorsan észrevehetők tudatos, soros keresés nélkül.</li>
+<li><strong>Gestalt-csoportosítás:</strong> a közelség, hasonlóság, közös régió és folytonosság alapján a néző összetartozó elemeket észlel.</li>
+<li><strong>Vizuális hierarchia:</strong> a fontos információ kapjon erősebb hangsúlyt, a másodlagos elemek maradjanak háttérben.</li>
+<li><strong>Pozíció és hossz:</strong> azonos skálán a pozíció és hossz pontosabb összehasonlítást tesz lehetővé, mint a terület vagy térfogat.</li>
+<li><strong>Szín jelentése:</strong> a színárnyalat kategóriákhoz, a világossági sorrend mennyiségi értékekhez használható.</li>
+<li><strong>Kontraszt és olvashatóság:</strong> a szöveg és az adatjelölések legyenek olvashatók a várható kijelzőn és nyomtatási méretben.</li>
+<li><strong>Kis többszörösök:</strong> azonos skálájú panelek segítik a csoportok és időszakok összehasonlítását.</li>
+<li><strong>Interakciós visszajelzés:</strong> a kijelölés, szűrés és nagyítás eredménye legyen látható és kiszámítható.</li>
+<li><strong>Adat–vizuális kód megfeleltetés:</strong> minden vizuális csatorna világosan és következetesen egy adattulajdonságot jelöljön.</li>
+<li><strong>Tesztelés a valós feladaton:</strong> a vizualizációt a tényleges felhasználóval és feladattal is ellenőrizzük.</li>
+</ol>
+<div class="mini-chart">
+<div class="mini-chart-title">Preattentív vizuális jegyek: szín, irány és méret</div>
+<svg viewBox="0 0 760 190" role="img" aria-label="Szín, irány és méret kiemelési példák">
+<g fill="#667085"><circle cx="45" cy="48" r="10"/><circle cx="90" cy="48" r="10"/><circle cx="135" cy="48" r="10"/><circle cx="180" cy="48" r="10"/><circle cx="225" cy="48" r="10"/><circle cx="45" cy="98" r="10"/><circle cx="90" cy="98" r="10"/><circle cx="135" cy="98" r="10"/><circle cx="180" cy="98" r="10"/><circle cx="225" cy="98" r="10"/><circle cx="45" cy="148" r="7"/><circle cx="90" cy="148" r="7"/><circle cx="135" cy="148" r="7"/><circle cx="180" cy="148" r="7"/><circle cx="225" cy="148" r="7"/></g>
+<circle cx="180" cy="98" r="10" fill="#ed7d31"/>
+<g stroke="#667085" stroke-width="4"><path d="M310 58l22 -22 M365 58l22 -22 M420 58l22 -22 M475 58l22 -22 M530 58l22 -22 M310 108l22 -22 M365 108l22 -22 M420 108l22 -22 M475 108l22 -22 M530 108l22 -22 M310 158l22 -22 M365 158l22 -22 M420 158l22 -22 M475 158l22 -22 M530 158l22 -22"/></g>
+<path d="M475 108l22 -22" stroke="#ed7d31" stroke-width="5"/>
+<g fill="#667085"><circle cx="620" cy="48" r="7"/><circle cx="665" cy="48" r="7"/><circle cx="710" cy="48" r="7"/><circle cx="620" cy="98" r="7"/><circle cx="665" cy="98" r="7"/><circle cx="710" cy="98" r="16"/><circle cx="620" cy="148" r="7"/><circle cx="665" cy="148" r="7"/><circle cx="710" cy="148" r="7"/></g>
+<g fill="#344054" font-size="13" text-anchor="middle"><text x="135" y="18">Szín</text><text x="420" y="18">Irány</text><text x="665" y="18">Méret</text></g>
+</svg>
+</div>
+<div class="mini-chart">
+<div class="mini-chart-title">A színválasztást az adatok típusa határozza meg</div>
+<svg viewBox="0 0 760 145" role="img" aria-label="Szekvenciális és kategorikus színskála">
+<text x="185" y="20" font-size="15" text-anchor="middle" fill="#344054">Szekvenciális skála – világossági változás</text><text x="575" y="20" font-size="15" text-anchor="middle" fill="#344054">Kategóriák – eltérő színárnyalatok</text>
+<g><rect x="10" y="35" width="58" height="90" fill="#440154"/><rect x="68" y="35" width="58" height="90" fill="#414487"/><rect x="126" y="35" width="58" height="90" fill="#2a788e"/><rect x="184" y="35" width="58" height="90" fill="#22a884"/><rect x="242" y="35" width="58" height="90" fill="#7ad151"/><rect x="300" y="35" width="58" height="90" fill="#fde725"/></g>
+<g><rect x="402" y="35" width="58" height="90" fill="#2878b5"/><rect x="460" y="35" width="58" height="90" fill="#ed7d31"/><rect x="518" y="35" width="58" height="90" fill="#2ca02c"/><rect x="576" y="35" width="58" height="90" fill="#d62728"/><rect x="634" y="35" width="58" height="90" fill="#9467bd"/><rect x="692" y="35" width="58" height="90" fill="#8c564b"/></g>
+</svg>
+</div>
+</div>
+</div>
+<div class="node" onclick="toggleNode(this, event)">
+<div class="node-title">Gestalt-csoportosítás és interaktív kiemelés</div>
+<p class="node-text">Az elemek közötti térköz csoportokat jelezhet, az interaktív kijelölés pedig több összekapcsolt nézetben is láthatóvá teheti a kiválasztott adatokat.</p>
+<div class="node-more">
+<div class="mini-chart">
+<div class="mini-chart-title">Gestalt-csoportosítás: a térköz jelentést alakít</div>
+<svg viewBox="0 0 760 150" role="img" aria-label="Pontok csoportosítása közelség alapján">
+<g fill="#666"><circle cx="45" cy="55" r="13"/><circle cx="95" cy="55" r="13"/><circle cx="145" cy="55" r="13"/><circle cx="195" cy="55" r="13"/><circle cx="245" cy="55" r="13"/><circle cx="295" cy="55" r="13"/><circle cx="345" cy="55" r="13"/><circle cx="395" cy="55" r="13"/><circle cx="500" cy="55" r="13"/><circle cx="550" cy="55" r="13"/><circle cx="600" cy="55" r="13"/><circle cx="650" cy="55" r="13"/><circle cx="710" cy="55" r="13"/></g>
+<g fill="#344054" font-size="14" text-anchor="middle"><text x="220" y="105">Nincs egyértelmű csoportosítás</text><text x="600" y="105">A nagyobb térköz csoportot jelez</text></g>
+</svg>
+</div>
+<div class="mini-chart">
+<div class="mini-chart-title">Brushing: kijelölt adatok összekapcsolt kiemelése</div>
+<svg viewBox="0 0 760 220" role="img" aria-label="Szórásdiagram kijelölt tartománnyal">
+<g stroke="#d0d5dd" stroke-width="1"><path d="M55 20V180H725 M55 140H725 M55 100H725 M55 60H725"/></g>
+<rect x="250" y="52" width="260" height="92" fill="none" stroke="#111" stroke-width="3" stroke-dasharray="9 5"/>
+<g fill="#2878b5"><circle cx="90" cy="165" r="6"/><circle cx="170" cy="140" r="6"/><circle cx="235" cy="120" r="6"/><circle cx="280" cy="130" r="6"/><circle cx="325" cy="92" r="6"/><circle cx="370" cy="105" r="6"/><circle cx="410" cy="70" r="6"/><circle cx="465" cy="85" r="6"/><circle cx="535" cy="55" r="6"/><circle cx="600" cy="45" r="6"/><circle cx="670" cy="25" r="6"/></g>
+<g fill="#344054" font-size="13"><text x="390" y="207" text-anchor="middle">X változó</text><text transform="translate(18 100) rotate(-90)" text-anchor="middle">Y változó</text></g>
+</svg>
+</div>
+</div>
+</div>
+<div class="node" onclick="toggleNode(this, event)">
+<div class="node-title">Alkalmazás az adatelemzési eszközökben</div>
+<p class="node-text">Ware észlelési alapelvei közvetlenül felhasználhatók a Python-, R-, KNIME- és Power BI-alapú elemzésekben is.</p>
+<div class="node-more">
+<ul>
+<li><strong>Python / Matplotlib / Seaborn:</strong> színskálák, tengelyek, kis többszörösök és kiugró értékek tudatos megjelenítése.</li>
+<li><strong>R / ggplot2:</strong> esztétikai leképezések következetes használata.</li>
+<li><strong>KNIME:</strong> feladathoz kötött szűrés, kategorizálás és összehasonlítás.</li>
+<li><strong>Power BI:</strong> szeletelők, tooltip, drill-down és keresztkiemelés célirányos alkalmazása.</li>
+</ul>
+</div>
+</div>
+<div class="node" onclick="toggleNode(this, event)">
+<div class="node-title">Források és további olvasmányok</div>
+<p class="node-text">Az összefoglaló Colin Ware könyvének negyedik kiadására és a témához kapcsolódó szakirodalomra épül.</p>
+<div class="node-more">
+<ul>
+<li>Ware, Colin (2019): <em>Information Visualization: Perception for Design</em>, 4th edition. Morgan Kaufmann / Elsevier. ISBN 978-0-12-812875-6. <a href="https://shop.elsevier.com/books/information-visualization/ware/978-0-12-812875-6" target="_blank" rel="noopener">Elsevier – könyvoldal</a></li>
+<li><a href="https://www.educate.elsevier.com/book/details/9780128128756" target="_blank" rel="noopener">Elsevier Educate – tartalom és kiadói leírás</a></li>
+<li><a href="https://scholars.unh.edu/ccom/1624/" target="_blank" rel="noopener">University of New Hampshire – szerzői intézményi rekord</a></li>
+<li>Liu, Z. &amp; Stasko, J. (2010): <em>Theories in Information Visualization: What, Why and How</em>. <a href="https://media.eagereyes.org/media/2010/vistheory/InfoVisTheory-Liu.pdf" target="_blank" rel="noopener">Tanulmány</a></li>
+</ul>
+<p class="muted">Az összefoglaló parafrázis, nem helyettesíti a könyvet. Az illusztrációk saját oktatási ábrák, nem a könyv ábráinak másolatai.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>Zhicheng Liu és John Stasko információvizualizáció elmélete</summary>
+
+<p class="node-text"><strong>Elméletek az információvizualizációban: Mit, miért és hogyan?</strong> – Zhicheng Liu és John Stasko 2010-es tanulmányának oktatási célú összefoglalója. A szerzők azt vizsgálják, mit nevezhetünk elméletnek az információvizualizációban, miért van szükség elméletekre, és hogyan fejleszthetők.</p>
+
+
+<p>A tanulmány fő üzenete, hogy az InfoVis területén létrejött rendszerek és tervezési módszerek mögött szükség van általánosítható fogalmi tudásra. Az adatgyűjtés és a kísérlet önmagában még nem elmélet: a megfigyelésekből magyarázatot kell alkotni, majd azt kritikusan ellenőrizni.</p>
+<figure class="theory-figure"><svg viewBox="0 0 900 300" role="img" aria-label="A tanulmány három kérdésének és az öt elméletformának az áttekintése" style="width:100%;height:auto;display:block">
+<rect x="20" y="18" width="860" height="74" rx="12" fill="#e5eee8" stroke="#cbd9d0"/><text x="450" y="48" text-anchor="middle" font-size="20" font-weight="700" fill="#20302a">Információvizualizációs elméletalkotás</text><text x="450" y="73" text-anchor="middle" font-size="14" fill="#58665f">A jelenségek leírása · megértése · vizsgálata · tervezése</text>
+<path d="M450 92 V120 M155 120 H745 M155 120 V140 M450 120 V140 M745 120 V140" stroke="#789384" stroke-width="2" fill="none"/>
+<g><rect x="28" y="140" width="254" height="66" rx="10" fill="#f4f8f5" stroke="#cbd9d0"/><text x="155" y="168" text-anchor="middle" font-size="18" font-weight="700" fill="#2f6d52">WHAT</text><text x="155" y="190" text-anchor="middle" font-size="14" fill="#20302a">Mi az elmélet?</text></g>
+<g><rect x="323" y="140" width="254" height="66" rx="10" fill="#f4f8f5" stroke="#cbd9d0"/><text x="450" y="168" text-anchor="middle" font-size="18" font-weight="700" fill="#2f6d52">WHY</text><text x="450" y="190" text-anchor="middle" font-size="14" fill="#20302a">Miért van rá szükség?</text></g>
+<g><rect x="618" y="140" width="254" height="66" rx="10" fill="#f4f8f5" stroke="#cbd9d0"/><text x="745" y="168" text-anchor="middle" font-size="18" font-weight="700" fill="#2f6d52">HOW</text><text x="745" y="190" text-anchor="middle" font-size="14" fill="#20302a">Hogyan fejleszthető?</text></g>
+<path d="M155 206 V230 H745 V206 M450 230 V248" stroke="#789384" stroke-width="2" fill="none"/><rect x="170" y="248" width="560" height="40" rx="9" fill="#2f6d52"/><text x="450" y="274" text-anchor="middle" font-size="16" font-weight="700" fill="white">5 elméletforma: törvény · modell · keretrendszer · taxonómia · értelmezés</text></svg><figcaption>A tanulmány szerkezete és az öt elméletforma. Saját, magyarázó ábra.</figcaption></figure>
+<div class="mini-chart">
+<div class="mini-chart-title">Az információvizualizációs elméletalkotás három kérdése</div>
+<div class="eda-part-title">WHAT – Mi az elmélet?</div>
+<p>Törvény · modell · keretrendszer · taxonómia · értelmezés</p>
+<div class="eda-part-title">WHY – Miért van rá szükség?</div>
+<p>Magyarázat · tervezési támogatás · értékelés · általánosítható tudás</p>
+<div class="eda-part-title">HOW – Hogyan fejleszthető?</div>
+<p>Jelenség meghatározása · fogalmi keret · elméleti ötlet · hipotézis · vizsgálat · értékelés</p>
+</div>
+
+<div class="node">
+<div class="node-title" onclick="toggleNode(this.parentElement, event)">1. WHAT – Mit nevezhetünk elméletnek?</div>
+<p class="node-text">Az elméletalkotás közös eleme az általánosítás: a kutató több, elsőre különböző jelenségben közös mintázatot, kapcsolatot vagy magyarázó elvet keres. Liu és Stasko öt, egymást nem kizáró elméletformát különít el.</p>
+<div class="node-more">
+
+<div class="theory-content">
+
+<div class="node">
+<div class="node-title theory-static-title">1.1. Law – Törvény</div>
+<div class="theory-tags"><span>szabályszerűség</span><span>leírás és előrejelzés</span></div>
+<p class="node-text">Meghatározott feltételek mellett ismétlődő szabályszerűséget ír le, és pontos megfogalmazás esetén előrejelzésre is alkalmas lehet. Példaként a Fitts-törvény és a Gestalt-észlelési elvek említhetők.</p>
+<div class="node-more">
+<div class="theory-content">
+
+<p><strong>InfoVis-példa:</strong> az azonos skálán elhelyezett pontok közötti távolságok összehasonlítása gyorsabb vagy pontosabb lehet, mint a különböző méretű körök területének összehasonlítása. Az állítás csak pontos feltételek és ismételt vizsgálatok mellett tekinthető megalapozottnak.</p>
+<p><strong>Korlát:</strong> az emberi észlelés és viselkedés kontextusfüggő, ezért nehéz minden helyzetre érvényes univerzális törvényt alkotni.</p>
+</div>
+</div>
+</div>
+<div class="node">
+<div class="node-title theory-static-title">1.2. Model – Modell</div>
+<div class="theory-tags"><span>folyamat</span><span>mechanizmus</span></div>
+<p class="node-text">Egy folyamat, eljárás vagy működési mechanizmus fontos elemeit és kapcsolatait ábrázolja. Absztrakció: kiemeli a lényeges részeket, de szükségképpen egyszerűsít.</p>
+<div class="node-more">
+<div class="theory-content">
+
+<p><strong>InfoVis-példa:</strong> a nyers adatoktól az adattranszformáción és vizuális leképezésen át az interaktív nézetig, majd a felhasználói értelmezésig vezető referenciafolyamat.</p>
+</div>
+</div>
+</div>
+<div class="node">
+<div class="node-title theory-static-title">1.3. Framework – Keretrendszer</div>
+<div class="theory-tags"><span>alapfeltevések</span><span>fogalmi keret</span></div>
+<p class="node-text">A kutatás alapfeltevéseit, központi fogalmait és szemléletmódját rögzíti. Meghatározza, mit tekintünk fontosnak, és milyen kérdésekre összpontosítunk.</p>
+<div class="node-more">
+<div class="theory-content">
+
+<p><strong>InfoVis-példa:</strong> a kognitív megközelítés az egyén információfeldolgozását, az elosztott megismerés pedig az ember, a vizuális eszközök és a társas-környezeti tényezők együttműködését helyezi előtérbe.</p>
+</div>
+</div>
+</div>
+<div class="node">
+<div class="node-title theory-static-title">1.4. Taxonomy – Taxonómia</div>
+<div class="theory-tags"><span>kategorizálás</span><span>osztályozás</span></div>
+<p class="node-text">Jelenségeket, adatokat, feladatokat vagy vizuális megoldásokat rendez kategóriákba. Közös szókészletet és áttekinthető osztályozást ad, de önmagában nem magyarázza meg, hogy egy megoldás miért működik.</p>
+<div class="node-more">
+<div class="theory-content">
+
+<p><strong>InfoVis-példa:</strong> az összehasonlítás, eloszlásfeltárás, trendkeresés és kapcsolatelemzés mint vizualizációs feladattípusok.</p>
+</div>
+</div>
+</div>
+<div class="node">
+<div class="node-title theory-static-title">1.5. Interpretation – Értelmezés</div>
+<div class="theory-tags"><span>jelentésadás</span><span>új nézőpont</span></div>
+<p class="node-text">Egy összetett jelenséghez új magyarázó nézőpontot kínál. Nem feltétlenül ad univerzális előrejelzést, de korábban figyelmen kívül hagyott összefüggéseket tehet láthatóvá.</p>
+<div class="node-more">
+<div class="theory-content">
+
+<p><strong>InfoVis-példa:</strong> egy történeti vagy szervezeti adatvizualizáció a kiválasztott időszakokkal, kategóriákkal és összehasonlításokkal egy lehetséges magyarázatot vagy történetet mutat be.</p>
+</div>
+</div>
+</div>
+<figure class="theory-figure"><svg viewBox="0 0 900 270" role="img" aria-label="Az öt elméletforma különböző kérdéseket válaszol meg" style="width:100%;height:auto;display:block"><g font-family="system-ui,sans-serif"><rect x="12" y="12" width="876" height="246" rx="12" fill="#fbfcfb" stroke="#d8e0db"/><g fill="#e5eee8" stroke="#cbd9d0"><rect x="30" y="35" width="158" height="70" rx="9"/><rect x="205" y="35" width="158" height="70" rx="9"/><rect x="380" y="35" width="158" height="70" rx="9"/><rect x="555" y="35" width="158" height="70" rx="9"/><rect x="730" y="35" width="140" height="70" rx="9"/></g><g fill="#2f6d52" font-size="17" font-weight="700" text-anchor="middle"><text x="109" y="63">Törvény</text><text x="284" y="63">Modell</text><text x="459" y="63">Keretrendszer</text><text x="634" y="63">Taxonómia</text><text x="800" y="63">Értelmezés</text></g><g fill="#20302a" font-size="13" text-anchor="middle"><text x="109" y="85">Mi ismétlődik?</text><text x="284" y="85">Hogyan működik?</text><text x="459" y="85">Miből indulunk ki?</text><text x="634" y="85">Milyen típusok vannak?</text><text x="800" y="85">Hogyan érthető?</text></g><path d="M109 105 V145 H800 V105 M284 145 V168 M459 145 V168 M634 145 V168" stroke="#789384" stroke-width="2" fill="none"/><rect x="160" y="168" width="580" height="60" rx="10" fill="#2f6d52"/><text x="450" y="194" fill="white" text-anchor="middle" font-size="16" font-weight="700">Kiegészítő elméleti nézőpontok</text><text x="450" y="214" fill="white" text-anchor="middle" font-size="13">Egy kutatási probléma több elméletformával is vizsgálható.</text></g></svg><figcaption>Az öt elméletforma összehasonlítása. Saját, magyarázó ábra.</figcaption></figure>
+<div class="tablewrap theory-table"><table><thead><tr><th>Elméletforma</th><th>Elsődleges funkció</th><th>Tipikus eredmény</th></tr></thead><tbody>
+<tr><td><strong>Törvény</strong></td><td>Szabályszerűség leírása</td><td>Általánosítható állítás, esetleg előrejelzés</td></tr>
+<tr><td><strong>Modell</strong></td><td>Folyamat vagy mechanizmus ábrázolása</td><td>Lépések, állapotok, kapcsolatok rendszere</td></tr>
+<tr><td><strong>Keretrendszer</strong></td><td>Alapfeltevések és fogalmak kijelölése</td><td>Kutatási nézőpont, fogalmi alap</td></tr>
+<tr><td><strong>Taxonómia</strong></td><td>Jelenségek kategorizálása</td><td>Osztályozási rendszer</td></tr>
+<tr><td><strong>Értelmezés</strong></td><td>Jelenség új nézőpontú magyarázata</td><td>Kontextusba helyezett magyarázó olvasat</td></tr>
+</tbody></table></div>
+<p><strong>Összefoglalás:</strong> a törvény azt kérdezi, mi ismétlődik; a modell, hogyan működik; a keretrendszer, miből indulunk ki; a taxonómia, milyen típusok vannak; az értelmezés pedig azt, hogyan érthető a jelenség.</p>
+</div>
+
+</div>
+</div>
+
+<div class="node">
+<div class="node-title" onclick="toggleNode(this.parentElement, event)">2. WHY – Miért van szükség elméletekre?</div>
+<p class="node-text">Az elméletek nem azért szükségesek, hogy minden tervezési döntést egyetlen szabályból vezessünk le. Feladatuk a gyakorlati tapasztalatok mögötti összefüggések megértése és az eredmények általánosítása.</p>
+<div class="node-more">
+
+<div class="theory-content">
+
+<ul>
+<li><strong>Magyarázat:</strong> segítenek megérteni, miért működik egy vizualizáció, és milyen feltételek mellett várható hasonló eredmény.</li>
+<li><strong>Tervezési támogatás:</strong> új megoldások és alternatívák kidolgozását teszik lehetővé.</li>
+<li><strong>Értékelés és összehasonlítás:</strong> következetes fogalmi alapot adnak rendszerek és vizuális megoldások vizsgálatához.</li>
+<li><strong>Általánosítható tudás:</strong> az egyedi esettanulmányok eredményei más problémákra is átvihetők, megfelelő körültekintéssel.</li>
+</ul>
+<p>Egy elmélet értékét nem kizárólag az előrejelzés pontossága mutatja. Hozzájárulhat a jelenség mélyebb megértéséhez, közös kutatói nyelvet teremthet, vagy új kutatási kérdéseket nyithat meg.</p>
+</div>
+
+</div>
+</div>
+
+<div class="node">
+<div class="node-title" onclick="toggleNode(this.parentElement, event)">3. HOW – Hogyan fejleszthetők az elméletek?</div>
+<p class="node-text">A kiindulópont a vizsgált jelenség és a kutatási kérdés pontos meghatározása. Ezt követi a fogalmi keret kialakítása, a magyarázat megalkotása, az ellenőrizhető következmények levezetése, majd a vizsgálat és a kritikai értékelés.</p>
+<figure class="theory-figure"><svg viewBox="0 0 900 300" role="img" aria-label="Az elméletfejlesztés iteratív folyamata" style="width:100%;height:auto;display:block"><g font-family="system-ui,sans-serif"><rect x="15" y="12" width="870" height="276" rx="12" fill="#fbfcfb" stroke="#d8e0db"/><g fill="#e5eee8" stroke="#cbd9d0"><rect x="35" y="38" width="245" height="62" rx="9"/><rect x="328" y="38" width="245" height="62" rx="9"/><rect x="621" y="38" width="245" height="62" rx="9"/><rect x="621" y="185" width="245" height="62" rx="9"/><rect x="328" y="185" width="245" height="62" rx="9"/><rect x="35" y="185" width="245" height="62" rx="9"/></g><g fill="#2f6d52" font-size="15" font-weight="700" text-anchor="middle"><text x="157" y="64">1. Jelenség és kérdés</text><text x="450" y="64">2. Fogalmi keret</text><text x="743" y="64">3. Elméleti ötlet</text><text x="743" y="211">4. Hipotézis / modell</text><text x="450" y="211">5. Empirikus vizsgálat</text><text x="157" y="211">6. Értékelés és finomítás</text></g><g fill="#20302a" font-size="12" text-anchor="middle"><text x="157" y="83">Mit akarunk megérteni?</text><text x="450" y="83">Fogalmak, feltevések</text><text x="743" y="83">Kreatív magyarázatalkotás</text><text x="743" y="230">Ellenőrizhető állítás</text><text x="450" y="230">Adat, megfigyelés, kísérlet</text><text x="157" y="230">Megerősítés, cáfolat, módosítás</text></g><g stroke="#789384" stroke-width="2.5" fill="none"><path d="M280 69 H328 M573 69 H621 M743 100 V185 M621 216 H573 M328 216 H280"/><path d="M35 216 H18 V69 H35"/></g><g fill="#789384"><path d="M320 64 L328 69 L320 74Z M613 64 L621 69 L613 74Z M738 177 L743 185 L748 177Z M581 211 L573 216 L581 221Z M288 211 L280 216 L288 221Z M30 64 L35 69 L30 74Z"/></g><text x="450" y="274" fill="#58665f" font-size="12" text-anchor="middle">Iteratív folyamat: az eredmények új kutatási kérdésekhez és elméleti módosításokhoz vezethetnek.</text></g></svg><figcaption>Az elméletfejlesztés lehetséges, ismétlődő lépései. Saját, összefoglaló ábra.</figcaption></figure>
+<div class="node-more">
+
+<div class="theory-content">
+
+<ol>
+<li><strong>Jelenség és kérdés meghatározása:</strong> mit akarunk leírni, megmagyarázni, modellezni vagy előre jelezni?</li>
+<li><strong>Fogalmi keret kialakítása:</strong> a központi fogalmak, feltételezések és vizsgálati határok tisztázása.</li>
+<li><strong>Elméleti ötlet és magyarázat:</strong> a megfigyelések közötti kapcsolatok kreatív értelmezése, lehetséges mechanizmus megfogalmazása.</li>
+<li><strong>Hipotézisek és ellenőrizhető következmények:</strong> ahol lehetséges, vizsgálható állítások levezetése.</li>
+<li><strong>Empirikus ellenőrzés és kritikai értékelés:</strong> az eredmények támogathatják, pontosíthatják vagy cáfolhatják az elméletet.</li>
+<li><strong>Kutatási megközelítések összehangolása:</strong> kvantitatív, kísérleti, kvalitatív és értelmező módszerek együttes alkalmazása.</li>
+</ol>
+<p>A folyamat iteratív: az eredmények új kérdéseket és elméleti módosításokat indíthatnak el. Az adatok önmagukban nem alkotnak elméletet; a mögöttük álló összefüggések megfogalmazása és ellenőrzése is szükséges.</p>
+</div>
+
+</div>
+</div>
+
+<div class="node">
+<div class="node-title" onclick="toggleNode(this.parentElement, event)">4. Gyakorlati alkalmazás egy adatelemzési projekten</div>
+<div class="node-more">
+<div class="theory-content">
+<p class="node-text">Vegyünk egy példát: több bemutatóhely 2018–2024 közötti látogatószámát vizsgáljuk, és azt szeretnénk megérteni, hogy a települési elhelyezkedés, a megközelíthetőség vagy a bemutatóhely típusa összefügg-e a látogatottsággal.</p>
+<div class="tablewrap theory-table">
+<table>
+<thead><tr><th>Elméletforma</th><th>Lehetséges kutatási alkalmazás</th><th>Mit ad hozzá?</th></tr></thead>
+<tbody>
+<tr><td><strong>Törvény</strong></td><td>Ismétlődő kapcsolat vizsgálata a közösségi közlekedési elérhetőség és a látogatottság között.</td><td>Feltételekhez kötött, ellenőrizhető szabályszerűség.</td></tr>
+<tr><td><strong>Modell</strong></td><td>A látogatói döntés folyamatának felvázolása: információszerzés, utazás tervezése, megközelítés, látogatás.</td><td>A lehetséges mechanizmusok és lépések rendszere.</td></tr>
+<tr><td><strong>Keretrendszer</strong></td><td>A látogatottságot a kínálat, hozzáférhetőség, földrajzi környezet és látogatói motiváció együtteseként kezeljük.</td><td>Kijelöli a vizsgálat alapfeltevéseit és a figyelembe vett tényezőket.</td></tr>
+<tr><td><strong>Taxonómia</strong></td><td>A helyszínek csoportosítása típus, közlekedési elérhetőség vagy települési környezet szerint.</td><td>Összehasonlítható kategóriákat és közös terminológiát ad.</td></tr>
+<tr><td><strong>Értelmezés</strong></td><td>Egy-egy helyszín látogatottsági változásának értelmezése a helyi fejlesztések és történeti események kontextusában.</td><td>Az adatok mögötti összefüggések és lehetséges magyarázatok bemutatása.</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Gyakorlati tanulság:</strong> ugyanaz az adathalmaz többféle elméleti megközelítés alapja lehet. A megfelelő választás attól függ, hogy szabályszerűséget keresünk, folyamatot akarunk leírni, kutatási szemléletet rögzítünk, kategóriákat alkotunk vagy egy konkrét jelenséget értelmezünk. Az elemzésben az együttjárás önmagában nem bizonyít ok-okozati kapcsolatot.</p>
+<h4>Alkalmazás adatelemzési eszközökben</h4>
+<ul>
+<li><strong>Python / Pandas:</strong> adatok tisztítása, csoportosítása, leíró statisztikák és hipotézisek előkészítése.</li>
+<li><strong>Python / Matplotlib / Seaborn:</strong> összefüggések, eloszlások és lehetséges mintázatok feltárása.</li>
+<li><strong>R / ggplot2:</strong> vizuális összehasonlítások és statisztikai modellek eredményeinek bemutatása.</li>
+<li><strong>KNIME:</strong> reprodukálható adat-előkészítési és elemzési folyamatok kialakítása.</li>
+<li><strong>Power BI:</strong> interaktív nézetek és szűrők segítségével a különböző csoportok, időszakok és mutatók feltárása.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="node">
+<div class="node-title" onclick="toggleNode(this.parentElement, event)">5. Kapcsolódás Pettersson és Ware munkáihoz</div>
+<p class="node-text">A három feldolgozott szerző egymást kiegészítő szintről közelíti meg az információvizualizációt:</p>
+<div class="node-more">
+
+<div class="theory-content">
+
+<ul>
+<li><strong>Rune Pettersson:</strong> információtervezés és közlés – mitől lesz egy üzenet érthető, használható és felelősen megtervezett?</li>
+<li><strong>Colin Ware:</strong> észlelés és megismerés – hogyan dolgozza fel az ember a vizuális információt, és miként igazítható ehhez a vizualizáció?</li>
+<li><strong>Liu és Stasko:</strong> elméleti megalapozás – milyen formái lehetnek az InfoVis-elméletnek, miért van rá szükség, és hogyan fejleszthető?</li>
+</ul>
+<p>Együtt a tervezés, az emberi észlelés és a tudományos magyarázat egymást kiegészítő gondolkodási keretét adják.</p>
+</div>
+
+</div>
+</div>
+
+<div class="node">
+<div class="node-title" onclick="toggleNode(this.parentElement, event)">6. Források és további olvasmányok</div>
+<p class="node-text" class="muted">Ez az oldal a 2010-es workshop-tanulmány magyar nyelvű, oktatási célú összefoglalója és parafrázisa. Nem teljes fordítás és nem helyettesíti az eredeti publikációt. Az ábrák saját, magyarázó célú illusztrációk.</p>
+<div class="node-more">
+
+<div class="theory-content">
+<ul>
+<li>Liu, Zhicheng &amp; Stasko, John (2010). <em>Theories in Information Visualization: What, Why and How.</em> Workshop on The Role of Theory in Information Visualization, InfoVis ’10, Salt Lake City, Utah. <a href="https://media.eagereyes.org/media/2010/vistheory/InfoVisTheory-Liu.pdf" target="_blank" rel="noopener">A tanulmány teljes szövege (PDF)</a>.</li>
+<li><a href="https://scholars.unh.edu/ccom/1624/" target="_blank" rel="noopener">University of New Hampshire – szerzői intézményi rekord</a>.</li>
+<li>Liu, Zhicheng &amp; Stasko, John T. (2010). <em>Mental Models, Visual Reasoning and Interaction in Information Visualization: A Top-down Perspective.</em> IEEE Transactions on Visualization and Computer Graphics, 16(6), 999–1008. DOI: 10.1109/TVCG.2010.177.</li>
+<li>Liu, Zhicheng, Nersessian, Nancy J. &amp; Stasko, John T. (2008). <em>Distributed Cognition as a Theoretical Framework for Information Visualization.</em> IEEE Transactions on Visualization and Computer Graphics, 14(6), 1173–1180.</li>
+</ul>
+
+</div>
+
+</div>
+</div>
+
+
+</div>
+<div class="section-label">Feltáró és gyakorlati adatelemzés</div>
 <div class="tree">
 <div class="branch">
 <details>
