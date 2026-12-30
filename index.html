@@ -803,7 +803,33 @@
 .theory-table th { background:#edf3ee; color:#274b3a; text-align:left; font-weight:700; }
 .theory-table th, .theory-table td { padding:10px 12px; border-bottom:1px solid #d9e0db; vertical-align:top; }
 </style>
-</head>
+<style>
+.gestalt-content{margin-top:14px;color:inherit;font:inherit;line-height:1.65}
+.gestalt-content section{margin:26px 0 34px}
+.gestalt-content h2{font-size:1.2rem;line-height:1.35;margin:0 0 14px;padding-left:12px;border-left:4px solid #287a50;color:#17324d}
+.gestalt-content h3{font-size:1.02rem;margin:20px 0 7px;color:#17324d}
+.gestalt-content p{margin:.6rem 0}.gestalt-content a{color:#176b49}
+.gestalt-content .lead{font-size:1.02rem;color:#40566a}
+.gestalt-content .note{background:#eaf3ed;border-left:4px solid #287a50;padding:13px 16px;margin:16px 0;border-radius:0 8px 8px 0}
+.gestalt-content .caution{background:#f8f0e5;border-left-color:#d28a3c}
+.gestalt-content .principle{display:grid;grid-template-columns:190px 1fr;gap:20px;align-items:start;padding:18px 0;border-bottom:1px solid #d8e0e6}
+.gestalt-content .principle img{width:100%;height:auto;background:white;border:1px solid #d8e0e6;border-radius:8px}
+.gestalt-content .principle h3{margin:0 0 6px}
+.gestalt-content .tag{display:inline-block;background:#e8f2eb;color:#28644f;padding:2px 9px;border-radius:20px;font-size:.76rem;font-weight:700;margin-bottom:8px}
+.gestalt-content .columns{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gestalt-content .tile{background:#fff;border:1px solid #d8e0e6;padding:14px;border-radius:9px}
+.gestalt-content .tile h3{margin:0 0 6px}
+.gestalt-content .figure{margin:20px 0;padding:14px;background:#fff;border:1px solid #d8e0e6;border-radius:10px}
+.gestalt-content .figure img{display:block;max-width:100%;margin:auto}
+.gestalt-content .figure figcaption{font-size:.88rem;color:#607487;margin-top:9px}
+.gestalt-content .tablewrap{overflow-x:auto}
+.gestalt-content table{border-collapse:collapse;width:100%;background:#fff;font-size:.92rem}
+.gestalt-content th,.gestalt-content td{border:1px solid #d8e0e6;padding:9px 11px;text-align:left;vertical-align:top}
+.gestalt-content th{background:#edf3ef}
+.gestalt-content ol,.gestalt-content ul{padding-left:1.3rem}.gestalt-content li{margin:.35rem 0}
+.gestalt-content .small{font-size:.88rem;color:#607487}
+@media(max-width:700px){.gestalt-content .principle{grid-template-columns:1fr}.gestalt-content .principle img{max-width:380px}.gestalt-content .columns{grid-template-columns:1fr}}
+</style></head>
 <body>
 <div class="container">
 <header>
@@ -1830,10 +1856,47 @@ plot_ly(adat_abra, x = ~vendegejszaka, y = ~latogato,
 <div class="tree">
 <div class="branch">
 <details>
-<summary><a href="gestalt-torvenyek.html">Gestalt-törvények</a></summary>
+<summary>Gestalt-törvények</summary>
 <div class="children">
 <p class="node-text">Az észlelési szerveződés alapelvei és gyakorlati szerepük az adatvizualizáció tervezésében.</p>
-<p><a href="gestalt-torvenyek.html">A Gestalt-törvények teljes anyagának megnyitása</a></p>
+<div class="gestalt-content">
+<section id="alapok"><h2>1. Mik azok a Gestalt-elvek?</h2>
+<p class="lead">A Gestalt-elvek az észlelési szerveződés olyan szabályszerűségei, amelyek megmagyarázzák, hogy a vizuális elemeket milyen feltételek mellett látjuk összetartozó csoportoknak vagy egységes alakzatoknak.</p>
+<p>A „Gestalt” német szó, jelentése nagyjából alak, forma vagy szervezett egész. A Gestalt-pszichológia egyik központi felismerése, hogy az észlelt egész nem egyszerűen az egyes elemek összege: a köztük lévő térbeli, formai és mozgásbeli viszonyok is meghatározzák, mit látunk.</p>
+<p>A klasszikus elvek a 20. század eleji Gestalt-kutatásokból származnak. A modern látáskutatás ezeket tovább vizsgálta, pontosította, és további csoportosítási jelenségeket is leírt. Ezért a szakirodalom gyakran <em>Gestalt-elveknek</em> vagy <em>csoportosítási elveknek</em> nevezi őket, nem kivétel nélkül érvényes, merev törvényeknek.</p>
+<div class="note"><strong>Lényegi gondolat:</strong> a néző nem csupán adatpontokat lát. A vizuális elrendezés alapján következtet arra is, hogy mely pontok tartoznak össze, melyek különböznek, és milyen kapcsolat van közöttük.</div></section>
+<section id="elvek"><h2>2. A legfontosabb Gestalt-elvek</h2>
+<p>Az alábbi válogatás az adatvizualizációban különösen hasznos csoportosítási és alak–háttér elveket mutatja be. Az elvek nem egymást kizáró szabályok: egy diagram több elvet is alkalmazhat egyszerre.</p>
+<div class="principle"><img src="assets/gestalt/01_kozelseg.svg" alt="Közelség: a közelebb álló pontok két csoportot alkotnak"><div><span class="tag">Csoportosítás</span><h3>2.1. Közelség (Proximity)</h3><p>Az egymáshoz közel elhelyezkedő elemeket hajlamosak vagyunk összetartozónak érzékelni. A távolság így önmagában is jelentést hordozhat.</p><p><strong>Adatvizualizációs alkalmazás:</strong> egy csoportosított oszlopdiagramon a közös kategóriához tartozó oszlopok kerüljenek közelebb egymáshoz, mint a különböző kategóriák oszlopai. A címkét helyezzük közel ahhoz az elemhez, amelyet azonosít.</p></div></div>
+<div class="principle"><img src="assets/gestalt/02_hasonlosag.svg" alt="Hasonlóság: az azonos színű körök vizuális csoportot alkotnak"><div><span class="tag">Csoportosítás</span><h3>2.2. Hasonlóság (Similarity)</h3><p>Az azonos vagy hasonló színű, alakú, méretű, illetve textúrájú elemeket összetartozónak látjuk.</p><p><strong>Adatvizualizációs alkalmazás:</strong> ugyanazt a kategóriát következetesen ugyanazzal a színnel jelöljük minden diagramon. A színkódolás legyen stabil, és ne jelentsen egyszerre több, egymástól független dolgot.</p></div></div>
+<div class="principle"><img src="assets/gestalt/03_kapcsolat.svg" alt="Kapcsolat: vonallal összekötött pontok csoportként jelennek meg"><div><span class="tag">Kapcsolat</span><h3>2.3. Kapcsolat / összekötöttség (Connectedness)</h3><p>A vizuálisan összekötött elemeket erősen összetartozónak érzékeljük. Egy összekötő vonal sokszor erősebb csoportosító jel, mint a közelség vagy a hasonlóság.</p><p><strong>Adatvizualizációs alkalmazás:</strong> az idősordiagram vonala összekapcsolja az egymást követő méréseket; a hálózati ábrán az él kapcsolatot jelez két csomópont között.</p></div></div>
+<div class="principle"><img src="assets/gestalt/04_folytonossag.svg" alt="Jó folytatás: a pontok sima, folyamatos vonalként rendeződnek"><div><span class="tag">Irány és szerkezet</span><h3>2.4. Jó folytatás / folytonosság (Good Continuation)</h3><p>Az egymáshoz illeszkedő irányú szakaszokat hajlamosak vagyunk egy folyamatos vonal vagy út részeként észlelni.</p><p><strong>Adatvizualizációs alkalmazás:</strong> a trendvonal, útvonal vagy több adatsor vonala segíti a változás irányának követését. A vonalvezetésnek azonban valódi, értelmezhető folytonosságot kell kifejeznie.</p></div></div>
+<div class="principle"><img src="assets/gestalt/05_kozos_regio.svg" alt="Közös régió: azonos háttérrel körülvett pontok csoportja"><div><span class="tag">Csoportosítás</span><h3>2.5. Közös régió (Common Region)</h3><p>Az azonos körülhatárolt területen vagy közös háttéren belül elhelyezkedő elemeket egy csoporthoz tartozónak látjuk.</p><p><strong>Adatvizualizációs alkalmazás:</strong> dashboard-kártyák, tematikus panelrészek és kiemelt diagramterületek segítenek elkülöníteni a különböző témákat. A közös háttér egyértelmű csoporthatárt ad.</p></div></div>
+<div class="principle"><img src="assets/gestalt/06_zartsag.svg" alt="Zártság: a hiányos körvonalat is teljes alakzatként észleljük"><div><span class="tag">Alakzatészlelés</span><h3>2.6. Zártság (Closure)</h3><p>A hiányos vagy megszakított körvonalakat is hajlamosak vagyunk teljes alakzatként kiegészíteni.</p><p><strong>Adatvizualizációs alkalmazás:</strong> visszafogott keretekkel és részleges elválasztókkal is jelezhetünk csoportokat. Nem szükséges minden elemet vastag, teljes kerettel körülvenni.</p></div></div>
+<div class="principle"><img src="assets/gestalt/07_alak_hatter.svg" alt="Alak és háttér: egy hangsúlyos alakzat kiemelkedik a halvány háttérből"><div><span class="tag">Figyelemirányítás</span><h3>2.7. Alak–háttér (Figure–Ground)</h3><p>Az észlelés elkülöníti az előtérben álló, figyelmet kapó alakot a háttértől. Ez a viszony befolyásolja, hogy mit tekintünk fő információnak.</p><p><strong>Adatvizualizációs alkalmazás:</strong> a fő adatsor legyen jól látható, a háttérrács és a segédvonalak pedig maradjanak visszafogottak. A kontrasztot a fontos információ szolgálatába állítsuk.</p></div></div>
+<div class="principle"><img src="assets/gestalt/08_kozos_mozgas.svg" alt="Közös mozgás: azonos irányba mutató nyilak csoportként érzékelhetők"><div><span class="tag">Dinamikus vizualizáció</span><h3>2.8. Közös mozgás / közös sors (Common Fate)</h3><p>Az azonos irányban vagy hasonló módon mozgó elemeket egy csoport tagjaiként érzékeljük.</p><p><strong>Adatvizualizációs alkalmazás:</strong> animált térképen az azonos irányba haladó pontok vagy nyilak közös folyamatot jelezhetnek. Statikus diagramon ez az elv közvetlenül kevésbé használható.</p></div></div>
+<h3>2.9. További, a szakirodalomban tárgyalt elvek</h3>
+<p><strong>Szimmetria (Symmetry):</strong> a szimmetrikus elemeket gyakran összetartozó alakzat részeként észleljük. <strong>Párhuzamosság (Parallelism):</strong> a párhuzamos irányú elemek csoportosulhatnak. <strong>Szinkronitás (Synchrony):</strong> az egyszerre változó vagy megjelenő elemek közös egység benyomását kelthetik. A modern áttekintések további fogalmakat is tárgyalnak, például a közös régiót és az egységes összekapcsoltságot.</p></section>
+<section id="alkalmazas"><h2>3. Hogyan kapcsolódnak a Gestalt-elvek az adatvizualizációhoz?</h2>
+<p>Az adatvizualizáció célja nem pusztán az adatok megjelenítése, hanem az, hogy a néző gyorsan és helyesen felismerje a fontos mintázatokat, csoportokat, különbségeket és kapcsolatokat. A Gestalt-elvek a vizuális kódolás és az elrendezés révén támogatják ezt a folyamatot.</p>
+<div class="columns"><div class="tile"><h3>1. Csoportosítás</h3><p>Segítenek felismerni, mely adatpontok, kategóriák vagy diagramrészek tartoznak össze.</p></div><div class="tile"><h3>2. Figyelemirányítás</h3><p>Segítenek meghatározni, mi tűnjön fel először, és mi maradjon háttérinformáció.</p></div><div class="tile"><h3>3. Kapcsolatok értelmezése</h3><p>Segítenek a trendek, folyamatok, kategóriák és változók közötti viszonyok felismerésében.</p></div></div>
+<figure class="figure"><img src="assets/gestalt/09_diagram_pelda.svg" alt="Szemléltető diagram két adatsorral, következetes színekkel és összekötő vonalakkal"><figcaption>Összetett példa: a szín a kategóriát azonosítja (hasonlóság), a vonal az időbeli kapcsolatot mutatja (összekötöttség és folytonosság), a háttér és a rács pedig a fő adatsor értelmezését segíti (alak–háttér). A bemutatott értékek szemléltető adatok.</figcaption></figure>
+<h3>3.1. Példa egy dashboard tervezésére</h3><ol><li><strong>Tematikus csoportok:</strong> a kapcsolódó mutatókat közös régióba vagy kártyára rendezzük.</li><li><strong>Következetes színkódolás:</strong> egy-egy kategória minden diagramon ugyanazt a színt kapja.</li><li><strong>Jól szervezett térközök:</strong> a kapcsolódó elemek közelebb, a különálló témák távolabb kerülnek.</li><li><strong>Visszafogott háttér:</strong> a rácsvonalak, keretek és díszítőelemek nem versenyeznek az adatokkal.</li><li><strong>Indokolt összekötés:</strong> vonalat csak akkor használunk, ha az elemek közötti kapcsolat tartalmilag is értelmezhető.</li></ol>
+<h3>3.2. Kutatási példa: vonal- és oszlopdiagramok értelmezése</h3>
+<p>Ali és Peebles (2013) három kísérletben vizsgálta, hogyan értelmezik az egyetemi hallgatók a háromváltozós, két tényező kölcsönhatását bemutató oszlop- és vonaldiagramokat. A kutatás rámutatott, hogy a diagram vizuális szerkezete – például a szín szerinti hasonlóság és a vonallal történő összekötés – befolyásolja, mely elemeket kezelik a nézők egy egységként, és milyen információt emelnek ki.</p>
+<p>A vonaldiagramon az összekötő vonal a pontokat egyetlen vizuális egységbe szervezi, és a meredekség, illetve a vonalak egymáshoz viszonyított helyzete válik hangsúlyossá. Ezért a vonaldiagram nem semleges helyettesítője az oszlopdiagramnak: eltérő észlelési hangsúlyokat hozhat létre.</p>
+<div class="note"><strong>Tervezési következtetés:</strong> a diagramtípus kiválasztása és a vizuális csoportosítás együtt határozza meg, mit olvas ki a néző az adatokból. A választásnál a változók mérési szintjét és az ábrázolni kívánt kapcsolat természetét is figyelembe kell venni.</div></section>
+<section id="korlatok"><h2>4. Korlátok és gyakori tervezési hibák</h2>
+<ul><li><strong>Hamis kapcsolat sugallása:</strong> ha két adatsort vonallal kötünk össze, a néző folytonosságot vagy oksági kapcsolatot is feltételezhet, holott ez nem következik az adatokból.</li><li><strong>Színkódolási következetlenség:</strong> ha ugyanaz a szín különböző diagramokon mást jelent, a hasonlóság félrevezető csoportosítást hoz létre.</li><li><strong>Túl sok vizuális keret:</strong> a sok doboz, háttérszín és elválasztó versengő csoportokat hozhat létre, és zsúfolttá teheti a felületet.</li><li><strong>Elégtelen kontraszt:</strong> a fő adatsor nem emelkedik ki, vagy a színek nem különíthetők el megfelelően.</li><li><strong>Az észlelési elv túlzott alkalmazása:</strong> a Gestalt-elv nem helyettesíti az adatok és a diagramtípus szakmai megválasztását.</li></ul>
+<div class="note caution"><strong>Fontos:</strong> a Gestalt-elvek leíró jellegű észlelési tendenciák. Nem garantálják automatikusan a helyes értelmezést. A tervező felelőssége, hogy a vizuális kapcsolat megfeleljen az adatok tényleges jelentésének.</div></section>
+<section id="osszefoglalas"><h2>5. Összefoglalás</h2><p>A Gestalt-elvek azt mutatják meg, hogyan szervezzük a vizuális elemeket csoportokká és értelmezhető egységekké. Az adatvizualizációban ezek tudatos használata segítheti a kategóriák elkülönítését, a kapcsolatok felismerését, a figyelem irányítását és a diagramok gyorsabb olvasását.</p><p>A legfontosabb gyakorlati szabály: <strong>a vizuális szerkezet azt az összefüggést sugallja, amelyet a néző az adatok között felismerni fog.</strong> Ezért minden színnek, térköznek, vonalnak és keretnek világos, az adatok jelentésével összhangban álló szerepet kell kapnia.</p></section>
+<section id="forrasok"><h2>6. Források és további olvasmányok</h2><ol class="sources">
+<li><strong>Wagemans, J., Elder, J. H., Kubovy, M., Palmer, S. E., Peterson, M. A., Singh, M., &amp; von der Heydt, R. (2012).</strong> <em>A Century of Gestalt Psychology in Visual Perception: I. Perceptual Grouping and Figure-Ground Organization.</em> Psychological Bulletin, 138(6), 1172–1217. DOI: 10.1037/a0029333.<br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3482144/" target="_blank" rel="noopener">Teljes szöveg – PubMed Central</a> · <a href="https://doi.org/10.1037/a0029333" target="_blank" rel="noopener">DOI</a><br><span class="small">Lektorált, átfogó tudományos áttekintés a perceptuális csoportosításról és az alak–háttér szerveződésről.</span></li>
+<li><strong>Ali, N., &amp; Peebles, D. (2013).</strong> <em>The Effect of Gestalt Laws of Perceptual Organization on the Comprehension of Three-Variable Bar and Line Graphs.</em> Human Factors, 55(1), 183–203. DOI: 10.1177/0018720812452592.<br><a href="https://journals.sagepub.com/doi/full/10.1177/0018720812452592" target="_blank" rel="noopener">A tanulmány teljes szövege – SAGE</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/23516801/" target="_blank" rel="noopener">PubMed rekord</a><br><span class="small">Empirikus kutatás a Gestalt-csoportosítás és a diagramértelmezés kapcsolatáról.</span></li>
+<li><strong>Karolinska Institutet University Library.</strong> <em>Graphic Principles.</em><br><a href="https://kib.ki.se/en/visualise-present/visualising-data/graphic-principles" target="_blank" rel="noopener">Egyetemi oktatási anyag</a><br><span class="small">A vizuális észlelés és az adatvizualizációs tervezés kapcsolatát bemutató oktatási forrás.</span></li>
+<li><strong>Cairo, A. (2016).</strong> <em>The Truthful Art: Data, Charts, and Maps for Communication.</em> New Riders. Kapcsolódó könyvrészlet: <em>Data Visualization: A Practical Introduction</em>, Princeton University Press.<br><a href="https://assets.press.princeton.edu/chapters/s13826.pdf" target="_blank" rel="noopener">Elérhető könyvrészlet (PDF)</a><br><span class="small">A vizuális következtetések és a Gestalt-szabályok adatkommunikációs szerepének gyakorlati tárgyalása.</span></li>
+</ol><p class="small">Az oldal oktatási célú magyar nyelvű összefoglaló és parafrázis. Nem helyettesíti az eredeti publikációkat. A különálló SVG-ábrák saját, sematikus szemléltető illusztrációk; nem az idézett tanulmányok átvett ábrái.</p></section>
+</div>
 </div>
 </details>
 </div>
